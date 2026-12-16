@@ -1,0 +1,132 @@
+{
+  "checks": [
+    {
+      "name": "Units show 10 records on the first page",
+      "passed": true
+    },
+    {
+      "name": "First and previous are disabled on page one",
+      "passed": true
+    },
+    {
+      "name": "Next shows the remaining two units",
+      "passed": true
+    },
+    {
+      "name": "Next and last are disabled on the last page",
+      "passed": true
+    },
+    {
+      "name": "Searching resets pagination to the first filtered page",
+      "passed": true
+    },
+    {
+      "name": "Clearing a filter does not restore a stale later page",
+      "passed": true
+    },
+    {
+      "name": "Changing the page size displays the correct number of rows",
+      "passed": true
+    },
+    {
+      "name": "Rent ledger last page contains the eleventh charge",
+      "passed": true
+    },
+    {
+      "name": "Billing month changes reset the page",
+      "passed": true
+    },
+    {
+      "name": "residents table has pagination",
+      "passed": true
+    },
+    {
+      "name": "reports table has pagination",
+      "passed": true
+    },
+    {
+      "name": "reminders table has pagination",
+      "passed": true
+    },
+    {
+      "name": "history table has pagination",
+      "passed": true
+    },
+    {
+      "name": "Payments have a working second page",
+      "passed": true
+    },
+    {
+      "name": "Payment search filters before paging",
+      "passed": true
+    },
+    {
+      "name": "The tenant sees the score computed from the recorded history",
+      "passed": true
+    },
+    {
+      "name": "Score history has pagination",
+      "passed": true
+    },
+    {
+      "name": "Rent score fits mobile without page overflow",
+      "passed": true
+    },
+    {
+      "name": "Consent is unchecked by default",
+      "passed": true
+    },
+    {
+      "name": "The form prevents submission without consent",
+      "passed": true
+    },
+    {
+      "name": "Application stores consent and a score snapshot",
+      "passed": true
+    },
+    {
+      "name": "Loan applications and pagination fit mobile",
+      "passed": true
+    },
+    {
+      "name": "Lender preview has its own navigation",
+      "passed": true
+    },
+    {
+      "name": "Review updates require an explicit note",
+      "passed": true
+    },
+    {
+      "name": "The application moves to reviewing",
+      "passed": true
+    },
+    {
+      "name": "Lender records an offer without automatic disbursement",
+      "passed": true
+    },
+    {
+      "name": "Tenant acceptance has the complete ordered application history",
+      "passed": true
+    },
+    {
+      "name": "Accepted applications retain the offer amount and terms",
+      "passed": true
+    },
+    {
+      "name": "Offer acceptance leaves rent payments and balances unchanged",
+      "passed": true
+    },
+    {
+      "name": "A loan application or offer never boosts the rent score",
+      "passed": true
+    },
+    {
+      "name": "Inventory pagination fits mobile",
+      "passed": true
+    }
+  ],
+  "passed": 31,
+  "total": 31,
+  "applicationId": "RW-LA-7D19B2A2",
+  "limits": "Prototype checks only; real authentication, lender participation and payment integrations remain production implementation work."
+}

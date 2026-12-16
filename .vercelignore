@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.git
+.openai
+output
+tools
+tmp
+.playwright-cli
+*.tsbuildinfo

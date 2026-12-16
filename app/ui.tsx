@@ -5,10 +5,10 @@ import { Building2, ChevronDown, X } from "lucide-react";
 import { initials } from "./data";
 
 export function Badge({ value }: { value: string }) {
-  const tone = ["Paid", "Confirmed", "Occupied", "Settled", "Active"].includes(value) ? "green"
-    : ["Overdue", "Failed", "Reversed"].includes(value) ? "red"
-    : ["Pending", "Part paid", "Unmatched", "Awaiting settlement", "Maintenance"].includes(value) ? "amber"
-    : ["Available", "Scheduled", "Portfolio"].includes(value) ? "purple" : "gray";
+  const tone = ["Paid", "Confirmed", "Occupied", "Settled", "Active", "Offer accepted"].includes(value) ? "green"
+    : ["Overdue", "Failed", "Reversed", "Declined"].includes(value) ? "red"
+    : ["Pending", "Part paid", "Unmatched", "Awaiting settlement", "Maintenance", "Under review", "Submitted"].includes(value) ? "amber"
+    : ["Available", "Scheduled", "Portfolio", "Offer received"].includes(value) ? "purple" : "gray";
   return <span className={`badge ${tone}`}><i />{value}</span>;
 }
 
@@ -36,6 +36,9 @@ export function Modal({ title, description, onClose, children }: { title: string
     dialog?.showModal();
     return () => { dialog?.close(); };
   }, []);
+  useEffect(() => {
+    ref.current?.querySelector<HTMLButtonElement>('button')?.focus();
+  }, [title]);
   return <dialog ref={ref} aria-labelledby={titleId} onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="modalInner">
       <header className="modalHead"><div><h2 id={titleId}>{title}</h2>{description && <p>{description}</p>}</div><button className="iconBtn" onClick={onClose} aria-label="Close dialog"><X size={20} /></button></header>

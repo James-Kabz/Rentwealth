@@ -1,0 +1,95 @@
+{
+  "checks": [
+    {
+      "name": "Invite supplies the tenant identity, unit and monthly rent",
+      "passed": true
+    },
+    {
+      "name": "New tenant signup requires only one password input",
+      "passed": true
+    },
+    {
+      "name": "Tenant invite fits mobile without page overflow",
+      "passed": true
+    },
+    {
+      "name": "The mobile invite action is above the fold",
+      "passed": true
+    },
+    {
+      "name": "Acceptance goes directly to the assigned home",
+      "passed": true
+    },
+    {
+      "name": "The assigned dashboard uses the existing rent balance",
+      "passed": true
+    },
+    {
+      "name": "The tenant portal has no workspace or tenant selector",
+      "passed": true
+    },
+    {
+      "name": "Invite acceptance does not duplicate leases",
+      "passed": true
+    },
+    {
+      "name": "Tenant password is not persisted",
+      "passed": true
+    },
+    {
+      "name": "Assigned tenant dashboard fits mobile",
+      "passed": true
+    },
+    {
+      "name": "An already accepted invitation can resume without another signup",
+      "passed": true
+    },
+    {
+      "name": "Existing tenants have an explicit sign-in and acceptance path",
+      "passed": true
+    },
+    {
+      "name": "Existing-account acceptance opens its own assigned unit",
+      "passed": true
+    },
+    {
+      "name": "URL preview parameters do not change the accepted assignment",
+      "passed": true
+    },
+    {
+      "name": "Unknown portal links do not fall back to another tenant",
+      "passed": true
+    },
+    {
+      "name": "demo-expired: unavailable invite shows no home or signup form",
+      "passed": true
+    },
+    {
+      "name": "demo-revoked: unavailable invite shows no home or signup form",
+      "passed": true
+    },
+    {
+      "name": "not-an-invite: unavailable invite shows no home or signup form",
+      "passed": true
+    },
+    {
+      "name": "Landlord assignment prepares an opaque invitation link",
+      "passed": true
+    },
+    {
+      "name": "A newly created invite carries the correct tenant and unit",
+      "passed": true
+    },
+    {
+      "name": "New assignment acceptance opens that home, not the first sample tenant",
+      "passed": true
+    },
+    {
+      "name": "Accepting the new invitation keeps one newly assigned lease",
+      "passed": true
+    }
+  ],
+  "passed": 22,
+  "total": 22,
+  "limits": "Prototype UI behavior only. Production identity verification and authorization require the Laravel API."
+}

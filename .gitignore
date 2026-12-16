@@ -7,3 +7,9 @@ out/
 next-env.d.ts
 .vercel
 .env*
+
+.playwright-cli/
+
+tmp/
+
+output/playwright/*-log.txt

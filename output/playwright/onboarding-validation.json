@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "name": "Signup asks only for name, email and password",
+      "passed": true
+    },
+    {
+      "name": "No property steps are required before registration",
+      "passed": true
+    },
+    {
+      "name": "Signup opens the dashboard without any extra setup screen",
+      "passed": true
+    },
+    {
+      "name": "New workspace contains no sample properties, tenants or payments",
+      "passed": true
+    },
+    {
+      "name": "Password and email are not written to browser storage",
+      "passed": true
+    },
+    {
+      "name": "Setup can be dismissed while the dashboard stays accessible",
+      "passed": true
+    },
+    {
+      "name": "Deferred setup remains deferred after a refresh",
+      "passed": true
+    },
+    {
+      "name": "Properties can be opened later from normal navigation",
+      "passed": true
+    },
+    {
+      "name": "Adding a property later does not force unit or tenant setup",
+      "passed": true
+    },
+    {
+      "name": "Returning to the app resumes the landlord\u2019s own workspace",
+      "passed": true
+    },
+    {
+      "name": "Short signup fits mobile without horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "Optional new-workspace dashboard fits mobile without overflow",
+      "passed": true
+    }
+  ],
+  "passed": 12,
+  "total": 12
+}

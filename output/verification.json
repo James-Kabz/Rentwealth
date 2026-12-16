@@ -1,0 +1,36 @@
+{
+  "project": "RentWealth client pilot",
+  "created_at": "2026-12-16T08:37:51.603087+03:00",
+  "build": "passed",
+  "typescript": "passed",
+  "desktop_width": 1440,
+  "mobile_width": 390,
+  "png_exports": 42,
+  "pdf_pages": 42,
+  "interaction_checks": {
+    "passed": 18,
+    "total": 18
+  },
+  "data": "fictional",
+  "payments": "simulated",
+  "mobbin_references": "Unavailable: paid plan required. Existing RentWealth design used.",
+  "original_demo_modified": false,
+  "onboarding_checks": {
+    "passed": 12,
+    "total": 12
+  },
+  "tenant_invite_checks": {
+    "passed": 22,
+    "total": 22
+  },
+  "pagination_loans_checks": {
+    "passed": 31,
+    "total": 31
+  },
+  "credit_domain_checks": {
+    "passed": 33,
+    "total": 33
+  },
+  "mvp_target": "Four weeks: rent collection, rent scoring, loan applications, lender review and status tracking; see ONE-MONTH-PLAN.md for delivery conditions",
+  "signup": "Name, email and password; immediate empty dashboard; optional setup can be deferred"
+}

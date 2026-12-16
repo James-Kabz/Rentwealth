@@ -1,0 +1,138 @@
+{
+  "passed": 33,
+  "total": 33,
+  "checks": [
+    {
+      "name": "Sample score uses the existing recorded payment outcomes",
+      "passed": true
+    },
+    {
+      "name": "Full on-time rent earns 25",
+      "passed": true
+    },
+    {
+      "name": "Four timely portions earn only one monthly award",
+      "passed": true
+    },
+    {
+      "name": "Late full payment earns one minus-15 outcome",
+      "passed": true
+    },
+    {
+      "name": "Unpaid portions at month end earn minus 30",
+      "passed": true
+    },
+    {
+      "name": "Arrears and late penalties do not stack",
+      "passed": true
+    },
+    {
+      "name": "A met approved plan earns 15",
+      "passed": true
+    },
+    {
+      "name": "A missed milestone is late even if the final total is paid",
+      "passed": true
+    },
+    {
+      "name": "Configured grace earns 10",
+      "passed": true
+    },
+    {
+      "name": "Unagreed grace is not invented",
+      "passed": true
+    },
+    {
+      "name": "Lender-funded rent creates no positive reward",
+      "passed": true
+    },
+    {
+      "name": "Lender funding does not remove a late penalty",
+      "passed": true
+    },
+    {
+      "name": "Pending payments cannot support scoring",
+      "passed": true
+    },
+    {
+      "name": "Reversed payments cannot support scoring",
+      "passed": true
+    },
+    {
+      "name": "The current month is provisional",
+      "passed": true
+    },
+    {
+      "name": "Non-rent arrears do not affect the rent score",
+      "passed": true
+    },
+    {
+      "name": "Re-reading evidence does not award the same month again",
+      "passed": true
+    },
+    {
+      "name": "Moving units retains the same tenant history",
+      "passed": true
+    },
+    {
+      "name": "Score ceiling is 850",
+      "passed": true
+    },
+    {
+      "name": "Score floor is 300",
+      "passed": true
+    },
+    {
+      "name": "Application submission requires consent",
+      "passed": true
+    },
+    {
+      "name": "Repeating a submission key does not duplicate the application",
+      "passed": true
+    },
+    {
+      "name": "An offer cannot bypass review",
+      "passed": true
+    },
+    {
+      "name": "A lender decision requires a note",
+      "passed": true
+    },
+    {
+      "name": "Another tenant cannot accept this application",
+      "passed": true
+    },
+    {
+      "name": "The accepted offer has an ordered status history",
+      "passed": true
+    },
+    {
+      "name": "Offer acceptance never creates rent money or boosts the score",
+      "passed": true
+    },
+    {
+      "name": "Terminal decisions cannot silently return to review",
+      "passed": true
+    },
+    {
+      "name": "An application retains the consented score snapshot",
+      "passed": true
+    },
+    {
+      "name": "A reviewed application can be declined with a recorded reason",
+      "passed": true
+    },
+    {
+      "name": "A declined decision is terminal",
+      "passed": true
+    },
+    {
+      "name": "A tenant can withdraw their own submitted application",
+      "passed": true
+    },
+    {
+      "name": "A withdrawn application cannot be reviewed",
+      "passed": true
+    }
+  ]
+}

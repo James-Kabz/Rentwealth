@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Building2, CalendarDays, CircleAlert, CreditCard, Download, FileText, KeyRound, Link2, MapPin, Plus, Search, ShieldCheck, Smartphone, Wallet } from "lucide-react";
 import { PaymentsTable } from "./overview";
+import { PaginatedRows } from "./pagination";
 import { Avatar, Badge, Empty, Field, Select } from "./ui";
 import { activeLease, balance, chargeStatus, csv, dateLabel, demoDate, demoMonth, dueDate, leaseCredit, money, newRent, overdue, paid, unitFor, type Charge, type Lease, type Payment, type Workspace } from "./data";
 
@@ -46,10 +47,10 @@ export function WorkspaceScreen({ workspace: w, section, open, change, go }: { w
     return <>
       <Head title="Units" copy="Manage studios, bedrooms, and other rentable spaces."><button className="btn secondary" onClick={() => open({ kind: "assign" })}><KeyRound size={16} /> Assign tenant</button><button className="btn primary" onClick={() => open({ kind: "unit" })}><Plus size={17} /> Add unit</button></Head>
       <section className="card"><div className="tableToolbar"><Filter value={query} set={setQuery} label="Search units" /><Select aria-label="Filter by property" value={propertyId} onChange={e => { setScope(e.target.value); if (section.includes(":")) go(e.target.value === "all" ? "units" : "units:" + e.target.value); }}><option value="all">All properties</option>{w.properties.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></div>
-      {units.length ? <div className="tableScroll"><table><thead><tr><th>Unit</th><th>Property</th><th>Type</th><th>Tenant</th><th>Monthly rent</th><th>Status</th><th>Action</th></tr></thead><tbody>{units.map(u => {
+      {units.length ? <PaginatedRows rows={units} label="Units" resetKey={query+"|"+scope+"|"+section}>{visibleRows => <div className="tableScroll"><table><thead><tr><th>Unit</th><th>Property</th><th>Type</th><th>Tenant</th><th>Monthly rent</th><th>Status</th><th>Action</th></tr></thead><tbody>{visibleRows.map(u => {
         const lease = activeLease(w, u.id);
         return <tr key={u.id}><td className="amount">{u.name}</td><td>{w.properties.find(p => p.id === u.property)?.name}</td><td>{u.type}</td><td>{lease?.tenant ?? "—"}</td><td>{money(lease?.rent ?? u.rent)}</td><td><Badge value={lease ? "Occupied" : u.maintenance ? "Maintenance" : "Available"} /></td><td><button className="textButton" onClick={() => open(lease ? { kind: "lease", id: lease.id } : { kind: u.maintenance ? "unit" : "assign", id: u.id })}>{lease ? "View lease" : u.maintenance ? "Edit unit" : "Assign"}</button></td></tr>;
-      })}</tbody></table></div> : <Empty title="No matching units">Try a different property or search.</Empty>}</section>
+      })}</tbody></table></div>}</PaginatedRows> : <Empty title="No matching units">Try a different property or search.</Empty>}</section>
     </>;
   }
 
@@ -58,10 +59,10 @@ export function WorkspaceScreen({ workspace: w, section, open, change, go }: { w
     return <>
       <Head title="Residents & leases" copy="Track who occupies each unit, their rent terms, and past leases."><button className="btn primary" onClick={() => open({ kind: "assign" })}><Plus size={17} /> Assign tenant</button></Head>
       <section className="card"><div className="tableToolbar"><Filter value={query} set={setQuery} label="Search residents" /><Select aria-label="Lease status" value={scope} onChange={e => setScope(e.target.value)}><option value="all">All leases</option><option value="active">Current and scheduled</option><option value="ended">Ended</option></Select></div>
-      {leases.length ? <div className="tableScroll"><table><thead><tr><th>Resident</th><th>Property / unit</th><th>Reference</th><th>Monthly rent</th><th>Lease start</th><th>Status</th></tr></thead><tbody>{leases.map((l, i) => {
+      {leases.length ? <PaginatedRows rows={leases} label="Residents" resetKey={query+"|"+scope}>{visibleRows => <div className="tableScroll"><table><thead><tr><th>Resident</th><th>Property / unit</th><th>Reference</th><th>Monthly rent</th><th>Lease start</th><th>Status</th></tr></thead><tbody>{visibleRows.map((l, i) => {
         const { unit, property } = unitFor(w, l.id);
         return <tr key={l.id}><td><button className="person tableLink" onClick={() => open({ kind: "lease", id: l.id })}><Avatar name={l.tenant} index={i} /><span><b>{l.tenant}</b><small>{l.email}</small></span></button></td><td>{property?.name} · {unit?.name}</td><td>{l.id}</td><td>{money(l.rent)}</td><td>{dateLabel(l.start)}</td><td><Badge value={l.start > demoDate ? "Scheduled" : l.end && l.end < demoDate ? "Ended" : "Active"} /></td></tr>;
-      })}</tbody></table></div> : <Empty title="No matching residents">Try another search or assign a tenant.</Empty>}</section>
+      })}</tbody></table></div>}</PaginatedRows> : <Empty title="No matching residents">Try another search or assign a tenant.</Empty>}</section>
     </>;
   }
 
@@ -76,10 +77,10 @@ export function WorkspaceScreen({ workspace: w, section, open, change, go }: { w
     return <>
       <Head title="Rent ledger" copy="Review rent, deposits, and other itemized charges."><button className="btn secondary" onClick={runBilling}><CalendarDays size={17} /> Run monthly billing</button><button className="btn primary" onClick={() => open({ kind: "charge" })}><Plus size={17} /> Add charge</button></Head>
       <section className="card"><div className="tableToolbar"><Filter value={query} set={setQuery} label="Search charges" /><input type="month" aria-label="Billing month" required value={period} onChange={e => { if (e.target.value) setPeriod(e.target.value); }} /><Select aria-label="Rent status" value={scope} onChange={e => setScope(e.target.value)}><option value="all">All statuses</option>{["Paid", "Part paid", "Overdue", "Unpaid"].map(s => <option key={s}>{s}</option>)}</Select></div>
-      {charges.length ? <div className="tableScroll"><table><thead><tr><th>Tenant / unit</th><th>Charge</th><th>Due</th><th>Billed</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody>{charges.map(c => {
+      {charges.length ? <PaginatedRows rows={charges} label="Rent ledger" resetKey={query+"|"+scope+"|"+period}>{visibleRows => <div className="tableScroll"><table><thead><tr><th>Tenant / unit</th><th>Charge</th><th>Due</th><th>Billed</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead><tbody>{visibleRows.map(c => {
         const { lease, unit } = unitFor(w, c.lease);
         return <tr key={c.id}><td><button className="tableLink" onClick={() => open({ kind: "lease", id: c.lease })}>{lease?.tenant} · {unit?.name}</button></td><td>{c.type}</td><td>{dateLabel(dueDate(w, c))}</td><td>{money(c.amount)}</td><td>{money(paid(w, c.id))}</td><td className="amount">{money(balance(w, c))}</td><td><Badge value={chargeStatus(w, c)} /></td></tr>;
-      })}</tbody></table></div> : <Empty title="No matching charges">Run billing for this month or adjust the filters.</Empty>}</section>
+      })}</tbody></table></div>}</PaginatedRows> : <Empty title="No matching charges">Run billing for this month or adjust the filters.</Empty>}</section>
     </>;
   }
 
@@ -89,9 +90,9 @@ export function WorkspaceScreen({ workspace: w, section, open, change, go }: { w
     const payments = w.payments.filter(p => matches(p) && (review ? p.state === "Pending" || (p.state === "Confirmed" && (!p.lease || !p.settled)) : scope === "all" || p.state === scope)).sort((a, b) => b.date.localeCompare(a.date));
     const toSettle = w.payments.filter(p => p.state === "Confirmed" && !p.settled).reduce((sum, p) => sum + p.amount, 0);
     return <>
-      <Head title={review ? "Reconciliation" : "Payments"} copy={review ? "Match digital payments, confirm pending transactions, and track settlement." : "Review digital transactions, payment statuses, and receipts."}>{!review && <button className="btn secondary" onClick={() => csv("rentflow-payments", [["Reference", "Payer", "Method", "Date", "Status", "Amount", "Settled"], ...payments.map(p => [p.id, p.payer, p.method, p.date, p.state, p.amount, p.settled ? "Yes" : "No"] as const).map(row => [...row])])}><Download size={17} /> Export</button>}</Head>
+      <Head title={review ? "Reconciliation" : "Payments"} copy={review ? "Match digital payments, confirm pending transactions, and track settlement." : "Review digital transactions, payment statuses, and receipts."}>{!review && <button className="btn secondary" onClick={() => csv("rentwealth-payments", [["Reference", "Payer", "Method", "Date", "Status", "Amount", "Settled"], ...payments.map(p => [p.id, p.payer, p.method, p.date, p.state, p.amount, p.settled ? "Yes" : "No"] as const).map(row => [...row])])}><Download size={17} /> Export</button>}</Head>
       {review && <div className="miniGrid"><div className="card mini"><small>Unmatched</small><strong>{w.payments.filter(p => p.state === "Confirmed" && !p.lease).length}</strong></div><div className="card mini"><small>Pending</small><strong>{w.payments.filter(p => p.state === "Pending").length}</strong></div><div className="card mini"><small>Awaiting settlement</small><strong>{money(toSettle)}</strong></div></div>}
-      <section className="card"><div className="tableToolbar"><Filter value={query} set={setQuery} label="Search payments" />{!review && <Select aria-label="Payment status" value={scope} onChange={e => setScope(e.target.value)}><option value="all">All statuses</option>{["Confirmed", "Pending", "Failed", "Reversed"].map(s => <option key={s}>{s}</option>)}</Select>}</div><PaymentsTable workspace={w} payments={payments} onPayment={p => open({ kind: "payment", id: p.id })} /></section>
+      <section className="card"><div className="tableToolbar"><Filter value={query} set={setQuery} label="Search payments" />{!review && <Select aria-label="Payment status" value={scope} onChange={e => setScope(e.target.value)}><option value="all">All statuses</option>{["Confirmed", "Pending", "Failed", "Reversed"].map(s => <option key={s}>{s}</option>)}</Select>}</div><PaymentsTable workspace={w} payments={payments} filterKey={query+"|"+scope} onPayment={p => open({ kind: "payment", id: p.id })} /></section>
     </>;
   }
 
@@ -103,7 +104,7 @@ export function WorkspaceScreen({ workspace: w, section, open, change, go }: { w
         change(current => current, `Recorded simulated reminders for ${tenants} ${tenants === 1 ? "lease" : "leases"}.`);
       }}>Run scheduled reminders</button></Head>
       <section className="card"><div className="cardHead"><div><h2>Overdue balances</h2><p>Reminders use the amount still due. Delivery is simulated.</p></div></div>
-      {late.length ? <div className="tableScroll"><table><thead><tr><th>Tenant</th><th>Billing period</th><th>Overdue</th><th>Action</th></tr></thead><tbody>{late.map(c => <tr key={c.id}><td>{unitFor(w, c.lease).lease?.tenant}</td><td>{monthName(c.month)}</td><td className="amount">{money(overdue(w, c))}</td><td><button className="textButton" onClick={() => open({ kind: "remind", id: c.id })}>Preview reminder</button></td></tr>)}</tbody></table></div> : <Empty title="No overdue balances" />}</section>
+      {late.length ? <PaginatedRows rows={late} label="Overdue balances" resetKey={period}>{visibleRows => <div className="tableScroll"><table><thead><tr><th>Tenant</th><th>Billing period</th><th>Overdue</th><th>Action</th></tr></thead><tbody>{visibleRows.map(c => <tr key={c.id}><td>{unitFor(w, c.lease).lease?.tenant}</td><td>{monthName(c.month)}</td><td className="amount">{money(overdue(w, c))}</td><td><button className="textButton" onClick={() => open({ kind: "remind", id: c.id })}>Preview reminder</button></td></tr>)}</tbody></table></div>}</PaginatedRows> : <Empty title="No overdue balances" />}</section>
     </>;
   }
 
@@ -114,8 +115,8 @@ export function WorkspaceScreen({ workspace: w, section, open, change, go }: { w
       return { name: p.name, billed: charges.reduce((n, c) => n + c.amount, 0), confirmed: charges.reduce((n, c) => n + paid(w, c.id), 0), onTime: charges.reduce((n, c) => n + paid(w, c.id, dueDate(w, c)), 0), overdue: charges.reduce((n, c) => n + overdue(w, c), 0) };
     });
     return <>
-      <Head title="Reports" copy="Compare billed, collected, and overdue rent by property."><button className="btn secondary" onClick={() => csv("rentflow-report-" + period, [["Property", "Billed", "Confirmed", "Paid by deadline", "Overdue"], ...results.map(r => [r.name, r.billed, r.confirmed, r.onTime, r.overdue])])}><Download size={17} /> Export report</button></Head>
-      <section className="card"><div className="tableToolbar"><input type="month" value={period} aria-label="Report month" onChange={e => { if (e.target.value) setPeriod(e.target.value); }} /></div><div className="tableScroll"><table><thead><tr><th>Property</th><th>Billed rent</th><th>Confirmed</th><th>Paid by final deadline</th><th>Overdue</th></tr></thead><tbody>{results.map(r => <tr key={r.name}><td className="amount">{r.name}</td><td>{money(r.billed)}</td><td>{money(r.confirmed)}</td><td>{money(r.onTime)}</td><td>{money(r.overdue)}</td></tr>)}</tbody></table></div></section>
+      <Head title="Reports" copy="Compare billed, collected, and overdue rent by property."><button className="btn secondary" onClick={() => csv("rentwealth-report-" + period, [["Property", "Billed", "Confirmed", "Paid by deadline", "Overdue"], ...results.map(r => [r.name, r.billed, r.confirmed, r.onTime, r.overdue])])}><Download size={17} /> Export report</button></Head>
+      <section className="card"><div className="tableToolbar"><input type="month" value={period} aria-label="Report month" onChange={e => { if (e.target.value) setPeriod(e.target.value); }} /></div><PaginatedRows rows={results} label="Property reports" resetKey={period}>{visibleRows => <div className="tableScroll"><table><thead><tr><th>Property</th><th>Billed rent</th><th>Confirmed</th><th>Paid by final deadline</th><th>Overdue</th></tr></thead><tbody>{visibleRows.map(r => <tr key={r.name}><td className="amount">{r.name}</td><td>{money(r.billed)}</td><td>{money(r.confirmed)}</td><td>{money(r.onTime)}</td><td>{money(r.overdue)}</td></tr>)}</tbody></table></div>}</PaginatedRows></section>
     </>;
   }
 
@@ -166,7 +167,7 @@ export function TenantScreen({ workspace: w, lease: l, guest, section, open, go,
 
   if (section === "history") {
     const payments = w.payments.filter(p => p.lease === l.id).sort((a, b) => b.date.localeCompare(a.date));
-    return <><Head title="Payment history" copy="See the status of your digital payments and download confirmed receipts." /><section className="card"><PaymentsTable workspace={w} payments={payments} onPayment={p => open({ kind: "payment", id: p.id })} /></section></>;
+    return <><Head title="Payment history" copy="See the status of your digital payments and download confirmed receipts." /><section className="card"><PaymentsTable workspace={w} payments={payments} filterKey={l.id} onPayment={p => open({ kind: "payment", id: p.id })} /></section></>;
   }
 
   return <>
@@ -178,10 +179,10 @@ export function TenantScreen({ workspace: w, lease: l, guest, section, open, go,
     </section>
     <div className="tenantGrid">
       <section className="card tenantProgress"><div className="cardHead"><div><h2>Rent progress</h2><p>Every confirmed portion lowers your balance.</p></div>{rent && <Badge value={chargeStatus(w, rent)} />}</div><div className="tenantProgressBody"><div className="tenantTrack" role="progressbar" aria-label="Current month rent paid" aria-valuemin={0} aria-valuemax={100} aria-valuenow={total ? Math.round(100 * paidRent / total) : 0}><i style={{ width: `${total ? 100 * paidRent / total : 0}%` }} /></div><div className="progressLabels"><span><b>{money(paidRent)}</b> paid</span><span>{money(total)} billed</span></div>{l.plan?.month === demoMonth && <ul className="planList">{l.plan.items.map((item, i) => <li key={i}><span>{dateLabel(item.due)}</span><b>{money(item.amount)}</b><Badge value={paidRent >= l.plan!.items.slice(0, i + 1).reduce((sum, part) => sum + part.amount, 0) ? "Paid" : item.due < demoDate ? "Overdue" : "Scheduled"} /></li>)}</ul>}</div></section>
-      <section className="card tenantDetails"><div className="cardHead"><div><h2>Lease details</h2><p>Use this reference for contributions.</p></div><span className="metricIcon violet"><KeyRound size={18} /></span></div><div className="tenantFacts"><div><span>Payment reference</span><b>{l.id}</b></div><div><span>Other overdue balances</span><b>{money(older)}</b></div><div><span>Available credit</span><b>{money(credit)}</b></div></div></section>
+      <section className="card tenantDetails"><div className="cardHead"><div><h2>Lease details</h2><p>Use this reference for contributions.</p></div><span className="metricIcon violet"><KeyRound size={18} /></span></div><div className="tenantFacts"><div><span>Payment reference</span><b>{l.id}</b></div><div><span>Other overdue balances</span><b>{money(older)}</b></div><div><span>Unapplied payments</span><b>{money(credit)}</b></div></div></section>
     </div>
-    <section className="card"><div className="cardHead"><div><h2>Open charges</h2><p>Rent and other lease charges.</p></div><button className="btn secondary" onClick={() => go("history")}><FileText size={16} /> Payment history</button></div>
-    {openCharges.length ? <div className="tableScroll"><table><thead><tr><th>Charge</th><th>Period</th><th>Due date</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead><tbody>{openCharges.map(c => <tr key={c.id}><td className="amount">{c.type}</td><td>{monthName(c.month)}</td><td>{dateLabel(dueDate(w, c))}</td><td>{money(balance(w, c))}</td><td><Badge value={chargeStatus(w, c)} /></td><td><button className="textButton" onClick={() => open({ kind: "pay", id: c.id })}>Pay charge</button></td></tr>)}</tbody></table></div> : <Empty title="No open charges" />}</section>
+    <section className="card tenantCharges"><div className="cardHead"><div><h2>Open charges</h2><p>Rent and other lease charges.</p></div><button className="btn secondary" onClick={() => go("history")}><FileText size={16} /> Payment history</button></div>
+    {openCharges.length ? <PaginatedRows rows={openCharges} label="Open charges" resetKey={l.id}>{visibleRows => <div className="tableScroll"><table><thead><tr><th>Charge</th><th>Period</th><th>Due date</th><th>Balance</th><th>Status</th><th>Action</th></tr></thead><tbody>{visibleRows.map(c => <tr key={c.id}><td className="amount">{c.type}</td><td>{monthName(c.month)}</td><td>{dateLabel(dueDate(w, c))}</td><td>{money(balance(w, c))}</td><td><Badge value={chargeStatus(w, c)} /></td><td><button className="textButton" onClick={() => open({ kind: "pay", id: c.id })}>Pay charge</button></td></tr>)}</tbody></table></div>}</PaginatedRows> : <Empty title="No open charges" />}</section>
     {older > 0 && <div className="infoLine"><CircleAlert size={17} /> Earlier rent is listed separately so you can see which month each payment covers.</div>}
   </>;
 }

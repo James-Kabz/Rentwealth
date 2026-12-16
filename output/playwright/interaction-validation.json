@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "name": "Tenant starts with KES 18,000 paid and KES 17,000 remaining",
+      "passed": true
+    },
+    {
+      "name": "An amount greater than the remaining balance is invalid",
+      "passed": true
+    },
+    {
+      "name": "Review shows the KES 7,000 balance after a KES 10,000 portion",
+      "passed": true
+    },
+    {
+      "name": "Waiting for confirmation does not reduce the balance",
+      "passed": true
+    },
+    {
+      "name": "Focus remains inside the modal after changing steps",
+      "passed": true
+    },
+    {
+      "name": "Confirmed portion gives KES 28,000 paid and KES 7,000 remaining",
+      "passed": true
+    },
+    {
+      "name": "Landlord totals include the same confirmed portion",
+      "passed": true
+    },
+    {
+      "name": "Receipt is available for a confirmed payment",
+      "passed": true
+    },
+    {
+      "name": "Escape closes the payment dialog",
+      "passed": true
+    },
+    {
+      "name": "Landlord dashboard updates after the tenant payment",
+      "passed": true
+    },
+    {
+      "name": "Pending payment leaves KES 17,000 remaining",
+      "passed": true
+    },
+    {
+      "name": "Failed payment leaves KES 17,000 remaining",
+      "passed": true
+    },
+    {
+      "name": "A failed payment offers retry",
+      "passed": true
+    },
+    {
+      "name": "20-mobile-tenant: no page overflow and inputs have labels",
+      "passed": true
+    },
+    {
+      "name": "21-mobile-payment: no page overflow and inputs have labels",
+      "passed": true
+    },
+    {
+      "name": "22-mobile-onboarding: no page overflow and inputs have labels",
+      "passed": true
+    },
+    {
+      "name": "23-mobile-landlord: no page overflow and inputs have labels",
+      "passed": true
+    },
+    {
+      "name": "No browser page errors occurred",
+      "passed": true
+    }
+  ],
+  "mobile": [
+    {
+      "id": "20-mobile-tenant",
+      "horizontalOverflow": false,
+      "unlabelledControls": 0
+    },
+    {
+      "id": "21-mobile-payment",
+      "horizontalOverflow": false,
+      "unlabelledControls": 0
+    },
+    {
+      "id": "22-mobile-onboarding",
+      "horizontalOverflow": false,
+      "unlabelledControls": 0
+    },
+    {
+      "id": "23-mobile-landlord",
+      "horizontalOverflow": false,
+      "unlabelledControls": 0
+    }
+  ],
+  "pageErrors": [],
+  "passed": 18,
+  "total": 18
+}

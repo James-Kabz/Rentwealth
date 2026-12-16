@@ -1,0 +1,140 @@
+{
+  "screens": [
+    {
+      "id": "00-screen-library",
+      "title": "Screen library",
+      "path": "/screens/",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Good homes.Simpler rent.One portion at a time.",
+      "unlabelledControls": []
+    },
+    {
+      "id": "01-landlord-registration",
+      "title": "Landlord registration",
+      "path": "/start/",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "A simpler wayto collect rent.Every portion counts.",
+      "unlabelledControls": []
+    },
+    {
+      "id": "02-welcome-dashboard",
+      "title": "New workspace dashboard",
+      "path": "/?screen=welcome",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Your workspace is ready.",
+      "unlabelledControls": []
+    },
+    {
+      "id": "03-mixed-unit-layouts",
+      "title": "Mixed unit layouts",
+      "path": "/?screen=setup-units",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Units",
+      "unlabelledControls": []
+    },
+    {
+      "id": "04-tenant-invitation",
+      "title": "Tenant invitation and assignment",
+      "path": "/?screen=setup-tenant",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Residents & leases",
+      "unlabelledControls": []
+    },
+    {
+      "id": "05-collections-overview",
+      "title": "Collections overview",
+      "path": "/?screen=overview",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Collections overview",
+      "unlabelledControls": []
+    },
+    {
+      "id": "06-property-portfolio",
+      "title": "Property portfolio",
+      "path": "/?screen=properties",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Properties",
+      "unlabelledControls": []
+    },
+    {
+      "id": "07-unit-inventory",
+      "title": "Unit inventory",
+      "path": "/?screen=units",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Units",
+      "unlabelledControls": []
+    },
+    {
+      "id": "08-residents-and-leases",
+      "title": "Residents and leases",
+      "path": "/?screen=residents",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Residents & leases",
+      "unlabelledControls": []
+    },
+    {
+      "id": "09-rent-ledger",
+      "title": "Monthly rent ledger",
+      "path": "/?screen=invoices",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Rent ledger",
+      "unlabelledControls": []
+    },
+    {
+      "id": "10-payment-activity",
+      "title": "Digital payment activity",
+      "path": "/?screen=payments",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Payments",
+      "unlabelledControls": []
+    },
+    {
+      "id": "11-reconciliation",
+      "title": "Payment reconciliation",
+      "path": "/?screen=reconciliation",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Reconciliation",
+      "unlabelledControls": []
+    },
+    {
+      "id": "12-tenant-rent",
+      "title": "Tenant rent home",
+      "path": "/?screen=tenant",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "My rent",
+      "unlabelledControls": []
+    },
+    {
+      "id": "13-choose-a-portion",
+      "title": "Choose a portion",
+      "path": "/?screen=pay",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "My rent",
+      "unlabelledControls": []
+    },
+    {
+      "id": "17-tenant-history",
+      "title": "Tenant payment history",
+      "path": "/?screen=history",
+      "viewport": "1440\u00d71000",
+      "horizontalOverflow": false,
+      "heading": "Payment history",
+      "unlabelledControls": []
+    }
+  ],
+  "pageErrors": []
+}

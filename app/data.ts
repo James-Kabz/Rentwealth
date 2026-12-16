@@ -1,13 +1,13 @@
 export type Property = { id: string; name: string; location: string };
 export type Unit = { id: string; property: string; name: string; type: string; rent: number; maintenance?: boolean };
 export type Installment = { due: string; amount: number };
-export type Lease = { id: string; unit: string; tenant: string; email: string; rent: number; start: string; end?: string; plan?: { month: string; items: Installment[] } };
+export type Lease = { id: string; unit: string; tenant: string; email: string; rent: number; start: string; end?: string; graceDays?: number; plan?: { month: string; items: Installment[] } };
 export type ChargeKind = "Rent" | "Utilities" | "Deposit" | "Parking" | "Service charge";
 export type Charge = { id: string; lease: string; month: string; type: ChargeKind; amount: number; due: string; note?: string };
 export type PaymentState = "Confirmed" | "Pending" | "Failed" | "Reversed";
 export type PaymentMethod = "M-Pesa" | "Bank transfer";
 export type Allocation = { charge: string; amount: number };
-export type Payment = { id: string; lease?: string; amount: number; date: string; payer: string; method: PaymentMethod; state: PaymentState; settled?: boolean; target?: string; allocations: Allocation[] };
+export type Payment = { id: string; lease?: string; amount: number; date: string; payer: string; method: PaymentMethod; state: PaymentState; settled?: boolean; fundingSource?: "tenant" | "lender" | "third_party"; target?: string; allocations: Allocation[] };
 export type Workspace = { id: string; name: string; properties: Property[]; units: Unit[]; leases: Lease[]; charges: Charge[]; payments: Payment[]; activity: string[]; settings: { dueDay: number; method: PaymentMethod; account: string; allocation: "Oldest first" | "Selected charge"; reminders: boolean; plan: "Starter" | "Portfolio" } };
 
 export const demoDate = "2026-12-08";
@@ -180,5 +180,5 @@ export function receipt(w: Workspace, p: Payment) {
     ["Property and unit", [property?.name, unit?.name].filter(Boolean).join(" · ") || "Unassigned"], ["Method", p.method], ["Amount", money(p.amount)],
     ...p.allocations.map(a => { const c = w.charges.find(charge => charge.id === a.charge); return [c ? `${dateLabel(c.month, { month: "long", year: "numeric" })} ${c.type.toLowerCase()}` : a.charge, money(a.amount)]; }),
   ];
-  download(`${p.id}-receipt.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Receipt ${escape(p.id)}</title><style>body{font:16px system-ui;color:#201b37;margin:4rem auto;max-width:42rem;padding:1rem}header{border-bottom:2px solid #6946dc}dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}dd{margin:0;font-weight:600}</style><header><p>Rentflow · ${escape(w.name)}</p><h1>Payment receipt</h1><p>Simulated payment · demo only</p></header><dl>${rows.map(([key, value]) => `<dt>${escape(key)}</dt><dd>${escape(value)}</dd>`).join("")}</dl></html>`, "text/html;charset=utf-8");
+  download(`${p.id}-receipt.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Receipt ${escape(p.id)}</title><style>body{font:16px system-ui;color:#201b37;margin:4rem auto;max-width:42rem;padding:1rem}header{border-bottom:2px solid #6946dc}dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}dd{margin:0;font-weight:600}</style><header><p>RentWealth · ${escape(w.name)}</p><h1>Payment receipt</h1><p>Simulated payment · demo only</p></header><dl>${rows.map(([key, value]) => `<dt>${escape(key)}</dt><dd>${escape(value)}</dd>`).join("")}</dl></html>`, "text/html;charset=utf-8");
 }

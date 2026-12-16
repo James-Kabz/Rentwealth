@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowLeftRight, Building2, CircleAlert, Download, KeyRound, Link2, ReceiptText, Search, Smartphone } from "lucide-react";
+import { ArrowLeftRight, Building2, CircleAlert, CheckCheck, Download, KeyRound, Link2, ReceiptText, Search, Smartphone } from "lucide-react";
 import { allocate, applyCredit, balance, dateLabel, demoDate, demoMonth, dueDate, kinds, leaseCredit, money, newRent, overdue, paid, receipt, uid, unitFor, type Charge, type ChargeKind, type Lease, type Payment, type PaymentState, type Workspace } from "./data";
 import { Badge, Empty, Field, Modal, Select } from "./ui";
 import { copyPayLink, PaymentSummary, type Action, type Update } from "./screens";
+import { createDemoInvitation } from "./tenant-invites";
 
 type DialogProps = { w: Workspace; action: Action; open: (a: Action) => void; close: () => void; change: Update; go: (s: string) => void; context: "landlord" | "tenant" | "guest"; reset: () => void };
 
@@ -95,6 +96,7 @@ function Form({ title, description, close, label, submit, children }: { title: s
 }
 
 function Assign({ w, action, change, close, open }: DialogProps) {
+  const [createdInvite, setCreatedInvite] = useState<{url: string; lease: Lease} | null>(null);
   const [start, setStart] = useState(demoDate);
   const latest = (unit: string) => w.leases.filter(l => l.unit === unit).every(l => l.end && l.end < start);
   const options = w.units.filter(u => !u.maintenance && latest(u.id));
@@ -103,14 +105,18 @@ function Assign({ w, action, change, close, open }: DialogProps) {
   const unit = options.find(u => u.id === selected);
   const property = w.properties.find(p => p.id === unit?.property);
 
-  return <Form title="Assign tenant" description="Link a tenant to a unit and set the agreed rent." close={close} label="Create lease" submit={data => {
+  if (createdInvite) return <InvitationReady url={createdInvite.url} lease={createdInvite.lease} close={close} />;
+
+  return <Form title="Assign tenant" description="Link a tenant to a unit and set the agreed rent." close={close} label="Create lease & invitation" submit={data => {
     const tenant = text(data, "tenant"), email = text(data, "email"), amount = value(data, "rent"), end = text(data, "end");
     if (!unit || !tenant || !email || !Number.isInteger(amount) || amount <= 0) return "Choose an available unit and enter valid tenant and rent details.";
     if (!start || (end && end < start)) return "The end date must fall on or after the start date.";
     const lease: Lease = { id: uid("RF"), unit: unit.id, tenant, email, rent: amount, start, end: end || undefined };
     const firstRent = data.has("bill") ? newRent(w, lease, dateMonth(start), data.has("prorate")) : undefined;
+    let url: string;
+    try { url = createDemoInvitation(w, lease); } catch { return "The preview couldn’t prepare the invitation. Check browser storage and try again."; }
     change(current => ({ ...current, leases: [...current.leases, lease], charges: firstRent ? [...current.charges, firstRent] : current.charges }), `Assigned ${tenant} to Unit ${unit.name}.`);
-    close();
+    setCreatedInvite({url,lease});
   }}>
     <div className="splitFields"><Field label="Lease start"><input type="date" name="start" required value={start} onChange={e => { if (e.target.value) { setStart(e.target.value); setRent(null); } }} /></Field><Field label="Lease end (optional)"><input type="date" name="end" min={start} /></Field></div>
     <Field label="Available unit"><Select required value={unit?.id ?? ""} onChange={e => { setSelected(e.target.value); setRent(null); }}><option value="" disabled>Select a unit</option>{options.map(u => <option key={u.id} value={u.id}>{w.properties.find(p => p.id === u.property)?.name} · {u.name} · {u.type}</option>)}</Select></Field>
@@ -123,34 +129,55 @@ function Assign({ w, action, change, close, open }: DialogProps) {
   </Form>;
 }
 
+function InvitationReady({url,lease,close}:{url:string;lease:Lease;close:()=>void}) {
+  const [copyStatus,setCopyStatus] = useState("");
+  return <Modal title="Tenant invitation ready" description="Preview the tenant’s quick signup." onClose={close}><div className="inviteReady"><div className="chosenUnit"><KeyRound size={19}/><span>{lease.tenant}</span><b>{money(lease.rent)} / month</b></div><p>The invitation is prepared for <strong>{lease.email}</strong>. Their assigned unit and rent are already included.</p><a className="btn primary" href={url}>Open tenant invitation</a><button className="btn secondary" onClick={() => navigator.clipboard.writeText(url).then(() => setCopyStatus("Demo invitation link copied.")).catch(() => setCopyStatus("Couldn’t copy the link. Open the invitation and copy its address."))}><Link2 size={16}/> Copy invitation link</button><p className="formHint">No email is sent in this preview. Newly created invitations and leases work in this browser; the sample invitation in the screen library can be opened independently.</p><p role="status" className="formHint">{copyStatus}</p></div></Modal>;
+}
+
 function Pay({ w, charge, context, change, close, open }: DialogProps & { charge: Charge }) {
   const [amount, setAmount] = useState("");
   const [outcome, setOutcome] = useState<PaymentState>("Confirmed");
+  const [stage, setStage] = useState<"amount" | "review" | "waiting">("amount");
+  const [payer, setPayer] = useState("");
   const rest = balance(w, charge);
   const { lease, unit, property } = unitFor(w, charge.lease);
   const guest = context === "guest";
-  const oldest = w.settings.allocation === "Oldest first" && !guest;
-  return <Form title={guest ? "Contribute a portion" : "Make a digital rent payment"} description="Simulated checkout. No money moves and no account details are required." close={close} label={outcome === "Confirmed" ? "Confirm demo payment" : "Simulate payment"} submit={data => {
-    const part = Number(amount);
-    if (!lease || !Number.isInteger(part) || part <= 0 || !rest || (guest && part > rest)) return "Enter a valid whole amount for this balance.";
-    const payer = guest ? text(data, "payer") : lease.tenant;
-    if (!payer) return "Enter the payer name.";
-    const payment: Payment = { id: uid("RF-P"), lease: lease.id, amount: part, payer, date: demoDate, method: w.settings.method, state: outcome, settled: false, target: oldest ? undefined : charge.id, allocations: [] };
-    const selected = oldest ? undefined : charge.id;
-    const record = outcome === "Confirmed" ? allocate(w, payment, lease.id, selected) : payment;
-    change(current => ({ ...current, payments: [record, ...current.payments] }), outcome === "Confirmed" ? `${money(part)} demo payment confirmed.` : `Demo payment recorded as ${outcome.toLowerCase()}.`);
+  function finish() {
+    if (!lease) return;
+    const payment: Payment = { id: uid("RF-P"), lease: lease.id, amount: Number(amount), payer: guest ? payer : lease.tenant, date: demoDate, method: w.settings.method, state: outcome, settled: false, target: charge.id, allocations: [] };
+    const record = outcome === "Confirmed" ? allocate(w, payment, lease.id, charge.id) : payment;
+    change(current => ({ ...current, payments: [record, ...current.payments] }), outcome === "Confirmed" ? `${money(Number(amount))} demo payment confirmed.` : `Demo payment recorded as ${outcome.toLowerCase()}.`);
     if (guest) close(); else open({ kind: "payment", id: record.id });
+  }
+  if (stage === "waiting") return <Modal title="Waiting for confirmation" description="Demo payment · No money moves" onClose={close}>
+    <div className="checkoutWaiting"><span className="waitingPhone"><Smartphone size={31}/></span><h3>Approve your rent payment</h3><p>In the live pilot, you’ll approve the M-Pesa prompt on your phone. This preview does not send a prompt.</p><strong>{money(Number(amount))}</strong><span>{property?.name} · Unit {unit?.name}</span><div className="pendingCallout">Your balance changes only after payment is verified.</div></div>
+    <div className="demoControl"><small>PREVIEW CONTROL</small><button className="btn primary" onClick={finish}>{outcome === "Confirmed" ? "Complete simulated payment" : `Simulate ${outcome.toLowerCase()} result`}</button></div>
+  </Modal>;
+  if (stage === "review") return <Modal title="Review your payment" description="A smaller payment. A step closer to paid." onClose={close}>
+    <div className="checkoutUnit"><Building2 size={21}/><div><strong>{property?.name}</strong><span>Unit {unit?.name} · {lease?.tenant}</span></div><Badge value={paid(w,charge.id)>0 ? "Part paid" : "Unpaid"}/></div>
+    <dl className="checkoutBreakdown"><dt>Monthly rent</dt><dd>{money(charge.amount)}</dd><dt>Already paid</dt><dd>{money(paid(w,charge.id))}</dd><dt>This payment</dt><dd>{money(Number(amount))}</dd></dl>
+    <div className="checkoutRemaining"><span>Balance after confirmation</span><strong>{money(Math.max(0,rest-Number(amount)))}</strong></div>
+    <div className="checkoutProvider"><Smartphone size={21}/><div><strong>{w.settings.method}</strong><span>Planned provider: Paystack · Kenya / KES</span></div><span className="flatTag">Demo</span></div>
+    <p className="formHint">Review this amount before continuing. No fee is charged or calculated in this preview.</p>
+    <div className="modalButtons"><button className="btn secondary" onClick={() => setStage("amount")}>Change amount</button><button className="btn primary" onClick={() => setStage("waiting")}>Continue to demo checkout</button></div>
+  </Modal>;
+  return <Form title={guest ? "Contribute a portion" : "Pay rent, at your pace."} description="Choose a portion that works for you. Demo payment only." close={close} label="Review payment" submit={() => {
+    const part = Number(amount);
+    if (!lease || !Number.isInteger(part) || part <= 0 || part > rest) return "Enter a whole amount between KES 1 and the remaining balance.";
+    if (guest && !payer.trim()) return "Enter the payer name.";
+    setStage("review");
   }}>
-    <div className="chosenUnit"><Smartphone size={18} /><span>{w.settings.method} · {property?.name} {unit?.name}</span><b>{money(rest)} due</b></div>
-    {guest && <Field label="Payer name"><input name="payer" required placeholder="Name on the demo receipt" /></Field>}
-    <Field label="Payment amount (KES)" hint={oldest ? "This workspace applies payments to the oldest open charges first." : guest ? undefined : "Any surplus is recorded as available lease credit."}><input name="amount" type="number" autoFocus required min={1} max={guest ? rest : undefined} placeholder="Enter a portion" value={amount} onChange={e => setAmount(e.target.value)} /></Field>
-    <div className="amountShortcuts">{[5000, 10000].filter(n => n < rest).map(n => <button type="button" className={Number(amount) === n ? "chosen" : ""} key={n} onClick={() => setAmount(String(n))}>{money(n)}</button>)}<button type="button" className={Number(amount) === rest ? "chosen" : ""} onClick={() => setAmount(String(rest))}>Full balance</button></div>
-    {rest === 0 && <p className="formHint">This charge has been paid in full.</p>}
-    {!guest && <Field label="Demo outcome"><Select value={outcome} onChange={e => setOutcome(e.target.value as PaymentState)}><option>Confirmed</option><option>Pending</option><option>Failed</option></Select></Field>}
+    <div className="checkoutUnit"><Building2 size={21}/><div><strong>{property?.name} · {unit?.name}</strong><span>{dateLabel(charge.month,{month:"long",year:"numeric"})} rent</span></div></div>
+    <div className="checkoutBalance"><span>Remaining rent</span><strong>{money(rest)}</strong><small>of {money(charge.amount)} · Due {dateLabel(dueDate(w,charge))}</small></div>
+    {guest && <Field label="Payer name"><input required value={payer} onChange={e => setPayer(e.target.value)} placeholder="Name for the demo receipt" /></Field>}
+    <Field label="How much would you like to pay? (KES)" hint="Every confirmed portion reduces your rent balance."><input name="amount" type="number" autoFocus required min={1} max={rest} placeholder="Enter your amount" value={amount} onChange={e => setAmount(e.target.value)} /></Field>
+    <div className="amountShortcuts">{[5000,10000].filter(n => n < rest).map(n => <button type="button" className={Number(amount)===n ? "chosen":""} key={n} onClick={() => setAmount(String(n))}>{money(n)}</button>)}<button type="button" className={Number(amount)===rest ? "chosen":""} onClick={() => setAmount(String(rest))}>Full balance</button></div>
+    {Number(amount)>0 && Number(amount)<=rest && <div className="checkoutPreview"><span>Balance after this portion</span><b>{money(rest-Number(amount))}</b></div>}
+    {!guest && <details className="scenarioControls"><summary>Preview other payment outcomes</summary><Field label="Simulated result"><Select value={outcome} onChange={e => setOutcome(e.target.value as PaymentState)}><option>Confirmed</option><option>Pending</option><option>Failed</option></Select></Field></details>}
   </Form>;
 }
 
-function PaymentDetail({ w, payment: p, close, context, change }: DialogProps & { payment: Payment }) {
+function PaymentDetail({ w, payment: p, close, context, change, open }: DialogProps & { payment: Payment }) {
   const [leaseId, setLeaseId] = useState(p.lease ?? "");
   const [chargeId, setChargeId] = useState(p.target ?? "");
   const [confirmReversal, setConfirmReversal] = useState(false);
@@ -165,8 +192,12 @@ function PaymentDetail({ w, payment: p, close, context, change }: DialogProps & 
     const next = allocate(w, { ...p, state: "Confirmed", target: chargeId || undefined, date: p.state === "Pending" ? demoDate : p.date }, leaseId, chargeId || undefined);
     save(next, p.state === "Pending" ? "Pending demo payment confirmed." : "Demo payment matched to the lease.");
   }
-  return <Modal title="Payment details" description="Simulated digital transaction" onClose={close}>
+  return <Modal title={p.state === "Confirmed" ? "Payment confirmed" : p.state === "Pending" ? "Payment is pending" : p.state === "Failed" ? "Payment unsuccessful" : "Payment details"} description="Demo transaction · No money moved" onClose={close}>
+    {p.state === "Confirmed" && <div className="receiptSuccess"><CheckCheck size={22}/><span>Your portion has been added to your rent.</span></div>}
+    {(p.state === "Pending" || p.state === "Failed") && <div className="pendingCallout">{p.state === "Pending" ? "Your balance is unchanged while confirmation is pending." : "Your balance is unchanged. You can try again."}</div>}
     <PaymentSummary w={w} p={p} />
+    {p.state === "Confirmed" && p.lease && <div className="checkoutRemaining"><span>Remaining monthly rent</span><strong>{money(w.charges.filter(c => c.lease===p.lease && c.month===demoMonth && c.type==="Rent").reduce((sum,c)=>sum+balance(w,c),0))}</strong></div>}
+    {p.state === "Failed" && p.target && <div className="modalButtons"><button className="btn primary" onClick={() => open({kind:"pay",id:p.target})}>Try again</button></div>}
     {admin && (p.state === "Pending" || (p.state === "Confirmed" && !p.lease)) && <form className="modalForm reconciliationForm" onSubmit={confirm}>
       <Field label="Match to a lease"><Select required value={leaseId} onChange={e => { setLeaseId(e.target.value); setChargeId(""); }}><option value="" disabled>Select lease</option>{w.leases.map(l => <option key={l.id} value={l.id}>{l.tenant} · {unitFor(w, l.id).unit?.name}</option>)}</Select></Field>
       <Field label="Allocate to"><Select value={chargeId} onChange={e => setChargeId(e.target.value)}><option value="">Oldest open charges</option>{openCharges.map(c => <option key={c.id} value={c.id}>{c.month} · {c.type} · {money(balance(w, c))}</option>)}</Select></Field>
@@ -184,6 +215,8 @@ function PaymentDetail({ w, payment: p, close, context, change }: DialogProps & 
 }
 
 function LeaseDetail({ w, lease: l, close, open, change }: DialogProps & { lease: Lease }) {
+  const [inviteUrl, setInviteUrl] = useState<string | null>(null);
+  const [inviteError, setInviteError] = useState("");
   const { unit, property } = unitFor(w, l.id);
   const [edit, setEdit] = useState<"end" | "move" | "renew" | null>(null);
   const invoices = w.charges.filter(c => c.lease === l.id).sort((a, b) => b.month.localeCompare(a.month));
@@ -191,6 +224,7 @@ function LeaseDetail({ w, lease: l, close, open, change }: DialogProps & { lease
   const credit = leaseCredit(w, l.id);
   const ended = !!l.end && l.end < demoDate;
   const optionUnits = w.units.filter(u => u.id !== l.unit && !u.maintenance && w.leases.filter(lease => lease.unit === u.id).every(lease => lease.end && lease.end < demoDate));
+  if (inviteUrl) return <InvitationReady url={inviteUrl} lease={l} close={() => setInviteUrl(null)} />;
   if (edit) return <Form title={edit === "move" ? "Move tenant" : edit === "renew" ? "Update lease terms" : "End lease"} description={edit === "move" ? "The old lease and its payment history are kept. The new unit gets a new lease and reference." : edit === "renew" ? "Changes apply to rent bills generated after this update." : "Existing rent and payment records remain available."} close={() => setEdit(null)} label={edit === "move" ? "Move tenant" : edit === "renew" ? "Save terms" : "End lease"} submit={data => {
     const end = text(data, "end");
     if ((edit === "end" && (!end || end < l.start)) || (end && end < demoDate && edit === "renew")) return "Choose a valid end date.";
@@ -215,11 +249,13 @@ function LeaseDetail({ w, lease: l, close, open, change }: DialogProps & { lease
   return <Modal title={l.tenant} description={`${property?.name} · Unit ${unit?.name} · ${l.id}`} onClose={close}>
     <div className="paymentSummary"><dl><dt>Monthly rent</dt><dd>{money(l.rent)}</dd><dt>Start date</dt><dd>{dateLabel(l.start)}</dd><dt>End date</dt><dd>{l.end ? dateLabel(l.end) : "Ongoing"}</dd><dt>Available credit</dt><dd>{money(credit)}</dd><dt>Open balance</dt><dd>{money(invoices.reduce((total, c) => total + balance(w, c), 0))}</dd></dl></div>
     <div className="leaseActions">
+      {!ended && <button className="btn primary" onClick={() => { try { setInviteUrl(createDemoInvitation(w,l)); } catch { setInviteError("The preview couldn’t create an invitation. Check browser storage."); } }}>Prepare tenant invitation</button>}
       <button className="btn secondary" onClick={() => open({ kind: "charge", id: l.id })}>Add charge</button>
       {currentRent && !ended && <button className="btn secondary" onClick={() => open({ kind: "plan", id: l.id })}>{l.plan ? "Edit installment plan" : "Set installment plan"}</button>}
       <button className="btn secondary" onClick={() => copyPayLink(w, l).then(() => change(current => current, "Demo payment link copied.", false)).catch(() => change(current => current, "Couldn’t copy the payment link.", false))}><Link2 size={16} /> Copy payment link</button>
       {!ended && <><button className="btn secondary" onClick={() => setEdit("renew")}>Update terms</button><button className="btn secondary" disabled={!optionUnits.length || l.start >= demoDate} onClick={() => setEdit("move")}><ArrowLeftRight size={16} /> Move tenant</button><button className="btn secondary" onClick={() => setEdit("end")}>End lease</button></>}
     </div>
+    {inviteError && <p className="formError" role="alert">{inviteError}</p>}
     <ul className="leaseInvoices">{invoices.map(c => <li key={c.id}><div><b>{dateLabel(c.month, { month: "short", year: "numeric" })} · {c.type}</b><small>Due {dateLabel(dueDate(w, c))}</small></div><strong>{money(balance(w, c))} due</strong>{credit > 0 && balance(w, c) > 0 && <button className="textButton" onClick={() => change(current => ({ ...current, payments: applyCredit(current, c) }), "Applied available credit to the charge.")}>Apply credit</button>}</li>)}</ul>
   </Modal>;
 }
