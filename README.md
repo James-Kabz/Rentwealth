@@ -15,6 +15,8 @@ This repository contains the current client prototype and the validated Laravel/
 
 ## Start here
 
+- **Continue on another laptop or chat:** [project context and confirmed decisions](docs/PROJECT-CONTEXT.md).
+
 - **Client presentation:** [30-screen atlas](output/pdf/RentWealth-Client-Pilot-Screens.pdf) and [screen images](output/current/).
 - **Prototype:** [walkthrough and demo limitations](docs/PROTOTYPE.md).
 - **Database:** [schema documentation](RentWealth-database/README.md), [permissions matrix](RentWealth-database/PERMISSIONS.md) and [data dictionary](RentWealth-database/data-dictionary.html).
