@@ -1,0 +1,32 @@
+{
+  "captured": 27,
+  "files": [
+    "output/current/library.png",
+    "output/current/signup.png",
+    "output/current/draft.png",
+    "output/current/overview.png",
+    "output/current/properties.png",
+    "output/current/units.png",
+    "output/current/residents.png",
+    "output/current/ledger.png",
+    "output/current/payments.png",
+    "output/current/reconciliation.png",
+    "output/current/reminders.png",
+    "output/current/settings.png",
+    "output/current/invite.png",
+    "output/current/tenant.png",
+    "output/current/portion.png",
+    "output/current/score.png",
+    "output/current/reports.png",
+    "output/current/ownership.png",
+    "output/current/admin.png",
+    "output/current/queue.png",
+    "output/current/workspaces.png",
+    "output/current/audit.png",
+    "output/current/mobile-signup.png",
+    "output/current/mobile-tenant.png",
+    "output/current/mobile-reports.png",
+    "output/current/mobile-ownership.png",
+    "output/current/mobile-admin.png"
+  ]
+}

@@ -3,7 +3,7 @@ async (page) => {
   page.on('pageerror',error=>errors.push(error.message));
   function check(name,passed){checks.push({name,passed});if(!passed)throw new Error(name);}
   async function state(){return page.evaluate(()=>{const w=JSON.parse(localStorage.getItem('rentwealth-pilot-screens-v1'))[0];const paid=w.payments.filter(p=>p.state==='Confirmed').flatMap(p=>p.allocations).filter(a=>a.charge==='INV-61').reduce((s,a)=>s+a.amount,0);return {paid,balance:35000-paid,latest:w.payments[0],decemberCollected:w.charges.filter(c=>c.month==='2026-12'&&c.type==='Rent').reduce((sum,c)=>sum+w.payments.filter(p=>p.state==='Confirmed').flatMap(p=>p.allocations).filter(a=>a.charge===c.id).reduce((s,a)=>s+a.amount,0),0)}});}
-  async function reset(){await page.evaluate(()=>localStorage.removeItem('rentwealth-pilot-screens-v1'));await page.goto('http://127.0.0.1:4178/?screen=pay');await page.waitForLoadState('networkidle');await page.getByRole('dialog').waitFor();}
+  async function reset(){await page.evaluate(()=>localStorage.removeItem('rentwealth-pilot-screens-v1'));await page.goto('http://127.0.0.1:4182/?screen=pay');await page.waitForLoadState('networkidle');await page.getByRole('dialog').waitFor();}
   await page.setViewportSize({width:1440,height:1000});
   await reset();check('Tenant starts with KES 18,000 paid and KES 17,000 remaining',(await state()).balance===17000);
   await page.getByRole('spinbutton').fill('17001');
@@ -25,10 +25,10 @@ async (page) => {
   await page.screenshot({path:'output/playwright/16-payment-confirmed.png',fullPage:true,animations:'disabled'});
   await page.keyboard.press('Escape');
   check('Escape closes the payment dialog',await page.locator('dialog[open]').count()===0);
-  await page.getByRole('button',{name:'Landlord view',exact:true}).click();
+  await page.getByLabel('Demo role').selectOption('landlord');
   check('Landlord dashboard updates after the tenant payment',(await page.locator('.metricGrid').innerText()).includes('229,000'));
   await page.screenshot({path:'output/playwright/24-landlord-updated.png',fullPage:true,animations:'disabled'});
-  await page.goto('http://127.0.0.1:4178/?screen=history');await page.waitForLoadState('networkidle');
+  await page.goto('http://127.0.0.1:4182/?screen=history');await page.waitForLoadState('networkidle');
   await page.screenshot({path:'output/playwright/17-tenant-history.png',fullPage:true,animations:'disabled'});
   for(const outcome of ['Pending','Failed']){
     await reset();await page.getByRole('button',{name:'KES 10,000',exact:true}).click();
@@ -46,7 +46,7 @@ async (page) => {
   await page.evaluate(()=>localStorage.removeItem('rentwealth-pilot-screens-v1'));
   await page.setViewportSize({width:390,height:844});
   for(const [id,path] of [['20-mobile-tenant','/?screen=tenant'],['21-mobile-payment','/?screen=pay'],['22-mobile-onboarding','/start/'],['23-mobile-landlord','/?screen=overview']]){
-    await page.goto('http://127.0.0.1:4178'+path);await page.waitForLoadState('networkidle');
+    await page.goto('http://127.0.0.1:4182'+path);await page.waitForLoadState('networkidle');
     if(id==='21-mobile-payment')await page.getByRole('dialog').waitFor();
     const layout=await page.evaluate(()=>({horizontalOverflow:document.documentElement.scrollWidth>window.innerWidth+1,unlabelledControls:[...document.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(el=>!el.labels?.length&&!el.getAttribute('aria-label')&&!el.getAttribute('aria-labelledby')).length}));
     check(`${id}: no page overflow and inputs have labels`,!layout.horizontalOverflow&&layout.unlabelledControls===0);

@@ -5,10 +5,10 @@ import { Building2, ChevronDown, X } from "lucide-react";
 import { initials } from "./data";
 
 export function Badge({ value }: { value: string }) {
-  const tone = ["Paid", "Confirmed", "Occupied", "Settled", "Active", "Offer accepted"].includes(value) ? "green"
-    : ["Overdue", "Failed", "Reversed", "Declined"].includes(value) ? "red"
-    : ["Pending", "Part paid", "Unmatched", "Awaiting settlement", "Maintenance", "Under review", "Submitted"].includes(value) ? "amber"
-    : ["Available", "Scheduled", "Portfolio", "Offer received"].includes(value) ? "purple" : "gray";
+  const tone = ["Paid", "Confirmed", "Occupied", "Settled", "Active", "Approved"].includes(value) ? "green"
+    : ["Overdue", "Failed", "Reversed", "Rejected", "Revoked"].includes(value) ? "red"
+    : ["Pending", "Part paid", "Unmatched", "Awaiting settlement", "Maintenance", "Under review", "Submitted", "Needs information"].includes(value) ? "amber"
+    : ["Available", "Scheduled", "Portfolio"].includes(value) ? "purple" : "gray";
   return <span className={`badge ${tone}`}><i />{value}</span>;
 }
 

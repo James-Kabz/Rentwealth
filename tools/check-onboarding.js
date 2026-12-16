@@ -2,7 +2,7 @@ async (page) => {
   const checks=[];
   const check=(name,passed)=>{checks.push({name,passed});if(!passed)throw new Error(name);};
   await page.setViewportSize({width:1440,height:1000});
-  await page.goto('http://127.0.0.1:4178/start/');
+  await page.goto('http://127.0.0.1:4182/start/');
   await page.getByRole('heading',{name:'Create your account.',exact:true}).waitFor();
   check('Signup asks only for name, email and password',await page.locator('form input').count()===3);
   check('No property steps are required before registration',await page.locator('nav[aria-label="Setup progress"]').count()===0);
@@ -34,12 +34,12 @@ async (page) => {
   await dialog.getByRole('button',{name:'Add property',exact:true}).click();
   await page.getByRole('heading',{name:'Alex’s first building',exact:true}).waitFor();
   check('Adding a property later does not force unit or tenant setup',await page.locator('dialog[open]').count()===0&&await page.getByRole('heading',{name:'Properties',exact:true}).isVisible());
-  await page.goto('http://127.0.0.1:4178/');await page.waitForLoadState('networkidle');
+  await page.goto('http://127.0.0.1:4182/');await page.waitForLoadState('networkidle');
   check('Returning to the app resumes the landlord’s own workspace',(await page.locator('.workspacePicker strong').innerText())==='Alex’s workspace');
   await page.setViewportSize({width:390,height:844});
-  await page.goto('http://127.0.0.1:4178/start/');await page.waitForLoadState('networkidle');
+  await page.goto('http://127.0.0.1:4182/start/');await page.waitForLoadState('networkidle');
   check('Short signup fits mobile without horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
-  await page.goto('http://127.0.0.1:4178/?screen=welcome');await page.waitForLoadState('networkidle');
+  await page.goto('http://127.0.0.1:4182/?screen=welcome');await page.waitForLoadState('networkidle');
   check('Optional new-workspace dashboard fits mobile without overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
   return {checks,passed:checks.filter(c=>c.passed).length,total:checks.length};
 }

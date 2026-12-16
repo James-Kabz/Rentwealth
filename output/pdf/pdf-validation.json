@@ -1,5 +1,5 @@
 {
-  "pages": 42,
-  "images": 42,
-  "titles_verified": true
+  "pages": 30,
+  "source": "output/current-screens.json",
+  "scope": "rent, authority verification, super admin, tenant-controlled score and reports"
 }

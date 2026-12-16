@@ -1,43 +1,13 @@
-# RentWealth pilot design decisions
+# RentWealth design decisions — revised pilot
 
-## User problem and evidence
+The landlord needs to get started quickly while tenants must be protected from unauthorised property collection. The chosen flow keeps a three-field signup and makes verification a visible, per-property task inside the workspace. An up-front identity/property wizard would add friction; blanket account approval would miss newly added buildings and management mandates.
 
-Landlords need to see rent arriving in portions without manually rebuilding each tenant's balance. Tenants need to see what they owe, choose an affordable portion and receive a clear verified-payment record. The one-month web MVP includes these tasks plus rent scoring and consented loan applications with lender review. Native mobile follows later.
+The existing violet grouped sidebar, cards, tables, dialogs, labels and pagination are reused. Landlord, tenant and super admin are separate demo views. Tenant acceptance remains bound to the invited house. The super admin navigation contains platform overview, workspaces, verification applications and audit only. It never lists personal rent scores.
 
-The existing Next.js demo, the Laravel schema and the conversation supplied the requirements. No user interviews were conducted. We assume a desktop-led landlord workspace and a mobile-led tenant portal, with Kenya as the initial illustrated payment market.
+Authority applications support draft, submission, review, needs-information, resubmission, approval, rejection and withdrawal. Revocation is a recorded reviewer action. Application evidence is synthetic metadata; independent review checkboxes are explicitly a simulation. Approval scopes to a property and expires. Collection readiness also binds to the reviewed account label and payment method.
 
-## Direction
+The loan area is replaced by private rent reports: tenant-initiated CSV download and consented, expiring, revocable snapshot shares. The shared view has no tenant picker, workspace navigation or financial decision controls. Consent starts unchecked; no email is sent. Browser-local sharing limitations are visible.
 
-We considered a separate visual mockup board and a reusable interactive screen set. The interactive set lets the client verify the payment behavior rather than infer it from arrows. It also preserves the established palette and navigation instead of introducing another visual system.
+New tables reuse pagination with 10/25/50 sizes, filtered counts and page reset. Controls have text labels and keyboard support; native modal focus/Escape behavior is preserved. New cards collapse to one column on narrow screens and tables scroll within their containers. Browser validation and screenshots are recorded in output. No user interviews or production security assessment are claimed.
 
-The landlord keeps the grouped sidebar, tables and summary metrics. Tenant navigation prioritizes My rent and Payment history, followed by My rent score and Loan applications. The remaining balance is the main figure, followed by the payment action and monthly progress. Registration is one page with name, email and password. It opens an empty workspace immediately. Properties, units and tenants are optional follow-up tasks in the dashboard; they never block signup. A guided wizard with a skip link was considered, but the single form removes more upfront decisions and makes deferral explicit.
-
-## Core payment journey
-
-Choose a portion → review the amount and resulting balance → wait for confirmation → show a receipt and updated balance. Pending and failed outcomes preserve the balance. This distinction is essential: initiating checkout is not receiving money.
-
-The preview simulates confirmation explicitly and labels all payments as demo transactions. A production Paystack checkout should replace this control while Laravel verifies webhooks, enforces idempotency, allocates funds and returns authoritative balances.
-
-A portion paid through the invoice's payment action targets that selected charge. Unmatched collections can be allocated separately in Reconciliation. This prevents a current-month payment review promising a balance change that is instead applied to older invoices.
-
-## Responsive and accessible behavior
-
-The sidebar collapses into a mobile menu. Tenant charges become stacked cards at narrow widths so amounts and pay actions remain visible. Payment dialogs fit the mobile viewport and receive focus when their step changes. Labels, native required/min/max validation, visible focus rings, textual status badges and Escape dismissal support operation without relying on color alone.
-
-## Evaluation
-
-The screen set supports the main tasks, uses familiar property/rent language, keeps the payment action findable and explains incomplete payment states. The copy distinguishes observed balances from the consented lender review workflow and simulated provider activity. Development checks cover the build, types, labels, overflow and actual balance behavior; client review and a full accessibility evaluation remain useful before production implementation.
-
-## Tenant invitation and month-one scope
-
-The landlord supplies the tenant identity, lease, unit and rent before sending an invitation. We chose a single password field over repeating name/email and property setup. The invited tenant enters the assigned home directly; returning users get a sign-in option for that same invitation. Mobile places the form first with a compact home summary so the primary action stays above the fold.
-
-The accepted portal hides demo workspace/tenant pickers and does not substitute the first sample lease when a binding is missing. This is prototype routing behavior; production identity checks and authorization belong to the Laravel API. See ONE-MONTH-PLAN.md for the tightly scoped four-week target, assumptions and later features.
-
-## Pagination and application scope
-
-All table views paginate after their search/access filters. The shared control shows the visible range and total, page size, numbered and first/previous/next/last navigation. Page changes never alter financial aggregates or exported data. Filter changes return to the first page and shrinking datasets clamp the current page.
-
-On narrow screens, loan rows become labelled cards so status and the application action stay visible. Review dialogs put decision controls before the collapsible status history. Accepted applications retain their offer amount and terms; consent and the shared report remain available in a disclosure panel.
-
-Scoring and loan applications are part of month one. Loan applications and decisions are shown separately from cash disbursement: a score supports review, consent governs the shared report, and accepting an offer does not imply funding. The native app and live loan servicing remain later work.
+Real authentication, document handling, authority registries, payment rails, country enablement, global tenant identity and score eligibility around platform blocks remain API work. The demo cannot establish ownership or bank acceptance of its illustrative score.

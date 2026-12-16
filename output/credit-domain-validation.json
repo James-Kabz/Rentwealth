@@ -1,6 +1,6 @@
 {
-  "passed": 33,
-  "total": 33,
+  "passed": 42,
+  "total": 42,
   "checks": [
     {
       "name": "Sample score uses the existing recorded payment outcomes",
@@ -83,55 +83,91 @@
       "passed": true
     },
     {
-      "name": "Application submission requires consent",
+      "name": "Seed property is approved for invitation and demo collections",
       "passed": true
     },
     {
-      "name": "Repeating a submission key does not duplicate the application",
+      "name": "An existing landlord approval does not approve a new property",
       "passed": true
     },
     {
-      "name": "An offer cannot bypass review",
+      "name": "Direct invitation guard rejects unverified property",
       "passed": true
     },
     {
-      "name": "A lender decision requires a note",
+      "name": "Manager submission requires owner mandate",
       "passed": true
     },
     {
-      "name": "Another tenant cannot accept this application",
+      "name": "A submitted application cannot be self-edited",
       "passed": true
     },
     {
-      "name": "The accepted offer has an ordered status history",
+      "name": "Approval cannot bypass review",
       "passed": true
     },
     {
-      "name": "Offer acceptance never creates rent money or boosts the score",
+      "name": "Reviewer role is required",
       "passed": true
     },
     {
-      "name": "Terminal decisions cannot silently return to review",
+      "name": "Review decisions require reasons",
       "passed": true
     },
     {
-      "name": "An application retains the consented score snapshot",
+      "name": "Resubmission increments evidence version and preserves history",
       "passed": true
     },
     {
-      "name": "A reviewed application can be declined with a recorded reason",
+      "name": "Approval requires independent checks",
       "passed": true
     },
     {
-      "name": "A declined decision is terminal",
+      "name": "Approval enables property A only",
       "passed": true
     },
     {
-      "name": "A tenant can withdraw their own submitted application",
+      "name": "Changing the payout account invalidates collection readiness",
       "passed": true
     },
     {
-      "name": "A withdrawn application cannot be reviewed",
+      "name": "Revocation blocks invitations and checkout",
+      "passed": true
+    },
+    {
+      "name": "Revocation preserves rent payments and score evidence",
+      "passed": true
+    },
+    {
+      "name": "A reviewer cannot review their own application",
+      "passed": true
+    },
+    {
+      "name": "Report sharing requires explicit consent",
+      "passed": true
+    },
+    {
+      "name": "Share snapshots the actual rent score",
+      "passed": true
+    },
+    {
+      "name": "Other tenants cannot revoke a share",
+      "passed": true
+    },
+    {
+      "name": "A revoked share is unavailable",
+      "passed": true
+    },
+    {
+      "name": "An expired share is unavailable",
+      "passed": true
+    },
+    {
+      "name": "Unaccepted invitation cannot activate after authority revocation",
+      "passed": true
+    },
+    {
+      "name": "Expired approval blocks checkout and invitations",
       "passed": true
     }
   ]

@@ -1,7 +1,7 @@
 async (page) => {
   const checks=[];
   const check=(name,passed)=>{checks.push({name,passed});if(!passed)throw new Error(name);};
-  const base='http://127.0.0.1:4178';
+  const base='http://127.0.0.1:4182';
   await page.setViewportSize({width:1440,height:1000});
   await page.goto(base+'/invite/?token=demo-b04');await page.waitForLoadState('networkidle');
   await page.evaluate(()=>{localStorage.removeItem('rentwealth-tenant-invites-v1');localStorage.removeItem('rentwealth-active-tenant-v1');localStorage.removeItem('rentwealth-pilot-screens-v1');});

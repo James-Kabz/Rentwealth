@@ -51,28 +51,3 @@ export function rentScore(w:Workspace,tenant:Lease) {
   },0);
   return {score,history,completedMonths:completed.length,onTimeMonths:completed.filter(m=>m.outcome==='Paid on time'||m.outcome==='Installment plan met').length,currentArrears,baseline:500,floor:300,ceiling:850};
 }
-
-export type LoanStatus='submitted'|'reviewing'|'offered'|'accepted'|'declined'|'withdrawn';
-export type DemoLoan = {id:string;key:string;subject:string;tenantName:string;tenantEmail:string;workspaceId:string;leaseId:string;partnerId:string;amount:number;termMonths:number;purpose:string;status:LoanStatus;score:number;recordedMonths:number;arrears:number;factsAsOf:string;report:ScoreMonth[];consentedAt:string;submittedAt:string;offerAmount?:number;offerTerms?:string;events:{status:LoanStatus;at:string;note:string}[]};
-export const loansKey='rentwealth-loan-applications-v1';
-export const demoPartner='pilot-lender-sandbox';
-export function readLoans():DemoLoan[]{const raw=localStorage.getItem(loansKey);if(!raw)return [];const parsed=JSON.parse(raw);return Array.isArray(parsed)?parsed:[];}
-export function submitLoan(w:Workspace,l:Lease,input:{amount:number;termMonths:number;purpose:string;consent:boolean;key:string}):DemoLoan{
-  if(!input.consent)throw new Error('Consent is required to share your rent report with this lender.');
-  if(!Number.isSafeInteger(input.amount)||input.amount<=0||!Number.isInteger(input.termMonths)||input.termMonths<1||input.termMonths>60||!input.purpose.trim())throw new Error('Enter a valid amount, repayment period and purpose.');
-  const loans=readLoans();const existing=loans.find(a=>a.key===input.key&&a.subject===tenantSubject(w,l));if(existing)return existing;
-  const snapshot=rentScore(w,l);const now=new Date().toISOString();
-  const row:DemoLoan={id:'RW-LA-'+crypto.randomUUID().slice(0,8).toUpperCase(),key:input.key,subject:tenantSubject(w,l),tenantName:l.tenant,tenantEmail:l.email,workspaceId:w.id,leaseId:l.id,partnerId:demoPartner,amount:input.amount,termMonths:input.termMonths,purpose:input.purpose.trim(),status:'submitted',score:snapshot.score,recordedMonths:snapshot.completedMonths,arrears:snapshot.currentArrears,factsAsOf:demoDate,report:snapshot.history,consentedAt:now,submittedAt:now,events:[{status:'submitted',at:now,note:'Tenant consented to share this rent report for the application. Demo submission only.'}]};
-  localStorage.setItem(loansKey,JSON.stringify([row,...loans]));return row;
-}
-const transitions:Record<LoanStatus,LoanStatus[]>={submitted:['reviewing','withdrawn'],reviewing:['offered','declined','withdrawn'],offered:['accepted','withdrawn'],accepted:[],declined:[],withdrawn:[]};
-export function transitionLoan(id:string,next:LoanStatus,note:string,actor:'tenant'|'lender',subject?:string,offer?:{amount:number;terms:string}):DemoLoan{
-  const loans=readLoans();const row=loans.find(l=>l.id===id);
-  if(!row||!transitions[row.status].includes(next))throw new Error('This application has changed. Review its current status.');
-  if(actor==='tenant'&&(row.subject!==subject||!['accepted','withdrawn'].includes(next)))throw new Error('This action is unavailable for this application.');
-  if(actor==='lender'&&(row.partnerId!==demoPartner||!['reviewing','offered','declined'].includes(next)))throw new Error('This application is unavailable to the demo lender.');
-  if(!note.trim())throw new Error('Enter a note explaining this update.');
-  if(next==='offered'&&(!offer||!Number.isSafeInteger(offer.amount)||offer.amount<=0||offer.amount>row.amount||!offer.terms.trim()))throw new Error('Enter a positive offer amount up to the requested amount and provide the terms.');
-  const updated={...row,status:next,offerAmount:offer?.amount??row.offerAmount,offerTerms:offer?.terms??row.offerTerms,events:[...row.events,{status:next,at:new Date().toISOString(),note:note.trim()}]};
-  localStorage.setItem(loansKey,JSON.stringify(loans.map(l=>l.id===id?updated:l)));return updated;
-}

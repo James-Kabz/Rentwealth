@@ -1,6 +1,8 @@
 import { demoDate, seed, type Lease, type Property, type Unit, type Workspace } from "./data";
 import { workspaceStorageKey } from "./onboarding";
 
+import { assertProperty } from "./verification-data";
+
 export const tenantInvitesKey = "rentwealth-tenant-invites-v1";
 export const activeTenantKey = "rentwealth-active-tenant-v1";
 export type DemoInvite = { token: string; workspaceId: string; leaseId: string; status: "pending" | "accepted" | "revoked"; expiresAt: string; acceptedAt?: string };
@@ -16,6 +18,8 @@ function invites(): Record<string, DemoInvite> {
   return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
 }
 export function createDemoInvitation(workspace: Workspace, lease: Lease): string {
+  const propertyId = workspace.units.find(u=>u.id===lease.unit)?.property || "";
+  assertProperty(workspace, propertyId);
   const token = `rw-invite-${crypto.randomUUID()}`;
   const record: DemoInvite = { token, workspaceId: workspace.id, leaseId: lease.id, status: "pending", expiresAt: new Date(Date.now() + 7 * 86400000).toISOString() };
   localStorage.setItem(tenantInvitesKey, JSON.stringify({ ...invites(), [token]: record }));
@@ -44,6 +48,7 @@ export function resolveDemoInvitation(token: string, workspaces = demoWorkspaces
 export function acceptDemoInvitation(token: string): string {
   const result = resolveDemoInvitation(token);
   if (!result.ok) throw new Error(result.message);
+  if (result.invite.status !== "accepted") assertProperty(result.workspace, result.property.id);
   const records = invites();
   records[token] = { ...result.invite, status: "accepted", acceptedAt: result.invite.acceptedAt || new Date().toISOString() };
   localStorage.setItem(tenantInvitesKey, JSON.stringify(records));

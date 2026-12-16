@@ -7,6 +7,9 @@ import { Badge, Empty, Field, Modal, Select } from "./ui";
 import { copyPayLink, PaymentSummary, type Action, type Update } from "./screens";
 import { createDemoInvitation } from "./tenant-invites";
 
+import { assertProperty, eligible } from "./verification-data";
+import { useVerifications } from "./verification-screens";
+
 type DialogProps = { w: Workspace; action: Action; open: (a: Action) => void; close: () => void; change: Update; go: (s: string) => void; context: "landlord" | "tenant" | "guest"; reset: () => void };
 
 const text = (form: FormData, name: string) => String(form.get(name) ?? "").trim();
@@ -111,10 +114,11 @@ function Assign({ w, action, change, close, open }: DialogProps) {
     const tenant = text(data, "tenant"), email = text(data, "email"), amount = value(data, "rent"), end = text(data, "end");
     if (!unit || !tenant || !email || !Number.isInteger(amount) || amount <= 0) return "Choose an available unit and enter valid tenant and rent details.";
     if (!start || (end && end < start)) return "The end date must fall on or after the start date.";
+    try { assertProperty(w, unit.property); } catch(e) { return e instanceof Error ? e.message : "Verification required."; }
     const lease: Lease = { id: uid("RF"), unit: unit.id, tenant, email, rent: amount, start, end: end || undefined };
     const firstRent = data.has("bill") ? newRent(w, lease, dateMonth(start), data.has("prorate")) : undefined;
     let url: string;
-    try { url = createDemoInvitation(w, lease); } catch { return "The preview couldn’t prepare the invitation. Check browser storage and try again."; }
+    try { url = createDemoInvitation(w, lease); } catch(e) { return e instanceof Error ? e.message : "Could not prepare invitation."; }
     change(current => ({ ...current, leases: [...current.leases, lease], charges: firstRent ? [...current.charges, firstRent] : current.charges }), `Assigned ${tenant} to Unit ${unit.name}.`);
     setCreatedInvite({url,lease});
   }}>
@@ -142,8 +146,13 @@ function Pay({ w, charge, context, change, close, open }: DialogProps & { charge
   const rest = balance(w, charge);
   const { lease, unit, property } = unitFor(w, charge.lease);
   const guest = context === "guest";
+  useVerifications();
+  let ready = false;
+  try { ready = !!unit && eligible(w, unit.property, true); } catch {}
+  if (!ready) return <Modal title="Collections paused" description="Property approval or payout setup needs attention." onClose={close}><p className="applicationNote">Your rent receipts and payment history remain available. This platform block must not lower your rent score. Contact the landlord for support.</p></Modal>;
   function finish() {
     if (!lease) return;
+    try { assertProperty(w, unit?.property || "", true); } catch { setStage("amount"); return; }
     const payment: Payment = { id: uid("RF-P"), lease: lease.id, amount: Number(amount), payer: guest ? payer : lease.tenant, date: demoDate, method: w.settings.method, state: outcome, settled: false, target: charge.id, allocations: [] };
     const record = outcome === "Confirmed" ? allocate(w, payment, lease.id, charge.id) : payment;
     change(current => ({ ...current, payments: [record, ...current.payments] }), outcome === "Confirmed" ? `${money(Number(amount))} demo payment confirmed.` : `Demo payment recorded as ${outcome.toLowerCase()}.`);
@@ -237,6 +246,7 @@ function LeaseDetail({ w, lease: l, close, open, change }: DialogProps & { lease
     } else {
       const nextUnit = optionUnits.find(u => u.id === text(data, "unit"));
       if (!nextUnit || l.start >= demoDate) return "Choose an available destination unit for this move.";
+      try { assertProperty(w, nextUnit.property); } catch(e) { return e instanceof Error ? e.message : "Verification required."; }
       const next = { ...l, id: uid("RF"), unit: nextUnit.id, start: demoDate, end: undefined, plan: undefined, rent: nextUnit.rent };
       const invoice = newRent(w, next, demoMonth, true);
       change(current => ({ ...current, leases: [...current.leases.map(old => old.id === l.id ? { ...old, end: "2026-12-07" } : old), next], charges: [...current.charges, invoice] }), `Moved ${l.tenant} to Unit ${nextUnit.name}.`);
@@ -249,7 +259,7 @@ function LeaseDetail({ w, lease: l, close, open, change }: DialogProps & { lease
   return <Modal title={l.tenant} description={`${property?.name} · Unit ${unit?.name} · ${l.id}`} onClose={close}>
     <div className="paymentSummary"><dl><dt>Monthly rent</dt><dd>{money(l.rent)}</dd><dt>Start date</dt><dd>{dateLabel(l.start)}</dd><dt>End date</dt><dd>{l.end ? dateLabel(l.end) : "Ongoing"}</dd><dt>Available credit</dt><dd>{money(credit)}</dd><dt>Open balance</dt><dd>{money(invoices.reduce((total, c) => total + balance(w, c), 0))}</dd></dl></div>
     <div className="leaseActions">
-      {!ended && <button className="btn primary" onClick={() => { try { setInviteUrl(createDemoInvitation(w,l)); } catch { setInviteError("The preview couldn’t create an invitation. Check browser storage."); } }}>Prepare tenant invitation</button>}
+      {!ended && <button className="btn primary" onClick={() => { try { setInviteUrl(createDemoInvitation(w,l)); } catch(e) { setInviteError(e instanceof Error ? e.message : "Could not create invitation."); } }}>Prepare tenant invitation</button>}
       <button className="btn secondary" onClick={() => open({ kind: "charge", id: l.id })}>Add charge</button>
       {currentRent && !ended && <button className="btn secondary" onClick={() => open({ kind: "plan", id: l.id })}>{l.plan ? "Edit installment plan" : "Set installment plan"}</button>}
       <button className="btn secondary" onClick={() => copyPayLink(w, l).then(() => change(current => current, "Demo payment link copied.", false)).catch(() => change(current => current, "Couldn’t copy the payment link.", false))}><Link2 size={16} /> Copy payment link</button>

@@ -1,30 +1,33 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, Bell, Building2, ChevronDown, ChevronsUpDown, FlaskConical, House, LayoutDashboard, Menu, PanelLeftClose, PanelLeftOpen, Search, Settings2, Wallet, X, type LucideIcon } from "lucide-react";
+import { Bell, Building2, ChevronDown, ChevronsUpDown, FlaskConical, House, LayoutDashboard, Menu, PanelLeftClose, PanelLeftOpen, Search, Settings2, Wallet, X, type LucideIcon } from "lucide-react";
 import { dateLabel, demoDate, demoMonth, seed, type Workspace } from "./data";
 import { DemoDialog } from "./dialogs";
 import { Overview } from "./overview";
-import { LoanApplicationsScreen, RentScoreScreen } from "./credit-screens";
+import { RentScoreScreen } from "./credit-screens";
 import { TenantScreen, WorkspaceScreen, type Action, type Update } from "./screens";
 import { Avatar, Empty, Select } from "./ui";
 import { activeWorkspaceKey, emptyWorkspace, workspaceOwnersKey, workspaceStorageKey } from "./onboarding";
 import { activeTenantKey, resolveDemoInvitation } from "./tenant-invites";
 
+import { OwnershipScreen, SuperAdminScreen, VerificationBanner } from "./verification-screens";
+import { TenantReportScreen } from "./report-screens";
+
 const storageKey = workspaceStorageKey;
 const groups: { label: string; icon: LucideIcon; items: [string, string][] }[] = [
   { label: "Portfolio", icon: Building2, items: [["properties", "Properties"], ["units", "Units"], ["residents", "Residents & leases"]] },
   { label: "Collections", icon: Wallet, items: [["invoices", "Rent ledger"], ["payments", "Payments"], ["reconciliation", "Reconciliation"], ["reminders", "Reminders"]] },
-  { label: "Workspace", icon: Settings2, items: [["reports", "Reports"], ["settings", "Settings"]] },
+  { label: "Workspace", icon: Settings2, items: [["verification", "Ownership & authority"], ["reports", "Reports"], ["settings", "Settings"]] },
 ];
-const names = Object.fromEntries([["overview", "Overview"], ...groups.flatMap(g => g.items), ["rent", "My rent"], ["history", "Payment history"], ["score", "My rent score"], ["loans", "Loan applications"], ["lender-review", "Application review"]]);
+const names = Object.fromEntries([["overview", "Overview"], ...groups.flatMap(g => g.items), ["rent", "My rent"], ["history", "Payment history"], ["score", "My rent score"], ["rent-report", "My rent report"], ["admin", "Platform overview"], ["admin-workspaces", "Workspaces"], ["admin-verifications", "Verification applications"], ["admin-audit", "Audit trail"]]);
 
 export default function RentWealth() {
   const [workspaces, setWorkspaces] = useState<Workspace[]>(seed);
   const [ready, setReady] = useState(false);
   const [workspaceId, setWorkspaceId] = useState("urban");
   const [workspaceOwners, setWorkspaceOwners] = useState<Record<string, string>>({});
-  const [role, setRole] = useState<"landlord" | "tenant" | "lender">("landlord");
+  const [role, setRole] = useState<"landlord" | "tenant" | "admin">("landlord");
   const [guestRef, setGuestRef] = useState<{ workspace: string; lease: string } | null>(null);
   const [section, setSection] = useState("overview");
   const [tenantId, setTenantId] = useState("");
@@ -44,7 +47,8 @@ export default function RentWealth() {
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    const screen = params.has("portal") ? null : params.get("screen");
+    let screen = params.has("portal") ? null : params.get("screen");
+    if (screen === "loans" || screen === "lender-review") { screen = "rent-report"; params.set("screen", screen); history.replaceState(null, "", "?" + params.toString()); }
     let loaded = seed();
     let activeId: string | null = null;
     let savedTenant: string | null = null;
@@ -91,15 +95,15 @@ export default function RentWealth() {
       setAction(null);
     };
     readLink();
-    const landlordScreens = ["overview", "properties", "units", "residents", "invoices", "payments", "reconciliation", "reminders", "reports", "settings"];
+    const landlordScreens = ["overview", "properties", "units", "residents", "invoices", "payments", "reconciliation", "reminders", "reports", "settings", "verification"];
     if (screen && landlordScreens.includes(screen)) setSection(screen);
-    if (screen && ["tenant", "pay", "receipt", "history", "score", "loans"].includes(screen)) {
+    if (screen && ["tenant", "pay", "receipt", "history", "score", "rent-report"].includes(screen)) {
       setRole("tenant");
-      setSection(["history","score","loans"].includes(screen) ? screen : "rent");
+      setSection(["history","score","rent-report"].includes(screen) ? screen : "rent");
       if (screen === "pay") setAction({kind:"pay", id:"INV-61"});
       if (screen === "receipt") setAction({kind:"payment", id:"RF-P61A"});
     }
-    if (screen === "lender-review") {setRole("lender");setSection("lender-review");}
+    if (screen && ["admin", "admin-workspaces", "admin-verifications", "admin-audit"].includes(screen)) {setRole("admin");setSection(screen);}
     if (screen === "assign") {setSection("residents");setAction({kind:"assign"});}
     if (screen === "setup-property") {setSection("properties");setAction({kind:"property"});}
     if (screen === "setup-units") {setSection("units");setAction({kind:"unit"});}
@@ -182,24 +186,19 @@ export default function RentWealth() {
     requestAnimationFrame(() => main.current?.focus({ preventScroll: true }));
   }
 
-  function switchRole() {
-    const next = role === "tenant" ? "landlord" : "tenant";
-    setRole(next);
-    setAction(null);
-    go(next === "tenant" ? "rent" : "overview");
-  }
-
   function switchWorkspace(id: string) {
     setWorkspaceId(id);
     setTenantId("");
     setMonth(demoMonth);
     setAction(null);
-    go(role === "landlord" ? "overview" : role === "lender" ? "lender-review" : "rent");
+    go(role === "landlord" ? "overview" : role === "admin" ? "admin" : "rent");
   }
 
   const navButton = (page: string, label: string, Icon?: LucideIcon) => <button key={page} className={`navItem ${visibleSection === page ? "selected" : ""} ${Icon ? "topNav" : "nestedNav"}`} title={label} aria-current={visibleSection === page ? "page" : undefined} onClick={() => go(page)}>{Icon && <Icon size={18} strokeWidth={1.75} />}<span>{label}</span></button>;
 
   function reset() {
+    for (const key of ["rentwealth-verification-v1", "rentwealth-report-shares-v1", "rentwealth-tenant-invites-v1", activeTenantKey]) localStorage.removeItem(key);
+    window.dispatchEvent(new Event("rentwealth-verification-changed"));
     setWorkspaces(seed());
     setRole("landlord");
     switchWorkspace("urban");
@@ -216,8 +215,8 @@ export default function RentWealth() {
     {!guestRef && <>
       <button className="scrim" type="button" tabIndex={-1} aria-label="Close navigation" onClick={() => { setMobileOpen(false); toggle.current?.focus(); }} />
       <aside className="sidebar"><div className="sidebarInner" ref={mobileNavigation}>
-        <div className="brandRow"><button className="brand" onClick={() => go(role === "landlord" ? "overview" : role === "lender" ? "lender-review" : "rent")} aria-label="RentWealth home">{brand}</button><button className="iconBtn mobileClose" ref={closeNav} onClick={() => { setMobileOpen(false); toggle.current?.focus(); }} aria-label="Close navigation"><X size={20} /></button></div>
-        <div className="workspacePicker"><Avatar name={role === "lender" ? "Pilot lender" : w.name} box /><div><strong>{role === "lender" ? "Pilot lender" : w.name}</strong><span>{role === "landlord" ? "Landlord workspace" : role === "lender" ? "Sandbox lender" : "Tenant portal"}</span></div>{!portalToken && role !== "lender" && <><ChevronsUpDown size={15} className="pickerIcon" /><select aria-label="Switch workspace" value={w.id} onChange={e => switchWorkspace(e.target.value)}>{workspaces.map(ws => <option value={ws.id} key={ws.id}>{ws.name}</option>)}</select></>}</div>
+        <div className="brandRow"><button className="brand" onClick={() => go(role === "landlord" ? "overview" : role === "admin" ? "admin" : "rent")} aria-label="RentWealth home">{brand}</button><button className="iconBtn mobileClose" ref={closeNav} onClick={() => { setMobileOpen(false); toggle.current?.focus(); }} aria-label="Close navigation"><X size={20} /></button></div>
+        <div className="workspacePicker"><Avatar name={role === "admin" ? "RentWealth platform" : w.name} box /><div><strong>{role === "admin" ? "RentWealth platform" : w.name}</strong><span>{role === "landlord" ? "Landlord workspace" : role === "admin" ? "Super admin preview" : "Tenant portal"}</span></div>{!portalToken && role !== "admin" && <><ChevronsUpDown size={15} className="pickerIcon" /><select aria-label="Switch workspace" value={w.id} onChange={e => switchWorkspace(e.target.value)}>{workspaces.map(ws => <option value={ws.id} key={ws.id}>{ws.name}</option>)}</select></>}</div>
         <nav aria-label="Main navigation">
           {role === "landlord" ? <>
             <div className="navCaption">WORKSPACE</div>
@@ -229,35 +228,37 @@ export default function RentWealth() {
               }}><Icon size={18} strokeWidth={1.75} /><span>{label}</span><ChevronDown className={expanded[label] ? "" : "chevronClosed"} size={16} /></button>
               <div id={"nav-" + label.toLowerCase()} className="nested" hidden={!expanded[label]}>{items.map(([page, name]) => navButton(page, name))}</div>
             </div>)}
-          </> : role === "lender" ? <><div className="navCaption">LENDER PREVIEW</div>{navButton("lender-review","Applications",Wallet)}</> : <><div className="navCaption">TENANT PORTAL</div>{navButton("rent", "My rent", House)}{navButton("history", "Payment history", Wallet)}{navButton("score","My rent score",LayoutDashboard)}{navButton("loans","Loan applications",Wallet)}</>}
+          </> : role === "admin" ? <><div className="navCaption">PLATFORM</div>{navButton("admin","Platform overview",LayoutDashboard)}{navButton("admin-workspaces","Workspaces",Building2)}{navButton("admin-verifications","Verification applications",Wallet)}{navButton("admin-audit","Audit trail",Settings2)}</> : <><div className="navCaption">TENANT PORTAL</div>{navButton("rent", "My rent", House)}{navButton("history", "Payment history", Wallet)}{navButton("score","My rent score",LayoutDashboard)}{navButton("rent-report","My rent report",Wallet)}</>}
         </nav>
         <div className="sidebarBottom">
           <button className="navGroupButton collapseButton" title={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setCollapsed(value => !value)}>{collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}<span>Collapse sidebar</span></button>
-          <div className="sidebarProfile"><Avatar name={role === "landlord" ? landlordName : role === "lender" ? "Demo reviewer" : tenant?.tenant ?? "Tenant"} index={3} /><div><b>{role === "landlord" ? landlordName : role === "lender" ? "Demo reviewer" : tenant?.tenant ?? "Tenant"}</b><small>{role === "landlord" ? "Demo administrator" : role === "lender" ? "Sandbox lender" : "Demo resident"}</small></div></div>
+          <div className="sidebarProfile"><Avatar name={role === "landlord" ? landlordName : role === "admin" ? "Demo verification reviewer" : tenant?.tenant ?? "Tenant"} index={3} /><div><b>{role === "landlord" ? landlordName : role === "admin" ? "Demo verification reviewer" : tenant?.tenant ?? "Tenant"}</b><small>{role === "landlord" ? "Demo administrator" : role === "admin" ? "Super admin preview" : "Demo resident"}</small></div></div>
         </div>
       </div></aside>
     </>}
     <div className="workspaceMain">
       <header className="toolbar">
-        {guestRef ? <div className="brand guestBrand">{brand}</div> : <div className="breadcrumbs"><button className="iconBtn mobileToggle" ref={toggle} aria-label="Open navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><Menu size={22} /></button><span>{role === "lender" ? "Pilot lender" : w.name}</span><i>/</i><b>{names[visibleSection] ?? "Overview"}</b></div>}
+        {guestRef ? <div className="brand guestBrand">{brand}</div> : <div className="breadcrumbs"><button className="iconBtn mobileToggle" ref={toggle} aria-label="Open navigation" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}><Menu size={22} /></button><span>{role === "admin" ? "RentWealth platform" : w.name}</span><i>/</i><b>{names[visibleSection] ?? "Overview"}</b></div>}
         <div className="toolbarActions">
           {!guestRef && <a className="pilotLink" href="/screens/">Pilot screens</a>}
           {!guestRef && role === "landlord" && <button className="searchTrigger" aria-label="Search workspace" onClick={() => setAction({ kind: "search" })}><Search size={16} /><span>Search workspace</span><kbd>⌘ K</kbd></button>}
-          {!guestRef && !portalToken && role === "tenant" && <Select aria-label="Demo tenant" value={tenant?.id ?? ""} onChange={e => { setTenantId(e.target.value); go(["score","loans","history"].includes(section) ? section : "rent"); }}>{w.leases.map(l => <option key={l.id} value={l.id}>{l.tenant}</option>)}</Select>}
+          {!guestRef && !portalToken && role === "tenant" && <Select aria-label="Demo tenant" value={tenant?.id ?? ""} onChange={e => { setTenantId(e.target.value); go(["score","rent-report","history"].includes(section) ? section : "rent"); }}>{w.leases.map(l => <option key={l.id} value={l.id}>{l.tenant}</option>)}</Select>}
           <span className="demoBadge" title={`Sample data as of ${dateLabel(demoDate)}. Payments are simulated.`}><FlaskConical size={14} /> Demo mode</span>
-          {!guestRef && !portalToken && <>{role !== "lender" && <button className="iconBtn reminderIcon" title={role === "landlord" ? "Reminders" : "Payment history"} aria-label={role === "landlord" ? "Reminders" : "Payment history"} onClick={() => go(role === "landlord" ? "reminders" : "history")}><Bell size={18} /></button>}<button className="btn secondary viewSwitch" onClick={switchRole}><ArrowLeftRight size={16} /><span>{role === "tenant" ? "Landlord view" : "Tenant view"}</span></button></>}
+          {!guestRef && !portalToken && <>{role !== "admin" && <button className="iconBtn reminderIcon" title={role === "landlord" ? "Reminders" : "Payment history"} aria-label={role === "landlord" ? "Reminders" : "Payment history"} onClick={() => go(role === "landlord" ? "reminders" : "history")}><Bell size={18} /></button>}<Select aria-label="Demo role" value={role} onChange={e=>{const next=e.target.value as typeof role;setRole(next);setAction(null);go(next==="admin"?"admin":next==="tenant"?"rent":"overview");}}><option value="landlord">Landlord view</option><option value="tenant">Tenant view</option><option value="admin">Super admin view</option></Select></>}
           {portalToken && <button className="btn secondary viewSwitch" onClick={() => { localStorage.removeItem(activeTenantKey); location.assign("/screens/"); }}>Exit tenant preview</button>}
         </div>
       </header>
       <main id="main" ref={main} tabIndex={-1} className="mainContent">
+        {role === "landlord" && !guestRef && section !== "verification" && <VerificationBanner w={w} go={go} />}
         {guestRef ? activeWorkspace && tenant ? <TenantScreen workspace={w} lease={tenant} guest section="rent" open={setAction} go={go} change={change} /> : <div className="card"><Empty title="Demo payment link unavailable">Open a link for a sample lease, or use the browser where the lease was created.</Empty></div>
-          : role === "lender" ? <LoanApplicationsScreen workspace={w} lender />
-          : role === "tenant" ? tenant ? section === "score" ? <RentScoreScreen workspace={w} lease={tenant} go={go} /> : section === "loans" ? <LoanApplicationsScreen workspace={w} lease={tenant} /> : <TenantScreen key={tenant.id} workspace={w} lease={tenant} guest={false} section={section} open={setAction} go={go} change={change} /> : <div className="card"><Empty title="No tenants in this workspace">Assign a tenant in Landlord view to try the portal.</Empty></div>
+          : role === "admin" ? <SuperAdminScreen workspaces={workspaces} section={section} go={go} />
+          : role === "tenant" ? tenant ? section === "score" ? <RentScoreScreen workspace={w} lease={tenant} go={go} /> : section === "rent-report" ? <TenantReportScreen w={w} lease={tenant} /> : <TenantScreen key={tenant.id} workspace={w} lease={tenant} guest={false} section={section} open={setAction} go={go} change={change} /> : <div className="card"><Empty title="No tenants in this workspace">Assign a tenant in Landlord view to try the portal.</Empty></div>
+          : section === "verification" ? <OwnershipScreen w={w} applicant={landlordName} open={()=>setAction({kind:"property"})} />
           : section === "overview" ? <Overview workspace={w} month={month} setMonth={setMonth} onPayment={p => setAction({ kind: "payment", id: p.id })} onAssign={() => setAction({ kind: "assign" })} onSetup={kind => setAction({kind})} onExplore={() => switchWorkspace("urban")} go={go} />
           : <WorkspaceScreen key={w.id + section} workspace={w} section={section} open={setAction} go={go} change={change} />}
       </main>
     </div>
-    {action && role !== "lender" && <DemoDialog key={action.kind + (action.id ?? "")} w={w} action={action} close={() => setAction(null)} open={setAction} change={change} go={go} context={guestRef ? "guest" : role} reset={reset} />}
+    {action && role !== "admin" && <DemoDialog key={action.kind + (action.id ?? "")} w={w} action={action} close={() => setAction(null)} open={setAction} change={change} go={go} context={guestRef ? "guest" : role === "tenant" ? "tenant" : "landlord"} reset={reset} />}
     <div className="toastRegion" role="status" aria-live="polite">{toast && <div className="toast">{toast}<button className="iconBtn" aria-label="Dismiss message" onClick={() => setToast("")}><X size={16} /></button></div>}</div>
   </div>;
 }

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "library",
+    "title": "Client walkthrough",
+    "path": "/screens/",
+    "file": "output/current/library.png",
+    "mobile": false
+  },
+  {
+    "id": "signup",
+    "title": "Quick landlord signup",
+    "path": "/start/",
+    "file": "output/current/signup.png",
+    "mobile": false
+  },
+  {
+    "id": "draft",
+    "title": "New landlord workspace",
+    "path": "/?screen=welcome",
+    "file": "output/current/draft.png",
+    "mobile": false
+  },
+  {
+    "id": "overview",
+    "title": "Rent collections overview",
+    "path": "/?screen=overview",
+    "file": "output/current/overview.png",
+    "mobile": false
+  },
+  {
+    "id": "properties",
+    "title": "Property portfolio",
+    "path": "/?screen=properties",
+    "file": "output/current/properties.png",
+    "mobile": false
+  },
+  {
+    "id": "units",
+    "title": "Mixed unit inventory",
+    "path": "/?screen=units",
+    "file": "output/current/units.png",
+    "mobile": false
+  },
+  {
+    "id": "residents",
+    "title": "Residents and lease history",
+    "path": "/?screen=residents",
+    "file": "output/current/residents.png",
+    "mobile": false
+  },
+  {
+    "id": "ledger",
+    "title": "Monthly rent ledger",
+    "path": "/?screen=invoices",
+    "file": "output/current/ledger.png",
+    "mobile": false
+  },
+  {
+    "id": "payments",
+    "title": "Digital payment activity",
+    "path": "/?screen=payments",
+    "file": "output/current/payments.png",
+    "mobile": false
+  },
+  {
+    "id": "reconciliation",
+    "title": "Payment reconciliation",
+    "path": "/?screen=reconciliation",
+    "file": "output/current/reconciliation.png",
+    "mobile": false
+  },
+  {
+    "id": "reminders",
+    "title": "Rent reminders",
+    "path": "/?screen=reminders",
+    "file": "output/current/reminders.png",
+    "mobile": false
+  },
+  {
+    "id": "settings",
+    "title": "Collection account settings",
+    "path": "/?screen=settings",
+    "file": "output/current/settings.png",
+    "mobile": false
+  },
+  {
+    "id": "invite",
+    "title": "Tenant invite acceptance",
+    "path": "/invite/?token=demo-b04",
+    "file": "output/current/invite.png",
+    "mobile": false
+  },
+  {
+    "id": "tenant",
+    "title": "Assigned rent dashboard",
+    "path": "/?screen=tenant",
+    "file": "output/current/tenant.png",
+    "mobile": false
+  },
+  {
+    "id": "portion",
+    "title": "Choose a rent portion",
+    "path": "/?screen=pay",
+    "file": "output/current/portion.png",
+    "mobile": false
+  },
+  {
+    "id": "score",
+    "title": "Explained rent score",
+    "path": "/?screen=score",
+    "file": "output/current/score.png",
+    "mobile": false
+  },
+  {
+    "id": "reports",
+    "title": "Tenant-controlled rent reports",
+    "path": "/?screen=rent-report",
+    "file": "output/current/reports.png",
+    "mobile": false
+  },
+  {
+    "id": "ownership",
+    "title": "Property ownership and authority",
+    "path": "/?screen=verification",
+    "file": "output/current/ownership.png",
+    "mobile": false
+  },
+  {
+    "id": "admin",
+    "title": "Super admin platform overview",
+    "path": "/?screen=admin",
+    "file": "output/current/admin.png",
+    "mobile": false
+  },
+  {
+    "id": "queue",
+    "title": "Authority verification queue",
+    "path": "/?screen=admin-verifications",
+    "file": "output/current/queue.png",
+    "mobile": false
+  },
+  {
+    "id": "workspaces",
+    "title": "Landlords and property agencies",
+    "path": "/?screen=admin-workspaces",
+    "file": "output/current/workspaces.png",
+    "mobile": false
+  },
+  {
+    "id": "audit",
+    "title": "Verification audit history",
+    "path": "/?screen=admin-audit",
+    "file": "output/current/audit.png",
+    "mobile": false
+  },
+  {
+    "id": "mobile-signup",
+    "title": "Quick landlord signup (mobile)",
+    "path": "/start/",
+    "file": "output/current/mobile-signup.png",
+    "mobile": true
+  },
+  {
+    "id": "mobile-tenant",
+    "title": "Assigned rent dashboard (mobile)",
+    "path": "/?screen=tenant",
+    "file": "output/current/mobile-tenant.png",
+    "mobile": true
+  },
+  {
+    "id": "mobile-reports",
+    "title": "Tenant-controlled rent reports (mobile)",
+    "path": "/?screen=rent-report",
+    "file": "output/current/mobile-reports.png",
+    "mobile": true
+  },
+  {
+    "id": "mobile-ownership",
+    "title": "Property ownership and authority (mobile)",
+    "path": "/?screen=verification",
+    "file": "output/current/mobile-ownership.png",
+    "mobile": true
+  },
+  {
+    "id": "mobile-admin",
+    "title": "Super admin platform overview (mobile)",
+    "path": "/?screen=admin",
+    "file": "output/current/mobile-admin.png",
+    "mobile": true
+  }
+]

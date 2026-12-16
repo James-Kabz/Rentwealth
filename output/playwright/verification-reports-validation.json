@@ -1,0 +1,155 @@
+{
+  "passed": 37,
+  "total": 37,
+  "checks": [
+    {
+      "name": "General admin has no tenant score table or application decisions",
+      "passed": true
+    },
+    {
+      "name": "Verification queue is paginated",
+      "passed": true
+    },
+    {
+      "name": "Verification queue page two shows remaining records",
+      "passed": true
+    },
+    {
+      "name": "Queue filters reset pagination",
+      "passed": true
+    },
+    {
+      "name": "Landlord registration still has three fields",
+      "passed": true
+    },
+    {
+      "name": "Draft workspace starts empty",
+      "passed": true
+    },
+    {
+      "name": "New property is blocked pending review",
+      "passed": true
+    },
+    {
+      "name": "Incomplete authority evidence shows an error",
+      "passed": true
+    },
+    {
+      "name": "An agency mandate is required",
+      "passed": true
+    },
+    {
+      "name": "Application draft persists",
+      "passed": true
+    },
+    {
+      "name": "Submitted application is visible to landlord",
+      "passed": true
+    },
+    {
+      "name": "Reviewer must explain the action",
+      "passed": true
+    },
+    {
+      "name": "Reviewer can request information",
+      "passed": true
+    },
+    {
+      "name": "Resubmission retains versioned history",
+      "passed": true
+    },
+    {
+      "name": "Approval cannot omit independent checks",
+      "passed": true
+    },
+    {
+      "name": "Admin can approve property authority separately from payout",
+      "passed": true
+    },
+    {
+      "name": "Approved authority enables invitations but keeps payout paused",
+      "passed": true
+    },
+    {
+      "name": "Approval is limited to the first property",
+      "passed": true
+    },
+    {
+      "name": "Unverified-property lease and invite cannot be issued",
+      "passed": true
+    },
+    {
+      "name": "Blocked assignment did not create a lease",
+      "passed": true
+    },
+    {
+      "name": "loans legacy URL retires to report",
+      "passed": true
+    },
+    {
+      "name": "lender-review legacy URL retires to report",
+      "passed": true
+    },
+    {
+      "name": "Tenant navigation contains no lending entry",
+      "passed": true
+    },
+    {
+      "name": "Report consent is unchecked by default",
+      "passed": true
+    },
+    {
+      "name": "Cannot share a report without consent",
+      "passed": true
+    },
+    {
+      "name": "Shared report reveals only one tenant snapshot",
+      "passed": true
+    },
+    {
+      "name": "Revocation closes hosted demo access",
+      "passed": true
+    },
+    {
+      "name": "Revoked property cannot open checkout",
+      "passed": true
+    },
+    {
+      "name": "Receipts survive a verification pause",
+      "passed": true
+    },
+    {
+      "name": "Verification pause does not fabricate a score penalty",
+      "passed": true
+    },
+    {
+      "name": "49-mobile-admin fits without page overflow",
+      "passed": true
+    },
+    {
+      "name": "49-mobile-admin controls have accessible names",
+      "passed": true
+    },
+    {
+      "name": "50-mobile-verification fits without page overflow",
+      "passed": true
+    },
+    {
+      "name": "50-mobile-verification controls have accessible names",
+      "passed": true
+    },
+    {
+      "name": "51-mobile-reports fits without page overflow",
+      "passed": true
+    },
+    {
+      "name": "51-mobile-reports controls have accessible names",
+      "passed": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}
