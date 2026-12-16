@@ -7,7 +7,6 @@ from PIL import Image
 from pypdf import PdfReader
 root=Path(__file__).resolve().parents[1]
 rows=json.loads((root/'output/current-screens.json').read_text())
-rows += [{'title':'Applicant synthetic evidence pack','file':'output/playwright/44-applicant-evidence.png'},{'title':'Independent property-authority review','file':'output/playwright/46-admin-review.png'},{'title':'Tenant-consented report snapshot','file':'output/playwright/48-shared-report.png'}]
 output=root/'output/pdf/RentWealth-Client-Pilot-Screens.pdf'
 output.parent.mkdir(exist_ok=True)
 W,H=1600,1140
@@ -24,5 +23,7 @@ for index,row in enumerate(rows,1):
  c.drawRightString(W-48,24,f'{index:02d} / {len(rows):02d}');c.showPage()
 c.save()
 assert len(PdfReader(output).pages)==len(rows)
-(root/'output/pdf/pdf-validation.json').write_text(json.dumps({'pages':len(rows),'source':'output/current-screens.json','scope':'rent, authority verification, super admin, tenant-controlled score and reports'},indent=2)+'\n')
+report=root/'docs/validation/prototype/screen-atlas.json'
+report.parent.mkdir(parents=True,exist_ok=True)
+report.write_text(json.dumps({'pages':len(rows),'source':'output/current-screens.json','scope':'rent, authority verification, super admin, tenant-controlled score and reports'},indent=2)+'\n')
 print(output)

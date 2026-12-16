@@ -3,7 +3,7 @@ async page => {
  page.on('pageerror',e=>errors.push(e.message));
  function check(name,passed){checks.push({name,passed});if(!passed)throw new Error(name);}
  async function visit(path,heading){await page.goto(base+path,{waitUntil:'domcontentloaded'});if(heading)await page.getByRole('heading',{name:heading,exact:true}).waitFor();}
- async function shot(name){await page.screenshot({path:'output/playwright/'+name+'.png',fullPage:true,animations:'disabled'});}
+ async function shot(name){const canonical={'44-applicant-evidence':'verification-evidence','46-admin-review':'verification-review','48-shared-report':'shared-report'};const path=canonical[name]?'output/current/'+canonical[name]+'.png':'output/playwright/'+name+'.png';await page.screenshot({path,fullPage:true,animations:'disabled'});}
  await page.setViewportSize({width:1440,height:1000});await visit('/?screen=admin','Platform overview');await page.evaluate(()=>localStorage.clear());await page.reload();await page.getByRole('heading',{name:'Platform overview',exact:true}).waitFor();
  check('General admin has no tenant score table or application decisions',await page.locator('.scoreNumber').count()===0&&await page.getByRole('button',{name:'Approve loan',exact:true}).count()===0);
  await shot('42-super-admin');

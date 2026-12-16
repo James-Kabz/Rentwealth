@@ -1,9 +1,9 @@
-node_modules/
+node_modules
 .next/
 out/
 *.tsbuildinfo
 .DS_Store
-.openai/*.local.json
+.openai/
 next-env.d.ts
 .vercel
 .env*
@@ -12,7 +12,7 @@ next-env.d.ts
 
 tmp/
 
-output/playwright/*-log.txt
+output/playwright/
 
 # Python schema-generation caches
 **/__pycache__/

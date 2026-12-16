@@ -187,5 +187,29 @@
     "path": "/?screen=admin",
     "file": "output/current/mobile-admin.png",
     "mobile": true
+  },
+  {
+    "id": "verification-evidence",
+    "title": "Applicant synthetic evidence pack",
+    "path": "/?screen=verification",
+    "file": "output/current/verification-evidence.png",
+    "mobile": false,
+    "capture": "scenario"
+  },
+  {
+    "id": "verification-review",
+    "title": "Independent property-authority review",
+    "path": "/?screen=admin-verifications",
+    "file": "output/current/verification-review.png",
+    "mobile": false,
+    "capture": "scenario"
+  },
+  {
+    "id": "shared-report",
+    "title": "Tenant-consented report snapshot",
+    "path": "/report/",
+    "file": "output/current/shared-report.png",
+    "mobile": false,
+    "capture": "scenario"
   }
 ]

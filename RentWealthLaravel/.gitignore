@@ -4,3 +4,5 @@
 /storage/logs/*
 !/storage/logs/.gitkeep
 /tests/reference/__pycache__/
+/tests/reference/*-checks.json
+/tests/reference/validation-report.json

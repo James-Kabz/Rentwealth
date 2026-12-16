@@ -1,0 +1,31 @@
+{
+  "passed": 131,
+  "total": 131,
+  "suites": [
+    {
+      "source": "docs/validation/prototype/credit-domain-validation.json",
+      "passed": 42,
+      "total": 42
+    },
+    {
+      "source": "docs/validation/prototype/verification-reports-validation.json",
+      "passed": 37,
+      "total": 37
+    },
+    {
+      "source": "docs/validation/prototype/interaction-validation.json",
+      "passed": 18,
+      "total": 18
+    },
+    {
+      "source": "docs/validation/prototype/onboarding-validation.json",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "source": "docs/validation/prototype/tenant-invite-validation.json",
+      "passed": 22,
+      "total": 22
+    }
+  ]
+}
