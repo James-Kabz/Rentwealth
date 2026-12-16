@@ -5,6 +5,18 @@ A responsive, interactive Next.js prototype of cashless rent in portions, proper
 **Client walkthrough:** https://rentwealth-pilot.vercel.app/screens/
 **GitHub:** https://github.com/James-Kabz/Rentwealth
 
+## Database and Laravel foundation
+
+The repository also contains the revised rent-first backend foundation: **126 tables, 1,354 columns, 464 foreign-key constraints, 130 Laravel migrations and 126 business models with 920 relationships**.
+
+- [Database design and SQL](RentWealth-database/README.md), [permissions matrix](RentWealth-database/PERMISSIONS.md) and [data dictionary](RentWealth-database/data-dictionary.html).
+- Full ER diagram: [SVG](RentWealth-database/rentwealth-full-erd.svg), [PNG](RentWealth-database/rentwealth-full-erd.png), [vector poster PDF](RentWealth-database/rentwealth-full-erd.pdf) and [26-page atlas](RentWealth-database/rentwealth-erd-atlas.pdf). Editable DBML, Mermaid and draw.io sources are included.
+- [Laravel migrations, models and authorization helpers](RentWealthLaravel/README.md), [verification results](RentWealthLaravel/docs/verification.json) and [existing-installation upgrade notes](RentWealthLaravel/docs/UPGRADE-FROM-V1.md).
+
+The foundation covers workspace/platform roles, assigned-property and represented-owner access, independent ownership/management verification, cashless rent portions, portable score history and tenant-controlled reports. Loan processing is excluded. Recorded validation: 85 SQL checks, 21 Laravel checks, 275 PHP lint checks, migration rollback/remigration and independent SQL/model schema parity.
+
+This is a fresh-install database/model package. HTTP APIs, worker handlers, Vue integration and live services remain application work. The client prototype is still a browser-local demo. The backend and diagram directories are excluded from Vercel CLI uploads.
+
 ## Revised scope
 
 Rent collection is the primary journey. Loan applications, lender accounts, offers, decisions, disbursement and repayments have been removed. Old `screen=loans` and `screen=lender-review` bookmarks resolve to the tenant rent-report screen. Existing historical loan demo storage is unused.

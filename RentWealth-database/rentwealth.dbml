@@ -1,0 +1,2873 @@
+Project RentWealth {
+  database_type: 'PostgreSQL'
+  Note: 'Generated canonical design. Import 01_schema.sql plus 02_invariants.sql for executable checks. All money is integer minor units.'
+}
+
+Table countries {
+  code char(2) [pk, not null]
+  name text [not null]
+  default_timezone text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Country reference; market rules are not hard-coded to Kenya.'
+}
+
+Table currencies {
+  code char(3) [pk, not null]
+  name text [not null]
+  minor_unit_exponent smallint [not null, note: 'CHECK minor_unit_exponent BETWEEN 0 AND 4']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'ISO currency and minor-unit exponent; all money uses integers.'
+}
+
+Table users {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  email text [null, unique]
+  phone_e164 varchar(32) [null, unique]
+  password_hash text [null]
+  display_name text [not null]
+  email_verified_at timestamptz [null]
+  phone_verified_at timestamptz [null]
+  status text [not null, default: `'active'`, note: 'CHECK status IN (\'invited\',\'active\',\'locked\',\'closed\')']
+  mfa_secret_ref text [null]
+  last_login_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Authentication identity; a user can join several organizations.'
+}
+
+Table tenant_identities {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  user_id uuid [null, unique, note: 'FK -> users']
+  public_tenant_number text [not null, unique]
+  legal_name_ciphertext text [not null]
+  identity_fingerprint_hash text [null, unique]
+  residency_country_code char(2) [not null, note: 'FK -> countries.code']
+  verification_status text [not null, default: `'unverified'`, note: 'CHECK verification_status IN (\'unverified\',\'pending\',\'verified\',\'rejected\',\'expired\')']
+  merged_into_identity_id uuid [null, note: 'FK -> tenant_identities']
+  merged_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Permanent, private tenant identity. Moving never replaces this ID.'
+}
+
+Table documents {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [null, note: 'FK -> organizations']
+  tenant_identity_id uuid [null, note: 'FK -> tenant_identities']
+  uploaded_by_user_id uuid [not null, note: 'FK -> users']
+  storage_key text [not null, unique]
+  sha256 char(64) [not null]
+  mime_type text [not null]
+  document_type text [not null]
+  encryption_key_ref text [not null]
+  retention_until date [null]
+  deleted_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Encrypted private object reference; never public document URLs or raw IDs in logs.'
+}
+
+Table payment_providers {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  code text [not null, unique]
+  display_name text [not null]
+  adapter_key text [not null, unique]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Provider adapter registry; Paystack is the initial adapter.'
+}
+
+Table market_payment_capabilities {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  provider_id uuid [not null, note: 'FK -> payment_providers']
+  country_code char(2) [not null, note: 'FK -> countries.code']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  channel text [not null]
+  status text [not null, default: `'disabled'`, note: 'CHECK status IN (\'disabled\',\'testing\',\'approved\',\'suspended\')']
+  supports_refunds boolean [not null, default: `false`]
+  supports_direct_settlement boolean [not null, default: `false`]
+  approved_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (provider_id, country_code, currency_code, channel) [unique]
+  }
+  Note: 'Approved provider-country-currency-channel combinations; no universal Paystack assumption.'
+}
+
+Table platform_roles {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  code text [not null, unique]
+  name text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Internal platform role definitions.'
+}
+
+Table platform_admins {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  user_id uuid [not null, unique, note: 'FK -> users']
+  status text [not null, default: `'active'`, note: 'CHECK status IN (\'active\',\'disabled\')']
+  approved_by_admin_id uuid [null, note: 'FK -> platform_admins']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Approved platform staff accounts.'
+}
+
+Table platform_admin_role_assignments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  platform_admin_id uuid [not null, note: 'FK -> platform_admins']
+  platform_role_id uuid [not null, note: 'FK -> platform_roles']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  starts_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  expires_at timestamptz [null]
+  revoked_at timestamptz [null]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (platform_admin_id, platform_role_id) [unique]
+  }
+  Note: 'Many platform roles per administrator.'
+}
+
+Table platform_audit_logs {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  platform_admin_id uuid [null, note: 'FK -> platform_admins']
+  organization_id uuid [null, note: 'FK -> organizations']
+  support_access_session_id uuid [null, note: 'FK -> support_access_sessions']
+  action text [not null]
+  subject_type text [not null]
+  subject_id uuid [null]
+  request_id uuid [not null]
+  redacted_context jsonb [not null, default: `'{}'::jsonb`]
+  occurred_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Append-only platform audit envelope; subject IDs are audit references, not ownership.'
+}
+
+Table support_tickets {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  opened_by_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  assigned_admin_id uuid [null, note: 'FK -> platform_admins']
+  subject text [not null]
+  status text [not null, default: `'open'`, note: 'CHECK status IN (\'open\',\'in_progress\',\'waiting\',\'resolved\',\'closed\')']
+  priority text [not null, default: `'normal'`, note: 'CHECK priority IN (\'low\',\'normal\',\'high\',\'urgent\')']
+  closed_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Organization support cases, separate from tenant maintenance requests.'
+}
+
+Table support_messages {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  support_ticket_id uuid [not null, note: 'FK -> support_tickets']
+  author_user_id uuid [not null, note: 'FK -> users']
+  body_ciphertext text [not null]
+  attachment_document_id uuid [null, note: 'FK -> documents']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Support conversation with explicitly identified author.'
+}
+
+Table support_access_sessions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  support_ticket_id uuid [not null, note: 'FK -> support_tickets']
+  platform_admin_id uuid [not null, note: 'FK -> platform_admins']
+  approved_by_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  scope jsonb [not null]
+  reason text [not null]
+  starts_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  revoked_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Approved, scoped, expiring support access; never an unlogged global bypass.'
+}
+
+Table platform_role_permissions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  platform_role_id uuid [not null, note: 'FK -> platform_roles']
+  permission_id uuid [not null, note: 'FK -> permissions']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (platform_role_id, permission_id) [unique]
+  }
+  Note: 'Internal platform capabilities, separate from workspace role assignment.'
+}
+
+Table organizations {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  name text [not null]
+  kind text [not null, note: 'CHECK kind IN (\'individual_landlord\',\'company\',\'agency\')']
+  country_code char(2) [not null, note: 'FK -> countries.code']
+  default_currency_code char(3) [not null, note: 'FK -> currencies.code']
+  timezone text [not null]
+  status text [not null, default: `'onboarding'`, note: 'CHECK status IN (\'onboarding\',\'active\',\'restricted\',\'suspended\',\'archived\')']
+  owner_user_id uuid [not null, note: 'FK -> users']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Landlord or agency workspace; billing state does not determine tenant behavior.'
+}
+
+Table organization_settings {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  allocation_order text [not null, default: `'oldest_due_first'`, note: 'CHECK allocation_order IN (\'oldest_due_first\',\'explicit\')']
+  timezone text [not null]
+  grace_days smallint [not null, default: `0`, note: 'CHECK grace_days BETWEEN 0 AND 31']
+  receipt_prefix varchar(20) [not null]
+  preferences jsonb [not null, default: `'{}'::jsonb`]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Typed financial defaults plus nonfinancial UI preferences.'
+}
+
+Table organization_memberships {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  user_id uuid [not null, note: 'FK -> users']
+  status text [not null, default: `'invited'`, note: 'CHECK status IN (\'invited\',\'active\',\'suspended\',\'left\')']
+  joined_at timestamptz [null]
+  ended_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, user_id) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'User access to a workspace; property grants further narrow access.'
+}
+
+Table permissions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  code text [not null, unique]
+  description text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  domain text [not null, default: `'workspace'`, note: 'CHECK domain IN (\'workspace\',\'platform\')']
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Named permission catalog shared by role definitions.'
+}
+
+Table organization_roles {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  code text [not null]
+  name text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  is_system_template boolean [not null, default: `false`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, code) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Workspace role definitions: owner, manager, finance, caretaker and owner viewer.'
+}
+
+Table role_permissions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  organization_role_id uuid [not null, note: 'FK -> organization_roles']
+  permission_id uuid [not null, note: 'FK -> permissions']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, organization_role_id, permission_id) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Permission assignments for each workspace role.'
+}
+
+Table membership_roles {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  membership_id uuid [not null, note: 'FK -> organization_memberships']
+  organization_role_id uuid [not null, note: 'FK -> organization_roles']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  access_scope text [not null, default: `'assigned_properties'`, note: 'CHECK access_scope IN (\'all_properties\',\'assigned_properties\',\'owned_properties\')']
+  property_owner_id uuid [null, note: 'FK -> property_owners']
+  starts_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  expires_at timestamptz [null]
+  revoked_at timestamptz [null]
+  granted_by_membership_id uuid [null, note: 'FK -> organization_memberships']
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Multiple workspace roles per membership.'
+}
+
+Table organization_invitations {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  invited_email text [null]
+  invited_phone text [null]
+  organization_role_id uuid [not null, note: 'FK -> organization_roles']
+  invited_by_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  token_hash text [not null, unique]
+  expires_at timestamptz [not null]
+  accepted_by_user_id uuid [null, note: 'FK -> users']
+  accepted_at timestamptz [null]
+  revoked_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  access_scope text [not null, default: `'assigned_properties'`, note: 'CHECK access_scope IN (\'all_properties\',\'assigned_properties\',\'owned_properties\')']
+  property_owner_id uuid [null, note: 'FK -> property_owners']
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Staff invitations with hashed, expiring, single-use tokens.'
+}
+
+Table organization_status_history {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  from_status text [null]
+  to_status text [not null]
+  reason text [not null]
+  changed_by_user_id uuid [not null, note: 'FK -> users']
+  changed_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Append-only workspace status changes and reason.'
+}
+
+Table organization_deletion_requests {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  requested_by_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  status text [not null, note: 'CHECK status IN (\'requested\',\'reviewing\',\'blocked\',\'approved\',\'completed\',\'cancelled\')']
+  financial_hold_reason text [null]
+  retention_until date [null]
+  reviewed_by_admin_id uuid [null, note: 'FK -> platform_admins']
+  completed_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Reviewable account closure; financial/legal holds prevent indiscriminate deletion.'
+}
+
+Table organization_invitation_properties {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  organization_invitation_id uuid [not null, note: 'FK -> organization_invitations']
+  property_id uuid [not null, note: 'FK -> properties']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, organization_invitation_id, property_id) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Pending staff invitation property scope copied only after authenticated, single-use acceptance.'
+}
+
+Table verification_applications {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  applicant_user_id uuid [not null, note: 'FK -> users']
+  kind text [not null, note: 'CHECK kind IN (\'applicant_identity\',\'property_authority\')']
+  property_id uuid [null, note: 'FK -> properties']
+  management_agreement_id uuid [null, note: 'FK -> management_agreements']
+  country_code char(2) [not null, note: 'FK -> countries.code']
+  applicant_capacity text [not null, note: 'CHECK applicant_capacity IN (\'individual_owner\',\'company_representative\',\'authorized_manager\')']
+  status text [not null, default: `'draft'`, note: 'CHECK status IN (\'draft\',\'submitted\',\'under_review\',\'needs_information\',\'approved\',\'rejected\',\'withdrawn\',\'expired\',\'revoked\')']
+  current_revision_id uuid [null, note: 'FK -> verification_evidence_revisions']
+  submitted_at timestamptz [null]
+  assigned_reviewer_admin_id uuid [null, note: 'FK -> platform_admins']
+  last_reason text [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Draft applicant case. Identity approval and property authority are separate applications; no automatic portfolio approval.'
+}
+
+Table verification_evidence_revisions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  verification_application_id uuid [not null, note: 'FK -> verification_applications']
+  version integer [not null, note: 'CHECK version > 0']
+  submitted_by_user_id uuid [not null, note: 'FK -> users']
+  submitted_at timestamptz [not null]
+  payload_digest char(64) [not null]
+  applicant_snapshot jsonb [not null]
+  property_reference_ciphertext text [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, verification_application_id, version) [unique]
+    (organization_id, verification_application_id, id) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Immutable submitted evidence version. New information creates a new revision; source documents are never replaced.'
+}
+
+Table verification_evidence_documents {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  verification_application_id uuid [not null, note: 'FK -> verification_applications']
+  revision_id uuid [not null, note: 'FK -> verification_evidence_revisions']
+  document_id uuid [not null, note: 'FK -> documents']
+  evidence_kind text [not null, note: 'CHECK evidence_kind IN (\'identity\',\'company_representation\',\'ownership\',\'management_mandate\',\'independent_search\',\'other\')']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, revision_id, document_id) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Private document links bound to an immutable evidence revision and declared evidence purpose.'
+}
+
+Table verification_checks {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  verification_application_id uuid [not null, note: 'FK -> verification_applications']
+  revision_id uuid [not null, note: 'FK -> verification_evidence_revisions']
+  check_type text [not null, note: 'CHECK check_type IN (\'identity\',\'company_representation\',\'property_ownership\',\'management_authority\')']
+  result text [not null, note: 'CHECK result IN (\'passed\',\'failed\',\'inconclusive\')']
+  method text [not null]
+  source_reference_ciphertext text [null]
+  evidence_document_id uuid [null, note: 'FK -> documents']
+  performed_by_admin_id uuid [not null, note: 'FK -> platform_admins']
+  performed_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Independent reviewer checks with provenance. Uploaded deeds alone do not establish authority.'
+}
+
+Table verification_decisions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  verification_application_id uuid [not null, note: 'FK -> verification_applications']
+  revision_id uuid [not null, note: 'FK -> verification_evidence_revisions']
+  reviewer_admin_id uuid [not null, note: 'FK -> platform_admins']
+  outcome text [not null, note: 'CHECK outcome IN (\'approved\',\'needs_information\',\'rejected\',\'revoked\',\'expired\')']
+  reason text [not null, note: 'CHECK length(btrim(reason)) > 0']
+  decided_at timestamptz [not null]
+  expires_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Immutable, reasoned decisions for one revision. Approval expiry and later revocation are explicit.'
+}
+
+Table verification_application_events {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  verification_application_id uuid [not null, note: 'FK -> verification_applications']
+  revision_id uuid [null, note: 'FK -> verification_evidence_revisions']
+  from_status text [null]
+  to_status text [not null]
+  actor_user_id uuid [not null, note: 'FK -> users']
+  reason text [not null]
+  occurred_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Append-only application state transitions, actors and evidence versions, inserted by database transition guard.'
+}
+
+Table plans {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  code text [not null, unique]
+  name text [not null]
+  active boolean [not null, default: `true`]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Versioned public package identity; prices and entitlements are separate.'
+}
+
+Table plan_entitlements {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  plan_id uuid [not null, note: 'FK -> plans']
+  feature_code text [not null]
+  limit_value bigint [null, note: 'CHECK limit_value IS NULL OR limit_value >= 0']
+  enabled boolean [not null, default: `true`]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (plan_id, feature_code) [unique]
+  }
+  Note: 'Named capabilities and unit/staff limits; NULL means unlimited.'
+}
+
+Table plan_prices {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  plan_id uuid [not null, note: 'FK -> plans']
+  country_code char(2) [not null, note: 'FK -> countries.code']
+  billing_interval text [not null, note: 'CHECK billing_interval IN (\'month\',\'year\')']
+  amount_minor bigint [not null, note: 'CHECK amount_minor >= 0']
+  valid_from timestamptz [not null]
+  valid_until timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (id, currency_code) [unique]
+  }
+  Note: 'Effective-dated plan prices in each market and currency.'
+}
+
+Table organization_subscriptions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  plan_price_id uuid [not null, note: 'FK -> plan_prices']
+  status text [not null, note: 'CHECK status IN (\'trialing\',\'active\',\'past_due\',\'restricted\',\'suspended\',\'cancelled\',\'archived\')']
+  trial_ends_at timestamptz [null]
+  current_period_start timestamptz [not null]
+  current_period_end timestamptz [not null]
+  grace_ends_at timestamptz [null]
+  cancel_at_period_end boolean [not null, default: `false`]
+  ended_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Workspace SaaS lifecycle; only one current subscription per workspace.'
+}
+
+Table subscription_events {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  subscription_id uuid [not null, note: 'FK -> organization_subscriptions']
+  event_type text [not null]
+  previous_plan_price_id uuid [null, note: 'FK -> plan_prices']
+  new_plan_price_id uuid [null, note: 'FK -> plan_prices']
+  occurred_at timestamptz [not null]
+  reason text [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Immutable SaaS state and package change history.'
+}
+
+Table subscription_usage {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  subscription_id uuid [not null, note: 'FK -> organization_subscriptions']
+  metric_code text [not null]
+  period_start date [not null]
+  period_end date [not null]
+  quantity bigint [not null, note: 'CHECK quantity >= 0']
+  measured_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, subscription_id, metric_code, period_start) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Usage per subscription metric and period; not an unaudited cached unit count.'
+}
+
+Table subscription_invoices {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  subscription_id uuid [not null, note: 'FK -> organization_subscriptions']
+  invoice_number text [not null]
+  period_start date [not null]
+  period_end date [not null]
+  due_at timestamptz [not null]
+  status text [not null, note: 'CHECK status IN (\'draft\',\'issued\',\'void\')']
+  issued_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, invoice_number) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'SaaS invoices belonging to RentWealth, not landlord rent invoices.'
+}
+
+Table subscription_invoice_lines {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  subscription_invoice_id uuid [not null, note: 'FK -> subscription_invoices']
+  description text [not null]
+  line_kind text [not null, note: 'CHECK line_kind IN (\'plan\',\'proration\',\'addon\',\'tax\',\'discount\')']
+  amount_minor bigint [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Immutable issued-price snapshots, including prorations and discounts.'
+}
+
+Table subscription_payments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  subscription_invoice_id uuid [not null, note: 'FK -> subscription_invoices']
+  provider_id uuid [not null, note: 'FK -> payment_providers']
+  platform_merchant_key text [not null]
+  provider_reference text [not null]
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  status text [not null, note: 'CHECK status IN (\'pending\',\'confirmed\',\'failed\',\'reversed\')']
+  confirmed_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (provider_id, platform_merchant_key, provider_reference) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Provider-confirmed payments to RentWealth merchant account; no rent payment FK.'
+}
+
+Table property_owners {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  display_name text [not null]
+  kind text [not null, note: 'CHECK kind IN (\'person\',\'company\')']
+  contact_document_id uuid [null, note: 'FK -> documents']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Actual owners represented by an agency; portal membership can be read-only.'
+}
+
+Table properties {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  name text [not null]
+  country_code char(2) [not null, note: 'FK -> countries.code']
+  timezone text [not null]
+  address jsonb [not null]
+  management_started_on date [not null]
+  management_ended_on date [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'A property keeps its country, local currency and timezone.'
+}
+
+Table property_ownerships {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  property_id uuid [not null, note: 'FK -> properties']
+  property_owner_id uuid [not null, note: 'FK -> property_owners']
+  share_basis_points integer [not null, note: 'CHECK share_basis_points BETWEEN 1 AND 10000']
+  starts_on date [not null]
+  ends_on date [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Effective-dated ownership shares; total may not exceed 100%.'
+}
+
+Table property_access_grants {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  property_id uuid [not null, note: 'FK -> properties']
+  granted_by_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  revoked_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  membership_role_id uuid [not null, note: 'FK -> membership_roles']
+  starts_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  expires_at timestamptz [null]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, property_id, membership_role_id) [unique]
+  }
+  Note: 'Membership access narrowed to named properties and capability.'
+}
+
+Table unit_types {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  code text [not null]
+  name text [not null]
+  bedrooms smallint [null, note: 'CHECK bedrooms IS NULL OR bedrooms >= 0']
+  bathrooms numeric(4,1) [null, note: 'CHECK bathrooms IS NULL OR bathrooms >= 0']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, code) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Configurable studios, 1BR, 2BR, commercial and other setups.'
+}
+
+Table units {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  property_id uuid [not null, note: 'FK -> properties']
+  unit_type_id uuid [not null, note: 'FK -> unit_types']
+  unit_number text [not null]
+  physical_status text [not null, default: `'ready'`, note: 'CHECK physical_status IN (\'ready\',\'maintenance\',\'retired\')']
+  floor_label text [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, property_id, unit_number) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Physical inventory; occupancy derives from dated assignments and reservations.'
+}
+
+Table unit_rates {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  unit_id uuid [not null, note: 'FK -> units']
+  rent_minor bigint [not null, note: 'CHECK rent_minor > 0']
+  deposit_required_minor bigint [not null, note: 'CHECK deposit_required_minor >= 0']
+  valid_from date [not null]
+  valid_until date [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Effective-dated advertised rent; accepted lease terms remain immutable snapshots.'
+}
+
+Table property_payout_routes {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  property_id uuid [not null, note: 'FK -> properties']
+  property_owner_id uuid [null, note: 'FK -> property_owners']
+  payout_account_id uuid [not null, note: 'FK -> payout_accounts']
+  share_basis_points integer [not null, note: 'CHECK share_basis_points BETWEEN 1 AND 10000']
+  starts_on date [not null]
+  ends_on date [null]
+  approved_by_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Approved owner/payout routing for an agency property; source funds are not pooled across unrelated owners.'
+}
+
+Table property_owner_memberships {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  property_owner_id uuid [not null, note: 'FK -> property_owners']
+  membership_id uuid [not null, note: 'FK -> organization_memberships']
+  starts_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  expires_at timestamptz [null]
+  revoked_at timestamptz [null]
+  verified_by_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, property_owner_id, membership_id) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Verified owner representatives within an agency workspace; ownership alone is not login permission.'
+}
+
+Table management_agreements {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  property_id uuid [not null, note: 'FK -> properties']
+  property_owner_id uuid [not null, note: 'FK -> property_owners']
+  agreement_reference text [not null]
+  mandate_document_id uuid [not null, note: 'FK -> documents']
+  starts_on date [not null]
+  ends_on date [null]
+  status text [not null, default: `'draft'`, note: 'CHECK status IN (\'draft\',\'submitted\',\'active\',\'expired\',\'revoked\',\'ended\')']
+  verified_by_admin_id uuid [null, note: 'FK -> platform_admins']
+  verified_at timestamptz [null]
+  revoked_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, agreement_reference) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Owner authorisation to manage a particular property, with effective dates and authority evidence.'
+}
+
+Table management_agreement_events {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  management_agreement_id uuid [not null, note: 'FK -> management_agreements']
+  event_type text [not null]
+  actor_user_id uuid [not null, note: 'FK -> users']
+  reason text [not null]
+  occurred_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Immutable authority and expiry/revocation history; no rewrites of historic owner statements.'
+}
+
+Table tenant_profiles {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  tenant_identity_id uuid [not null, note: 'FK -> tenant_identities']
+  customer_number text [not null]
+  display_name text [not null]
+  status text [not null, default: `'active'`, note: 'CHECK status IN (\'invited\',\'active\',\'inactive\',\'blocked\')']
+  identity_link_verified_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, tenant_identity_id) [unique]
+    (organization_id, customer_number) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Landlord-local customer record linked to a portable tenant with verified onboarding.'
+}
+
+Table leases {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  lease_number text [not null]
+  status text [not null, default: `'draft'`, note: 'CHECK status IN (\'draft\',\'offered\',\'accepted\',\'active\',\'ended\',\'cancelled\')']
+  starts_on date [not null]
+  ends_on date [null]
+  previous_lease_id uuid [null, note: 'FK -> leases']
+  accepted_document_id uuid [null, note: 'FK -> documents']
+  activated_at timestamptz [null]
+  ended_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  property_id uuid [not null, note: 'FK -> properties']
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, lease_number) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Contract identity. Renewal creates a new term; transfer can create a linked replacement lease.'
+}
+
+Table lease_parties {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  lease_id uuid [not null, note: 'FK -> leases']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  party_role text [not null, note: 'CHECK party_role IN (\'primary_tenant\',\'co_tenant\',\'guarantor\')']
+  rent_share_basis_points integer [not null, note: 'CHECK rent_share_basis_points BETWEEN 0 AND 10000']
+  starts_on date [not null]
+  ends_on date [null]
+  accepted_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Tenant, co-tenant or guarantor; explicit shares prevent duplicate full-rent scoring.'
+}
+
+Table lease_terms {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  lease_id uuid [not null, note: 'FK -> leases']
+  version integer [not null, note: 'CHECK version > 0']
+  valid_from date [not null]
+  valid_until date [null]
+  monthly_rent_minor bigint [not null, note: 'CHECK monthly_rent_minor > 0']
+  deposit_required_minor bigint [not null, note: 'CHECK deposit_required_minor >= 0']
+  due_day smallint [not null, note: 'CHECK due_day BETWEEN 1 AND 31']
+  grace_days smallint [not null, default: `0`, note: 'CHECK grace_days BETWEEN 0 AND 31']
+  payment_mode text [not null, note: 'CHECK payment_mode IN (\'flexible_portions\',\'agreed_installments\')']
+  proration_basis text [not null, note: 'CHECK proration_basis IN (\'actual_calendar_days\',\'thirty_day\',\'none\')']
+  accepted_at timestamptz [null]
+  accepted_by_user_id uuid [null, note: 'FK -> users']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, lease_id, version) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Accepted, effective-dated financial snapshots; rent changes never rewrite past deadlines.'
+}
+
+Table unit_assignments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  lease_id uuid [not null, note: 'FK -> leases']
+  unit_id uuid [not null, note: 'FK -> units']
+  status text [not null, note: 'CHECK status IN (\'reserved\',\'active\',\'ended\',\'cancelled\')']
+  starts_on date [not null]
+  ends_on date [null]
+  reservation_expires_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Half-open occupancy [start,end); database prevents overlapping reservations/occupancy.'
+}
+
+Table lease_invitations {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  lease_id uuid [not null, note: 'FK -> leases']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  token_hash text [not null, unique]
+  expires_at timestamptz [not null]
+  accepted_at timestamptz [null]
+  revoked_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Tenant lease invitation, independent of staff invitations.'
+}
+
+Table installment_plans {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  lease_term_id uuid [not null, note: 'FK -> lease_terms']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  period_start date [not null]
+  period_end date [not null]
+  status text [not null, note: 'CHECK status IN (\'proposed\',\'accepted\',\'superseded\',\'cancelled\')']
+  accepted_by_user_id uuid [null, note: 'FK -> users']
+  accepted_at timestamptz [null]
+  approved_by_membership_id uuid [null, note: 'FK -> organization_memberships']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Approved dates and amounts for a tenant share; approvals must precede affected deadlines.'
+}
+
+Table installment_milestones {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  installment_plan_id uuid [not null, note: 'FK -> installment_plans']
+  sequence smallint [not null, note: 'CHECK sequence > 0']
+  due_at timestamptz [not null]
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  grace_ends_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, installment_plan_id, sequence) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Milestones sum to the accepted tenant rent share for that period.'
+}
+
+Table unit_transfers {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  old_assignment_id uuid [not null, note: 'FK -> unit_assignments']
+  new_assignment_id uuid [null, note: 'FK -> unit_assignments']
+  target_unit_id uuid [not null, note: 'FK -> units']
+  effective_on date [not null]
+  status text [not null, note: 'CHECK status IN (\'requested\',\'quoted\',\'accepted\',\'reserved\',\'ready\',\'completed\',\'cancelled\',\'expired\')']
+  approved_by_membership_id uuid [null, note: 'FK -> organization_memberships']
+  accepted_by_user_id uuid [null, note: 'FK -> users']
+  accepted_quote_id uuid [null, note: 'FK -> transfer_quotes']
+  reservation_expires_at timestamptz [null]
+  completed_at timestamptz [null]
+  idempotency_key text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, idempotency_key) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Approved same-workspace, same-currency unit upgrade/downgrade; current lease survives failure.'
+}
+
+Table transfer_quotes {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  unit_transfer_id uuid [not null, note: 'FK -> unit_transfers']
+  version integer [not null, note: 'CHECK version > 0']
+  old_term_id uuid [not null, note: 'FK -> lease_terms']
+  new_term_id uuid [null, note: 'FK -> lease_terms']
+  proration_basis text [not null, note: 'CHECK proration_basis IN (\'actual_calendar_days\',\'thirty_day\',\'none\')']
+  expires_at timestamptz [not null]
+  accepted_at timestamptz [null]
+  superseded_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, unit_transfer_id, version) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Versioned transfer proposal; sums are line items, not silently overwritten balance columns.'
+}
+
+Table transfer_quote_lines {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  transfer_quote_id uuid [not null, note: 'FK -> transfer_quotes']
+  line_kind text [not null, note: 'CHECK line_kind IN (\'old_rent\',\'new_rent\',\'prepaid_credit\',\'deposit_transfer\',\'deposit_topup\',\'refund\',\'deduction\')']
+  description text [not null]
+  period_start date [null]
+  period_end date [null]
+  signed_amount_minor bigint [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Explicit old/new rent, credit, deposit top-up, refund and deduction calculations.'
+}
+
+Table lease_closeouts {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  lease_id uuid [not null, note: 'FK -> leases']
+  unit_assignment_id uuid [not null, note: 'FK -> unit_assignments']
+  unit_transfer_id uuid [null, note: 'FK -> unit_transfers']
+  inspection_document_id uuid [null, note: 'FK -> documents']
+  status text [not null, note: 'CHECK status IN (\'draft\',\'disputed\',\'agreed\',\'completed\')']
+  handover_on date [not null]
+  approved_by_membership_id uuid [null, note: 'FK -> organization_memberships']
+  tenant_accepted_at timestamptz [null]
+  completed_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Final statement, inspection and debt retention; end of lease does not mean debt deletion.'
+}
+
+Table billing_runs {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  period_start date [not null]
+  period_end date [not null]
+  run_key text [not null]
+  status text [not null, note: 'CHECK status IN (\'queued\',\'running\',\'completed\',\'failed\')']
+  started_at timestamptz [null]
+  completed_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, run_key) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Idempotent periodic billing execution; retries never create duplicate rent.'
+}
+
+Table invoices {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  lease_id uuid [not null, note: 'FK -> leases']
+  unit_assignment_id uuid [not null, note: 'FK -> unit_assignments']
+  lease_term_id uuid [not null, note: 'FK -> lease_terms']
+  billing_run_id uuid [null, note: 'FK -> billing_runs']
+  invoice_number text [not null]
+  period_start date [not null]
+  period_end date [not null]
+  status text [not null, default: `'draft'`, note: 'CHECK status IN (\'draft\',\'issued\',\'void\')']
+  issued_at timestamptz [null]
+  billing_key text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, invoice_number) [unique]
+    (organization_id, billing_key) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Tenant share invoice; balances are derived from charges, corrections and verified allocations.'
+}
+
+Table invoice_lines {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  invoice_id uuid [not null, note: 'FK -> invoices']
+  line_number smallint [not null, note: 'CHECK line_number > 0']
+  charge_kind text [not null, note: 'CHECK charge_kind IN (\'rent\',\'utility\',\'deposit\',\'late_fee\',\'service_fee\',\'other\')']
+  description text [not null]
+  subtotal_minor bigint [not null, note: 'CHECK subtotal_minor >= 0']
+  tax_minor bigint [not null, default: `0`, note: 'CHECK tax_minor >= 0']
+  period_start date [null]
+  period_end date [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, invoice_id, line_number) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Rent, utility, deposit and fees stay distinct; only eligible rent enters the score.'
+}
+
+Table payment_obligations {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  invoice_line_id uuid [not null, note: 'FK -> invoice_lines']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  installment_milestone_id uuid [null, note: 'FK -> installment_milestones']
+  due_at timestamptz [not null]
+  grace_ends_at timestamptz [not null]
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  credit_eligible boolean [not null, default: `false`]
+  status text [not null, default: `'active'`, note: 'CHECK status IN (\'active\',\'void\')']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Scorable amount due per milestone and debtor; unpaid portions age even with no payment.'
+}
+
+Table credit_notes {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  invoice_id uuid [not null, note: 'FK -> invoices']
+  note_number text [not null]
+  reason text [not null]
+  approved_by_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  issued_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, note_number) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Approved credit corrections; never edit issued original charge/payment history.'
+}
+
+Table obligation_adjustments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  payment_obligation_id uuid [not null, note: 'FK -> payment_obligations']
+  credit_note_id uuid [null, note: 'FK -> credit_notes']
+  signed_amount_minor bigint [not null, note: 'CHECK signed_amount_minor <> 0']
+  reason text [not null]
+  effective_at timestamptz [not null]
+  approved_by_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Signed append-only correction, with valid and recorded dates for reproducible scoring.'
+}
+
+Table provider_accounts {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  provider_id uuid [not null, note: 'FK -> payment_providers']
+  provider_account_reference text [not null]
+  country_code char(2) [not null, note: 'FK -> countries.code']
+  credentials_secret_ref text [not null]
+  webhook_secret_ref text [not null]
+  status text [not null, note: 'CHECK status IN (\'pending\',\'verified\',\'suspended\',\'closed\')']
+  verified_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (provider_id, provider_account_reference) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Landlord collection adapter; secret-manager references only.'
+}
+
+Table payout_accounts {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  provider_account_id uuid [not null, note: 'FK -> provider_accounts']
+  destination_type text [not null, note: 'CHECK destination_type IN (\'bank\',\'mobile_money\')']
+  account_token_ciphertext text [not null]
+  display_last_four varchar(4) [null]
+  status text [not null, note: 'CHECK status IN (\'pending\',\'verified\',\'suspended\',\'closed\')']
+  verified_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Verified destination; account/token details are encrypted, not raw bank credentials.'
+}
+
+Table collection_references {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  provider_account_id uuid [not null, note: 'FK -> provider_accounts']
+  unit_assignment_id uuid [not null, note: 'FK -> unit_assignments']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  reference text [not null]
+  channel text [not null]
+  active_from timestamptz [not null]
+  retired_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (provider_account_id, reference) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Permanent reference per lease assignment and tenant; never reassign old references.'
+}
+
+Table payment_intents {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  provider_account_id uuid [not null, note: 'FK -> provider_accounts']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  invoice_id uuid [null, note: 'FK -> invoices']
+  collection_reference_id uuid [null, note: 'FK -> collection_references']
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  idempotency_key text [not null]
+  provider_reference text [null]
+  channel text [not null]
+  status text [not null, note: 'CHECK status IN (\'initiated\',\'pending\',\'confirmed\',\'failed\',\'expired\')']
+  expires_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  property_id uuid [not null, note: 'FK -> properties']
+  market_payment_capability_id uuid [not null, note: 'FK -> market_payment_capabilities']
+  payout_route_id uuid [not null, note: 'FK -> property_payout_routes']
+  retry_of_intent_id uuid [null, note: 'FK -> payment_intents']
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, idempotency_key) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Idempotent initiated collection; not evidence that money arrived.'
+}
+
+Table provider_webhook_events {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  provider_account_id uuid [not null, note: 'FK -> provider_accounts']
+  provider_event_key text [not null]
+  event_type text [not null]
+  provider_reference text [null]
+  payload_sha256 char(64) [not null]
+  payload_document_id uuid [null, note: 'FK -> documents']
+  signature_verified_at timestamptz [null]
+  received_at timestamptz [not null]
+  processed_at timestamptz [null]
+  processing_status text [not null, note: 'CHECK processing_status IN (\'received\',\'verified\',\'processed\',\'rejected\',\'failed\')']
+  last_error_code text [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (provider_account_id, provider_event_key) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Verified provider inbox with duplicate guard and immutable evidence hash.'
+}
+
+Table payments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  provider_account_id uuid [not null, note: 'FK -> provider_accounts']
+  property_id uuid [null, note: 'FK -> properties']
+  payment_intent_id uuid [null, note: 'FK -> payment_intents']
+  collection_reference_id uuid [null, note: 'FK -> collection_references']
+  tenant_profile_id uuid [null, note: 'FK -> tenant_profiles']
+  provider_reference text [not null]
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  status text [not null, note: 'CHECK status IN (\'pending\',\'confirmed\',\'failed\')']
+  funding_source text [not null, note: 'CHECK funding_source IN (\'tenant\',\'family\',\'employer\',\'lender\',\'unknown\')']
+  provider_paid_at timestamptz [null]
+  verified_at timestamptz [null]
+  confirmation_event_id uuid [null, note: 'FK -> provider_webhook_events']
+  matched_by_membership_id uuid [null, note: 'FK -> organization_memberships']
+  match_reason text [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (provider_account_id, provider_reference) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Observed cash movement; unmatched third-party payments may have no tenant until verified matching.'
+}
+
+Table payment_matching_events {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  payment_id uuid [not null, note: 'FK -> payments']
+  from_property_id uuid [null, note: 'FK -> properties']
+  to_property_id uuid [not null, note: 'FK -> properties']
+  from_tenant_profile_id uuid [null, note: 'FK -> tenant_profiles']
+  to_tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  actor_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  evidence_document_id uuid [null, note: 'FK -> documents']
+  reason text [not null]
+  matched_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Immutable matching/reassignment audit for bad references and family/employer payers.'
+}
+
+Table payment_allocations {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  payment_id uuid [not null, note: 'FK -> payments']
+  payment_obligation_id uuid [not null, note: 'FK -> payment_obligations']
+  unit_transfer_id uuid [null, note: 'FK -> unit_transfers']
+  entry_type text [not null, note: 'CHECK entry_type IN (\'apply\',\'release\')']
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  reverses_allocation_id uuid [null, note: 'FK -> payment_allocations']
+  allocation_key text [not null]
+  effective_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, allocation_key) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Append-only apply/release entries; no payment or obligation can be overallocated.'
+}
+
+Table payment_reversals {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  payment_id uuid [not null, note: 'FK -> payments']
+  provider_event_id uuid [not null, note: 'FK -> provider_webhook_events']
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  reason text [not null]
+  effective_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, provider_event_id) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Confirmed reversal/chargeback; release affected allocations in the same transaction.'
+}
+
+Table receipts {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  payment_id uuid [not null, note: 'FK -> payments']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  receipt_number text [not null]
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  issued_at timestamptz [not null]
+  artifact_document_id uuid [null, note: 'FK -> documents']
+  supersedes_receipt_id uuid [null, note: 'FK -> receipts']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, receipt_number) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Immutable confirmed-payment receipts; correction references supersede rather than overwrite.'
+}
+
+Table settlements {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  provider_account_id uuid [not null, note: 'FK -> provider_accounts']
+  payout_account_id uuid [not null, note: 'FK -> payout_accounts']
+  provider_settlement_reference text [not null]
+  gross_minor bigint [not null, note: 'Signed; reversal batches may debit the merchant.']
+  fees_minor bigint [not null]
+  net_minor bigint [not null]
+  status text [not null, note: 'CHECK status IN (\'pending\',\'paid\',\'failed\',\'reconciling\',\'reconciled\')']
+  paid_at timestamptz [null]
+  reconciled_by_membership_id uuid [null, note: 'FK -> organization_memberships']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (provider_account_id, provider_settlement_reference) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Provider payout batch; does not determine the tenant paid date.'
+}
+
+Table settlement_items {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  settlement_id uuid [not null, note: 'FK -> settlements']
+  payment_id uuid [not null, note: 'FK -> payments']
+  provider_item_reference text [not null]
+  payment_reversal_id uuid [null, note: 'FK -> payment_reversals']
+  item_kind text [not null, note: 'CHECK item_kind IN (\'collection\',\'reversal\',\'adjustment\')']
+  gross_minor bigint [not null]
+  fee_minor bigint [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, settlement_id, provider_item_reference) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Maps each collection or reversal to payout evidence and disclosed fees.'
+}
+
+Table payout_account_verifications {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  payout_account_id uuid [not null, note: 'FK -> payout_accounts']
+  reviewed_by_admin_id uuid [not null, note: 'FK -> platform_admins']
+  beneficiary_digest char(64) [not null]
+  provider_reference text [not null]
+  status text [not null, note: 'CHECK status IN (\'verified\',\'rejected\',\'revoked\')']
+  verified_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Independent payout-beneficiary checks; a change creates a new account/version requiring re-verification.'
+}
+
+Table collection_blocks {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  property_id uuid [not null, note: 'FK -> properties']
+  reason_code text [not null, note: 'CHECK reason_code IN (\'verification_pending\',\'verification_revoked\',\'merchant_restricted\',\'payout_changed\',\'provider_outage\',\'platform_error\')']
+  reason text [not null]
+  starts_at timestamptz [not null]
+  ends_at timestamptz [null]
+  recorded_by_user_id uuid [not null, note: 'FK -> users']
+  source_verification_application_id uuid [null, note: 'FK -> verification_applications']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Administrative/provider collection pauses. Preserve receipts and prevent tenant score penalties in overlapping periods.'
+}
+
+Table payment_intent_targets {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  payment_intent_id uuid [not null, note: 'FK -> payment_intents']
+  payment_obligation_id uuid [not null, note: 'FK -> payment_obligations']
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, payment_intent_id, payment_obligation_id) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Exact requested portion targets; intentions are not cash and never reduce balances before verified allocation.'
+}
+
+Table ledger_accounts {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  account_code text [not null]
+  account_name text [not null]
+  account_class text [not null, note: 'CHECK account_class IN (\'asset\',\'liability\',\'equity\',\'income\',\'expense\')']
+  tenant_profile_id uuid [null, note: 'FK -> tenant_profiles']
+  lease_id uuid [null, note: 'FK -> leases']
+  active boolean [not null, default: `true`]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, currency_code, account_code) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Per-workspace, per-currency chart of accounts; no cross-currency balancing.'
+}
+
+Table journal_entries {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  business_key text [not null]
+  entry_kind text [not null, note: 'CHECK entry_kind IN (\'charge\',\'collection\',\'allocation\',\'settlement\',\'fee\',\'refund\',\'reversal\',\'deposit\',\'transfer\',\'opening\',\'correction\')']
+  status text [not null, default: `'draft'`, note: 'CHECK status IN (\'draft\',\'posted\')']
+  effective_at timestamptz [not null]
+  posted_at timestamptz [null]
+  payment_id uuid [null, note: 'FK -> payments']
+  invoice_id uuid [null, note: 'FK -> invoices']
+  settlement_id uuid [null, note: 'FK -> settlements']
+  refund_id uuid [null, note: 'FK -> refunds']
+  unit_transfer_id uuid [null, note: 'FK -> unit_transfers']
+  reverses_journal_entry_id uuid [null, note: 'FK -> journal_entries']
+  description text [not null]
+  created_by_membership_id uuid [null, note: 'FK -> organization_memberships']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, business_key) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Posted balanced journal headers are immutable; corrections post linked reversals.'
+}
+
+Table journal_postings {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  journal_entry_id uuid [not null, note: 'FK -> journal_entries']
+  ledger_account_id uuid [not null, note: 'FK -> ledger_accounts']
+  side text [not null, note: 'CHECK side IN (\'debit\',\'credit\')']
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  line_number integer [not null, note: 'CHECK line_number > 0']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, journal_entry_id, line_number) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Positive debit or credit lines; deferred constraint enforces balanced posted journals.'
+}
+
+Table deposit_accounts {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  lease_id uuid [not null, note: 'FK -> leases']
+  ledger_account_id uuid [not null, unique, note: 'FK -> ledger_accounts']
+  required_minor bigint [not null, note: 'CHECK required_minor >= 0']
+  status text [not null, note: 'CHECK status IN (\'open\',\'closing\',\'closed\')']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, tenant_profile_id, lease_id) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Lease-specific deposit liability, separate from rent and credit score inputs.'
+}
+
+Table refunds {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  payment_id uuid [null, note: 'FK -> payments']
+  deposit_account_id uuid [null, note: 'FK -> deposit_accounts']
+  provider_account_id uuid [not null, note: 'FK -> provider_accounts']
+  provider_refund_reference text [null]
+  idempotency_key text [not null]
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  status text [not null, note: 'CHECK status IN (\'requested\',\'approved\',\'processing\',\'succeeded\',\'failed\',\'cancelled\')']
+  reason text [not null]
+  approved_by_membership_id uuid [null, note: 'FK -> organization_memberships']
+  confirmed_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, idempotency_key) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Overpayment refund or deposit return; a deposit return does not undo paid-rent history.'
+}
+
+Table deposit_movements {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  deposit_account_id uuid [not null, note: 'FK -> deposit_accounts']
+  movement_kind text [not null, note: 'CHECK movement_kind IN (\'funding\',\'topup\',\'deduction\',\'refund\',\'transfer_in\',\'transfer_out\',\'correction\')']
+  signed_amount_minor bigint [not null, note: 'CHECK signed_amount_minor <> 0']
+  source_allocation_id uuid [null, unique, note: 'FK -> payment_allocations']
+  refund_id uuid [null, note: 'FK -> refunds']
+  unit_transfer_id uuid [null, note: 'FK -> unit_transfers']
+  journal_entry_id uuid [not null, note: 'FK -> journal_entries']
+  effective_at timestamptz [not null]
+  reason text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Append-only deposit funding, agreed deductions, returns and paired same-owner transfers.'
+}
+
+Table tenant_verifications {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  tenant_identity_id uuid [not null, note: 'FK -> tenant_identities']
+  country_code char(2) [not null, note: 'FK -> countries.code']
+  verification_type text [not null]
+  evidence_document_id uuid [not null, note: 'FK -> documents']
+  provider_reference text [null]
+  status text [not null, note: 'CHECK status IN (\'pending\',\'verified\',\'rejected\',\'expired\')']
+  reviewed_by_admin_id uuid [null, note: 'FK -> platform_admins']
+  verified_at timestamptz [null]
+  expires_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Private country-specific identity verification and expiry; no raw national ID fields.'
+}
+
+Table score_policy_versions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  policy_code text [not null]
+  version integer [not null, note: 'CHECK version > 0']
+  country_code char(2) [not null, note: 'FK -> countries.code']
+  status text [not null, default: `'draft'`, note: 'CHECK status IN (\'draft\',\'published\',\'retired\')']
+  baseline_score integer [not null, default: `500`]
+  floor_score integer [not null, default: `300`]
+  ceiling_score integer [not null, default: `850`]
+  minimum_verified_months smallint [not null, default: `6`, note: 'CHECK minimum_verified_months >= 0']
+  inactive_after_days integer [not null, default: `60`, note: 'CHECK inactive_after_days > 0']
+  decay_interval_days integer [null, note: 'CHECK decay_interval_days IS NULL OR decay_interval_days > 0']
+  decay_step_points integer [null, note: 'CHECK decay_step_points IS NULL OR decay_step_points > 0']
+  decay_direction text [not null, default: `'above_baseline_only'`, note: 'CHECK decay_direction IN (\'above_baseline_only\',\'toward_baseline\')']
+  lender_funded_positive_points boolean [not null, default: `false`]
+  effective_from timestamptz [null]
+  published_at timestamptz [null]
+  approved_by_admin_id uuid [null, note: 'FK -> platform_admins']
+  algorithm_hash char(64) [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (policy_code, version) [unique]
+  }
+  Note: 'Immutable once published; deck point model is a draft, not a bank/FICO model.'
+}
+
+Table score_rules {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  score_policy_version_id uuid [not null, note: 'FK -> score_policy_versions']
+  rule_code text [not null, note: 'CHECK rule_code IN (\'full_on_time\',\'plan_met\',\'within_grace\',\'late\',\'arrears_carried\',\'funded_no_reward\',\'inactivity\')']
+  priority integer [not null, note: 'CHECK priority > 0']
+  points_delta integer [not null]
+  description text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (score_policy_version_id, rule_code) [unique]
+    (score_policy_version_id, priority) [unique]
+  }
+  Note: 'One winning outcome per tenant month; all portions on time count as on-time rent.'
+}
+
+Table credit_market_rules {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  score_policy_version_id uuid [not null, note: 'FK -> score_policy_versions']
+  minimum_monthly_rent_minor bigint [not null, note: 'CHECK minimum_monthly_rent_minor >= 0']
+  grace_tier_days smallint [not null, note: 'CHECK grace_tier_days BETWEEN 0 AND 31']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (score_policy_version_id, currency_code) [unique]
+    (id, currency_code) [unique]
+  }
+  Note: 'Minimum realistic rent and grace policy in local currency; never compare nominal KES with GBP.'
+}
+
+Table credit_accounts {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  tenant_identity_id uuid [not null, unique, note: 'FK -> tenant_identities']
+  home_country_code char(2) [not null, note: 'FK -> countries.code']
+  current_snapshot_id uuid [null, note: 'FK -> score_snapshots']
+  status text [not null, default: `'building'`, note: 'CHECK status IN (\'building\',\'active\',\'review\',\'inactive\',\'closed\')']
+  last_verified_activity_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Permanent portable score account. Current snapshot is a pointer to evidence, not an editable points total.'
+}
+
+Table credit_cycles {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  credit_account_id uuid [not null, note: 'FK -> credit_accounts']
+  score_policy_version_id uuid [not null, note: 'FK -> score_policy_versions']
+  period_start date [not null]
+  period_end date [not null]
+  revision integer [not null, note: 'CHECK revision > 0']
+  status text [not null, note: 'CHECK status IN (\'provisional\',\'final\',\'excluded\')']
+  facts_as_of timestamptz [not null]
+  verified_month boolean [not null, default: `false`]
+  supersedes_cycle_id uuid [null, note: 'FK -> credit_cycles']
+  superseded_at timestamptz [null]
+  finalized_at timestamptz [null]
+  outcome_rule_id uuid [null, note: 'FK -> score_rules']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  exclusion_reason text [null]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (credit_account_id, period_start, revision) [unique]
+  }
+  Note: 'One canonical monthly assessment per tenant, across multiple leases; source corrections create a revision.'
+}
+
+Table credit_cycle_inputs {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  credit_cycle_id uuid [not null, note: 'FK -> credit_cycles']
+  payment_obligation_id uuid [not null, note: 'FK -> payment_obligations']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  amount_due_minor bigint [not null, note: 'CHECK amount_due_minor >= 0']
+  paid_on_time_minor bigint [not null, note: 'CHECK paid_on_time_minor >= 0']
+  paid_in_grace_minor bigint [not null, note: 'CHECK paid_in_grace_minor >= 0']
+  paid_late_minor bigint [not null, note: 'CHECK paid_late_minor >= 0']
+  unpaid_minor bigint [not null, note: 'CHECK unpaid_minor >= 0']
+  lender_funded_minor bigint [not null, default: `0`, note: 'CHECK lender_funded_minor >= 0']
+  days_late integer [not null, note: 'CHECK days_late >= 0']
+  landlord_verified boolean [not null]
+  property_verified boolean [not null]
+  tenant_verified boolean [not null]
+  payment_mode text [not null, note: 'CHECK payment_mode IN (\'flexible_portions\',\'agreed_installments\')']
+  all_milestones_met boolean [not null]
+  arrears_carried boolean [not null]
+  source_digest char(64) [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, credit_cycle_id, payment_obligation_id) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Immutable source facts per rent obligation, with verification snapshots and money provenance.'
+}
+
+Table credit_input_payments {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  credit_cycle_input_id uuid [not null, note: 'FK -> credit_cycle_inputs']
+  payment_allocation_id uuid [not null, note: 'FK -> payment_allocations']
+  amount_minor bigint [not null, note: 'CHECK amount_minor > 0']
+  effective_paid_at timestamptz [not null]
+  funding_source text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, credit_cycle_input_id, payment_allocation_id) [unique]
+    (organization_id, id) [unique]
+    (organization_id, id, currency_code) [unique]
+  }
+  Note: 'Links point-in-time rent evidence to exact verified payment allocations.'
+}
+
+Table credit_recalculation_runs {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  credit_account_id uuid [not null, note: 'FK -> credit_accounts']
+  score_policy_version_id uuid [not null, note: 'FK -> score_policy_versions']
+  reason text [not null]
+  trigger_dispute_id uuid [null, note: 'FK -> credit_disputes']
+  status text [not null, note: 'CHECK status IN (\'pending\',\'running\',\'completed\',\'failed\')']
+  source_cutoff_at timestamptz [not null]
+  algorithm_hash char(64) [not null]
+  completed_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'New deterministic event stream after corrections; old streams/reports remain auditable.'
+}
+
+Table credit_score_events {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  credit_account_id uuid [not null, note: 'FK -> credit_accounts']
+  recalculation_run_id uuid [not null, note: 'FK -> credit_recalculation_runs']
+  credit_cycle_id uuid [null, note: 'FK -> credit_cycles']
+  score_rule_id uuid [not null, note: 'FK -> score_rules']
+  sequence integer [not null, note: 'CHECK sequence > 0']
+  event_kind text [not null, note: 'CHECK event_kind IN (\'cycle_result\',\'inactivity\')']
+  computed_delta integer [not null]
+  previous_score integer [not null]
+  result_score integer [not null]
+  effective_at timestamptz [not null]
+  evidence_digest char(64) [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (recalculation_run_id, sequence) [unique]
+    (recalculation_run_id, credit_cycle_id) [unique]
+  }
+  Note: 'Append-only ordered point ledger; clamp every event to its policy floor/ceiling.'
+}
+
+Table score_snapshots {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  credit_account_id uuid [not null, note: 'FK -> credit_accounts']
+  score_policy_version_id uuid [not null, note: 'FK -> score_policy_versions']
+  recalculation_run_id uuid [not null, note: 'FK -> credit_recalculation_runs']
+  last_event_id uuid [null, note: 'FK -> credit_score_events']
+  score integer [not null]
+  verified_month_count integer [not null, note: 'CHECK verified_month_count >= 0']
+  has_active_arrears boolean [not null]
+  is_stale boolean [not null]
+  facts_as_of timestamptz [not null]
+  calculated_at timestamptz [not null]
+  source_digest char(64) [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Immutable explainable score result tied to policy, cutoff, run and evidence digest.'
+}
+
+Table credit_disputes {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  credit_account_id uuid [not null, note: 'FK -> credit_accounts']
+  credit_cycle_id uuid [null, note: 'FK -> credit_cycles']
+  opened_by_user_id uuid [not null, note: 'FK -> users']
+  evidence_document_id uuid [null, note: 'FK -> documents']
+  reason text [not null]
+  status text [not null, note: 'CHECK status IN (\'open\',\'investigating\',\'resolved\',\'rejected\',\'withdrawn\')']
+  reviewed_by_admin_id uuid [null, note: 'FK -> platform_admins']
+  resolution_document_id uuid [null, note: 'FK -> documents']
+  resolved_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Tenant challenge to scoring; reviewers correct evidence then replay the score stream.'
+}
+
+Table credit_risk_flags {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  credit_account_id uuid [not null, note: 'FK -> credit_accounts']
+  source_organization_id uuid [null, note: 'FK -> organizations']
+  flag_code text [not null]
+  status text [not null, note: 'CHECK status IN (\'open\',\'reviewing\',\'cleared\',\'confirmed\')']
+  evidence_document_id uuid [null, note: 'FK -> documents']
+  raised_by_admin_id uuid [null, note: 'FK -> platform_admins']
+  resolved_by_admin_id uuid [null, note: 'FK -> platform_admins']
+  resolved_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Time-bounded review holds for evidence inconsistencies or collusion; not a free-form score edit.'
+}
+
+Table credit_cycle_exclusions {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  credit_cycle_id uuid [not null, note: 'FK -> credit_cycles']
+  collection_block_id uuid [not null, note: 'FK -> collection_blocks']
+  reason text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, credit_cycle_id, collection_block_id) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Immutable links from a score month to administrative payment blocks; excluded months produce no reward or penalty.'
+}
+
+Table tenant_consents {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  tenant_identity_id uuid [not null, note: 'FK -> tenant_identities']
+  purpose text [not null, note: 'CHECK purpose IN (\'report_sharing\',\'rental_screening\',\'credit_assessment\')']
+  notice_version text [not null]
+  data_scope jsonb [not null]
+  granted_by_user_id uuid [not null, note: 'FK -> users']
+  granted_at timestamptz [not null]
+  expires_at timestamptz [null]
+  revoked_at timestamptz [null]
+  evidence_document_id uuid [null, note: 'FK -> documents']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  report_recipient_id uuid [not null, note: 'FK -> report_recipients']
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Versioned purpose, recipient, data scope and expiry; revocation is explicit and audited.'
+}
+
+Table credit_reports {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  tenant_identity_id uuid [not null, note: 'FK -> tenant_identities']
+  score_snapshot_id uuid [not null, note: 'FK -> score_snapshots']
+  report_number text [not null, unique]
+  report_digest char(64) [not null]
+  artifact_document_id uuid [not null, note: 'FK -> documents']
+  issued_at timestamptz [not null]
+  valid_until timestamptz [not null]
+  supersedes_report_id uuid [null, note: 'FK -> credit_reports']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Immutable report snapshot, including policy identity and corrected/superseded report linkage.'
+}
+
+Table report_share_grants {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  credit_report_id uuid [not null, note: 'FK -> credit_reports']
+  tenant_consent_id uuid [not null, note: 'FK -> tenant_consents']
+  token_hash text [not null, unique]
+  expires_at timestamptz [not null]
+  revoked_at timestamptz [null]
+  created_by_user_id uuid [not null, note: 'FK -> users']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  report_recipient_id uuid [not null, note: 'FK -> report_recipients']
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Hashed single report access token, consent-bound recipient, expiry and revocation.'
+}
+
+Table report_access_logs {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  report_share_grant_id uuid [not null, note: 'FK -> report_share_grants']
+  accessed_by_user_id uuid [null, note: 'FK -> users']
+  accessed_at timestamptz [not null]
+  outcome text [not null, note: 'CHECK outcome IN (\'allowed\',\'expired\',\'revoked\',\'denied\')']
+  request_id uuid [not null]
+  report_recipient_id uuid [null, note: 'FK -> report_recipients']
+  ip_fingerprint_hash char(64) [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Immutable disclosure audit; evidence access does not grant bulk identity/profile access.'
+}
+
+Table document_access_grants {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  document_id uuid [not null, note: 'FK -> documents']
+  grantee_user_id uuid [null, note: 'FK -> users']
+  tenant_consent_id uuid [null, note: 'FK -> tenant_consents']
+  purpose text [not null]
+  expires_at timestamptz [not null]
+  revoked_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  report_recipient_id uuid [null, note: 'FK -> report_recipients']
+  verification_application_id uuid [null, note: 'FK -> verification_applications']
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Private evidence disclosure grants; a file FK alone never authorizes reading its bytes.'
+}
+
+Table report_recipients {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  tenant_identity_id uuid [not null, note: 'FK -> tenant_identities']
+  display_name text [not null]
+  contact_ciphertext text [null]
+  contact_hash char(64) [null]
+  verified_user_id uuid [null, note: 'FK -> users']
+  verified_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Tenant-selected external report recipients; no lender account, products or underwriting records.'
+}
+
+Table credit_review_cases {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  credit_account_id uuid [not null, note: 'FK -> credit_accounts']
+  credit_dispute_id uuid [null, note: 'FK -> credit_disputes']
+  credit_risk_flag_id uuid [null, note: 'FK -> credit_risk_flags']
+  purpose text [not null]
+  status text [not null, default: `'open'`, note: 'CHECK status IN (\'open\',\'under_review\',\'resolved\',\'closed\')']
+  opened_by_user_id uuid [not null, note: 'FK -> users']
+  opened_at timestamptz [not null]
+  closed_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Purpose-limited dispute or fraud review of one tenant account. General administration is insufficient.'
+}
+
+Table credit_review_access_grants {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  credit_review_case_id uuid [not null, note: 'FK -> credit_review_cases']
+  credit_account_id uuid [not null, note: 'FK -> credit_accounts']
+  reviewer_admin_id uuid [not null, note: 'FK -> platform_admins']
+  approved_by_admin_id uuid [not null, note: 'FK -> platform_admins']
+  allowed_scopes "text[]" [not null]
+  purpose text [not null]
+  starts_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  revoked_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Named credit reviewer, case, subject, minimal scopes, independent approval and expiry; not a super admin wildcard.'
+}
+
+Table credit_review_access_logs {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  credit_review_access_grant_id uuid [not null, note: 'FK -> credit_review_access_grants']
+  actor_admin_id uuid [not null, note: 'FK -> platform_admins']
+  credit_account_id uuid [not null, note: 'FK -> credit_accounts']
+  requested_scope text [not null]
+  outcome text [not null, note: 'CHECK outcome IN (\'allowed\',\'denied\')']
+  request_id uuid [not null]
+  accessed_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Immutable allowed/denied case access audit without copying personal score values into generic logs.'
+}
+
+Table payment_disputes {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  payment_id uuid [null, note: 'FK -> payments']
+  payment_obligation_id uuid [null, note: 'FK -> payment_obligations']
+  opened_by_user_id uuid [not null, note: 'FK -> users']
+  evidence_document_id uuid [null, note: 'FK -> documents']
+  reason text [not null]
+  status text [not null, note: 'CHECK status IN (\'open\',\'investigating\',\'resolved\',\'rejected\',\'withdrawn\')']
+  reviewed_by_membership_id uuid [null, note: 'FK -> organization_memberships']
+  resolved_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Payment/date disputes require evidence; submitting a dispute never edits paid dates.'
+}
+
+Table verified_payment_date_corrections {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  payment_id uuid [not null, note: 'FK -> payments']
+  payment_dispute_id uuid [not null, note: 'FK -> payment_disputes']
+  effective_paid_at timestamptz [not null]
+  evidence_document_id uuid [not null, note: 'FK -> documents']
+  approved_by_membership_id uuid [not null, note: 'FK -> organization_memberships']
+  reason text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Append-only approved provider/bank timing evidence, replayable by credit engine.'
+}
+
+Table maintenance_requests {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  tenant_profile_id uuid [not null, note: 'FK -> tenant_profiles']
+  unit_assignment_id uuid [not null, note: 'FK -> unit_assignments']
+  assigned_membership_id uuid [null, note: 'FK -> organization_memberships']
+  subject text [not null]
+  description text [not null]
+  priority text [not null, note: 'CHECK priority IN (\'low\',\'normal\',\'high\',\'urgent\')']
+  status text [not null, note: 'CHECK status IN (\'open\',\'assigned\',\'in_progress\',\'resolved\',\'closed\')']
+  resolved_at timestamptz [null]
+  tenant_confirmed_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Tenant service route attached to an assignment; independent of lender participation.'
+}
+
+Table maintenance_updates {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  maintenance_request_id uuid [not null, note: 'FK -> maintenance_requests']
+  author_user_id uuid [not null, note: 'FK -> users']
+  message text [not null]
+  document_id uuid [null, note: 'FK -> documents']
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Service history and evidence, never changes an agreed rent deadline implicitly.'
+}
+
+Table notification_templates {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  code text [not null]
+  version integer [not null, note: 'CHECK version > 0']
+  channel text [not null, note: 'CHECK channel IN (\'sms\',\'email\',\'whatsapp\',\'push\')']
+  locale text [not null]
+  body_template text [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (code, version, channel, locale) [unique]
+  }
+  Note: 'Versioned channel/language content; no hardcoded Kenyan billing date.'
+}
+
+Table notifications {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  tenant_profile_id uuid [null, note: 'FK -> tenant_profiles']
+  recipient_user_id uuid [null, note: 'FK -> users']
+  template_id uuid [not null, note: 'FK -> notification_templates']
+  payment_obligation_id uuid [null, note: 'FK -> payment_obligations']
+  receipt_id uuid [null, note: 'FK -> receipts']
+  scheduled_at timestamptz [not null]
+  deduplication_key text [not null]
+  status text [not null, note: 'CHECK status IN (\'queued\',\'sent\',\'failed\',\'cancelled\')']
+  redacted_variables jsonb [not null, default: `'{}'::jsonb`]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, deduplication_key) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Reminders and receipts carry deduplication keys and point to source records.'
+}
+
+Table notification_attempts {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  notification_id uuid [not null, note: 'FK -> notifications']
+  attempt integer [not null, note: 'CHECK attempt > 0']
+  provider_reference text [null]
+  status text [not null, note: 'CHECK status IN (\'sent\',\'delivered\',\'failed\')']
+  error_code text [null]
+  attempted_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, notification_id, attempt) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'Immutable delivery attempts/provider receipts; retries are observable.'
+}
+
+Table organization_audit_logs {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  actor_user_id uuid [null, note: 'FK -> users']
+  support_access_session_id uuid [null, note: 'FK -> support_access_sessions']
+  action text [not null]
+  subject_type text [not null]
+  subject_id uuid [null]
+  request_id uuid [not null]
+  redacted_context jsonb [not null, default: `'{}'::jsonb`]
+  occurred_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, id) [unique]
+  }
+  Note: 'Append-only redacted activity envelope; entity IDs may refer to archived subjects.'
+}
+
+Table outbox_events {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [null, note: 'FK -> organizations']
+  aggregate_type text [not null]
+  aggregate_id uuid [not null]
+  event_type text [not null]
+  event_key text [not null, unique]
+  redacted_payload jsonb [not null]
+  available_at timestamptz [not null]
+  published_at timestamptz [null]
+  attempt_count integer [not null, default: `0`, note: 'CHECK attempt_count >= 0']
+  last_error_code text [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Transactional event envelope; business mutations commit with their downstream work.'
+}
+
+Table idempotency_keys {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  organization_id uuid [not null, note: 'FK -> organizations']
+  actor_user_id uuid [not null, note: 'FK -> users']
+  operation text [not null]
+  idempotency_key text [not null]
+  request_sha256 char(64) [not null]
+  status text [not null, note: 'CHECK status IN (\'processing\',\'completed\',\'failed\')']
+  response_document_id uuid [null, note: 'FK -> documents']
+  expires_at timestamptz [not null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (organization_id, actor_user_id, operation, idempotency_key) [unique]
+    (organization_id, id) [unique]
+  }
+  Note: 'API duplicate guard is scoped by workspace, actor and endpoint.'
+}
+
+Table referrals {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  referrer_user_id uuid [not null, note: 'FK -> users']
+  referred_organization_id uuid [not null, unique, note: 'FK -> organizations']
+  campaign_code text [not null]
+  status text [not null, note: 'CHECK status IN (\'submitted\',\'verified\',\'qualified\',\'rejected\')']
+  qualified_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Optional caretaker/block onboarding referrals; no automatic reward entitlement.'
+}
+
+Table referral_rewards {
+  id uuid [pk, not null, default: `gen_random_uuid()`]
+  currency_code char(3) [not null, note: 'FK -> currencies.code']
+  referral_id uuid [not null, note: 'FK -> referrals']
+  amount_minor bigint [not null, note: 'CHECK amount_minor >= 0']
+  approved_by_admin_id uuid [null, note: 'FK -> platform_admins']
+  status text [not null, note: 'CHECK status IN (\'proposed\',\'approved\',\'paid\',\'cancelled\')']
+  payment_reference text [null]
+  paid_at timestamptz [null]
+  created_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  updated_at timestamptz [not null, default: `CURRENT_TIMESTAMP`]
+  indexes {
+    (id, currency_code) [unique]
+  }
+  Note: 'Approved reward accounting separate from tenant money.'
+}
+
+TableGroup 01_identity {
+  countries
+  currencies
+  users
+  tenant_identities
+  documents
+  payment_providers
+  market_payment_capabilities
+}
+
+TableGroup 02_platform {
+  platform_roles
+  platform_admins
+  platform_admin_role_assignments
+  platform_audit_logs
+  support_tickets
+  support_messages
+  support_access_sessions
+  platform_role_permissions
+}
+
+TableGroup 03_workspaces {
+  organizations
+  organization_settings
+  organization_memberships
+  permissions
+  organization_roles
+  role_permissions
+  membership_roles
+  organization_invitations
+  organization_status_history
+  organization_deletion_requests
+  organization_invitation_properties
+  verification_applications
+  verification_evidence_revisions
+  verification_evidence_documents
+  verification_checks
+  verification_decisions
+  verification_application_events
+}
+
+TableGroup 04_saas {
+  plans
+  plan_entitlements
+  plan_prices
+  organization_subscriptions
+  subscription_events
+  subscription_usage
+  subscription_invoices
+  subscription_invoice_lines
+  subscription_payments
+}
+
+TableGroup 05_properties {
+  property_owners
+  properties
+  property_ownerships
+  property_access_grants
+  unit_types
+  units
+  unit_rates
+  property_payout_routes
+  property_owner_memberships
+  management_agreements
+  management_agreement_events
+}
+
+TableGroup 06_tenancies {
+  tenant_profiles
+  leases
+  lease_parties
+  lease_terms
+  unit_assignments
+  lease_invitations
+  installment_plans
+  installment_milestones
+  unit_transfers
+  transfer_quotes
+  transfer_quote_lines
+  lease_closeouts
+}
+
+TableGroup 07_billing {
+  billing_runs
+  invoices
+  invoice_lines
+  payment_obligations
+  credit_notes
+  obligation_adjustments
+}
+
+TableGroup 08_payments {
+  provider_accounts
+  payout_accounts
+  collection_references
+  payment_intents
+  provider_webhook_events
+  payments
+  payment_matching_events
+  payment_allocations
+  payment_reversals
+  receipts
+  settlements
+  settlement_items
+  payout_account_verifications
+  collection_blocks
+  payment_intent_targets
+}
+
+TableGroup 09_accounting {
+  ledger_accounts
+  journal_entries
+  journal_postings
+  deposit_accounts
+  refunds
+  deposit_movements
+}
+
+TableGroup 10_credit {
+  tenant_verifications
+  score_policy_versions
+  score_rules
+  credit_market_rules
+  credit_accounts
+  credit_cycles
+  credit_cycle_inputs
+  credit_input_payments
+  credit_recalculation_runs
+  credit_score_events
+  score_snapshots
+  credit_disputes
+  credit_risk_flags
+  credit_cycle_exclusions
+}
+
+TableGroup 11_reports {
+  tenant_consents
+  credit_reports
+  report_share_grants
+  report_access_logs
+  document_access_grants
+  report_recipients
+  credit_review_cases
+  credit_review_access_grants
+  credit_review_access_logs
+}
+
+TableGroup 12_operations {
+  payment_disputes
+  verified_payment_date_corrections
+  maintenance_requests
+  maintenance_updates
+  notification_templates
+  notifications
+  notification_attempts
+  organization_audit_logs
+  outbox_events
+  idempotency_keys
+  referrals
+  referral_rewards
+}
+
+Ref r_tenant_identities_user_id: tenant_identities.user_id - users.id
+Ref r_tenant_identities_residency_country_code: tenant_identities.residency_country_code > countries.code
+Ref r_tenant_identities_merged_into_identity_id: tenant_identities.merged_into_identity_id > tenant_identities.id
+Ref r_documents_organization_id: documents.organization_id > organizations.id
+Ref r_documents_tenant_identity_id: documents.tenant_identity_id > tenant_identities.id
+Ref r_documents_uploaded_by_user_id: documents.uploaded_by_user_id > users.id
+Ref r_market_payment_capabilities_provider_id: market_payment_capabilities.provider_id > payment_providers.id
+Ref r_market_payment_capabilities_country_code: market_payment_capabilities.country_code > countries.code
+Ref r_market_payment_capabilities_currency_code: market_payment_capabilities.currency_code > currencies.code
+Ref r_platform_admins_user_id: platform_admins.user_id - users.id
+Ref r_platform_admins_approved_by_admin_id: platform_admins.approved_by_admin_id > platform_admins.id
+Ref r_platform_admin_role_assignments_platform_admin_id: platform_admin_role_assignments.platform_admin_id > platform_admins.id
+Ref r_platform_admin_role_assignments_platform_role_id: platform_admin_role_assignments.platform_role_id > platform_roles.id
+Ref r_platform_audit_logs_platform_admin_id: platform_audit_logs.platform_admin_id > platform_admins.id
+Ref r_platform_audit_logs_organization_id: platform_audit_logs.organization_id > organizations.id
+Ref r_platform_audit_logs_support_access_session_id: platform_audit_logs.(organization_id, support_access_session_id) > support_access_sessions.(organization_id, id)
+Ref r_support_tickets_organization_id: support_tickets.organization_id > organizations.id
+Ref r_support_tickets_opened_by_membership_id: support_tickets.(organization_id, opened_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_support_tickets_assigned_admin_id: support_tickets.assigned_admin_id > platform_admins.id
+Ref r_support_messages_organization_id: support_messages.organization_id > organizations.id
+Ref r_support_messages_support_ticket_id: support_messages.(organization_id, support_ticket_id) > support_tickets.(organization_id, id)
+Ref r_support_messages_author_user_id: support_messages.author_user_id > users.id
+Ref r_support_messages_attachment_document_id: support_messages.attachment_document_id > documents.id
+Ref r_support_access_sessions_organization_id: support_access_sessions.organization_id > organizations.id
+Ref r_support_access_sessions_support_ticket_id: support_access_sessions.(organization_id, support_ticket_id) > support_tickets.(organization_id, id)
+Ref r_support_access_sessions_platform_admin_id: support_access_sessions.platform_admin_id > platform_admins.id
+Ref r_support_access_sessions_approved_by_membership_id: support_access_sessions.(organization_id, approved_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_platform_role_permissions_platform_role_id: platform_role_permissions.platform_role_id > platform_roles.id
+Ref r_platform_role_permissions_permission_id: platform_role_permissions.permission_id > permissions.id
+Ref r_organizations_country_code: organizations.country_code > countries.code
+Ref r_organizations_default_currency_code: organizations.default_currency_code > currencies.code
+Ref r_organizations_owner_user_id: organizations.owner_user_id > users.id
+Ref r_organization_settings_organization_id: organization_settings.organization_id - organizations.id
+Ref r_organization_memberships_organization_id: organization_memberships.organization_id > organizations.id
+Ref r_organization_memberships_user_id: organization_memberships.user_id > users.id
+Ref r_organization_roles_organization_id: organization_roles.organization_id > organizations.id
+Ref r_role_permissions_organization_id: role_permissions.organization_id > organizations.id
+Ref r_role_permissions_organization_role_id: role_permissions.(organization_id, organization_role_id) > organization_roles.(organization_id, id)
+Ref r_role_permissions_permission_id: role_permissions.permission_id > permissions.id
+Ref r_membership_roles_organization_id: membership_roles.organization_id > organizations.id
+Ref r_membership_roles_membership_id: membership_roles.(organization_id, membership_id) > organization_memberships.(organization_id, id)
+Ref r_membership_roles_organization_role_id: membership_roles.(organization_id, organization_role_id) > organization_roles.(organization_id, id)
+Ref r_membership_roles_property_owner_id: membership_roles.(organization_id, property_owner_id) > property_owners.(organization_id, id)
+Ref r_membership_roles_granted_by_membership_id: membership_roles.(organization_id, granted_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_organization_invitations_organization_id: organization_invitations.organization_id > organizations.id
+Ref r_organization_invitations_organization_role_id: organization_invitations.(organization_id, organization_role_id) > organization_roles.(organization_id, id)
+Ref r_organization_invitations_invited_by_membership_id: organization_invitations.(organization_id, invited_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_organization_invitations_accepted_by_user_id: organization_invitations.accepted_by_user_id > users.id
+Ref r_organization_invitations_property_owner_id: organization_invitations.(organization_id, property_owner_id) > property_owners.(organization_id, id)
+Ref r_organization_status_history_organization_id: organization_status_history.organization_id > organizations.id
+Ref r_organization_status_history_changed_by_user_id: organization_status_history.changed_by_user_id > users.id
+Ref r_organization_deletion_requests_organization_id: organization_deletion_requests.organization_id > organizations.id
+Ref r_organization_deletion_requests_requested_by_membership_id: organization_deletion_requests.(organization_id, requested_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_organization_deletion_requests_reviewed_by_admin_id: organization_deletion_requests.reviewed_by_admin_id > platform_admins.id
+Ref r_organization_invitation_properties_organization_id: organization_invitation_properties.organization_id > organizations.id
+Ref r_organization_invitation_properties_organizatio_b9e3a82f5d: organization_invitation_properties.(organization_id, organization_invitation_id) > organization_invitations.(organization_id, id)
+Ref r_organization_invitation_properties_property_id: organization_invitation_properties.(organization_id, property_id) > properties.(organization_id, id)
+Ref r_verification_applications_organization_id: verification_applications.organization_id > organizations.id
+Ref r_verification_applications_applicant_user_id: verification_applications.applicant_user_id > users.id
+Ref r_verification_applications_property_id: verification_applications.(organization_id, property_id) > properties.(organization_id, id)
+Ref r_verification_applications_management_agreement_id: verification_applications.(organization_id, management_agreement_id) > management_agreements.(organization_id, id)
+Ref r_verification_applications_country_code: verification_applications.country_code > countries.code
+Ref r_verification_applications_current_revision_id: verification_applications.(organization_id, current_revision_id) > verification_evidence_revisions.(organization_id, id)
+Ref r_verification_applications_assigned_reviewer_admin_id: verification_applications.assigned_reviewer_admin_id > platform_admins.id
+Ref r_verification_evidence_revisions_organization_id: verification_evidence_revisions.organization_id > organizations.id
+Ref r_verification_evidence_revisions_verification_a_479dca18fd: verification_evidence_revisions.(organization_id, verification_application_id) > verification_applications.(organization_id, id)
+Ref r_verification_evidence_revisions_submitted_by_user_id: verification_evidence_revisions.submitted_by_user_id > users.id
+Ref r_verification_evidence_documents_organization_id: verification_evidence_documents.organization_id > organizations.id
+Ref r_verification_evidence_documents_verification_a_c0c26eb99e: verification_evidence_documents.(organization_id, verification_application_id) > verification_applications.(organization_id, id)
+Ref r_verification_evidence_documents_revision_id: verification_evidence_documents.(organization_id, revision_id) > verification_evidence_revisions.(organization_id, id)
+Ref r_verification_evidence_documents_document_id: verification_evidence_documents.document_id > documents.id
+Ref r_verification_checks_organization_id: verification_checks.organization_id > organizations.id
+Ref r_verification_checks_verification_application_id: verification_checks.(organization_id, verification_application_id) > verification_applications.(organization_id, id)
+Ref r_verification_checks_revision_id: verification_checks.(organization_id, revision_id) > verification_evidence_revisions.(organization_id, id)
+Ref r_verification_checks_evidence_document_id: verification_checks.evidence_document_id > documents.id
+Ref r_verification_checks_performed_by_admin_id: verification_checks.performed_by_admin_id > platform_admins.id
+Ref r_verification_decisions_organization_id: verification_decisions.organization_id > organizations.id
+Ref r_verification_decisions_verification_application_id: verification_decisions.(organization_id, verification_application_id) > verification_applications.(organization_id, id)
+Ref r_verification_decisions_revision_id: verification_decisions.(organization_id, revision_id) > verification_evidence_revisions.(organization_id, id)
+Ref r_verification_decisions_reviewer_admin_id: verification_decisions.reviewer_admin_id > platform_admins.id
+Ref r_verification_application_events_organization_id: verification_application_events.organization_id > organizations.id
+Ref r_verification_application_events_verification_a_370fe19ff8: verification_application_events.(organization_id, verification_application_id) > verification_applications.(organization_id, id)
+Ref r_verification_application_events_revision_id: verification_application_events.(organization_id, revision_id) > verification_evidence_revisions.(organization_id, id)
+Ref r_verification_application_events_actor_user_id: verification_application_events.actor_user_id > users.id
+Ref r_plan_entitlements_plan_id: plan_entitlements.plan_id > plans.id
+Ref r_plan_prices_currency_code: plan_prices.currency_code > currencies.code
+Ref r_plan_prices_plan_id: plan_prices.plan_id > plans.id
+Ref r_plan_prices_country_code: plan_prices.country_code > countries.code
+Ref r_organization_subscriptions_organization_id: organization_subscriptions.organization_id > organizations.id
+Ref r_organization_subscriptions_currency_code: organization_subscriptions.currency_code > currencies.code
+Ref r_organization_subscriptions_plan_price_id: organization_subscriptions.(plan_price_id, currency_code) > plan_prices.(id, currency_code)
+Ref r_subscription_events_organization_id: subscription_events.organization_id > organizations.id
+Ref r_subscription_events_subscription_id: subscription_events.(organization_id, subscription_id) > organization_subscriptions.(organization_id, id)
+Ref r_subscription_events_previous_plan_price_id: subscription_events.previous_plan_price_id > plan_prices.id
+Ref r_subscription_events_new_plan_price_id: subscription_events.new_plan_price_id > plan_prices.id
+Ref r_subscription_usage_organization_id: subscription_usage.organization_id > organizations.id
+Ref r_subscription_usage_subscription_id: subscription_usage.(organization_id, subscription_id) > organization_subscriptions.(organization_id, id)
+Ref r_subscription_invoices_organization_id: subscription_invoices.organization_id > organizations.id
+Ref r_subscription_invoices_currency_code: subscription_invoices.currency_code > currencies.code
+Ref r_subscription_invoices_subscription_id: subscription_invoices.(organization_id, subscription_id, currency_code) > organization_subscriptions.(organization_id, id, currency_code)
+Ref r_subscription_invoice_lines_organization_id: subscription_invoice_lines.organization_id > organizations.id
+Ref r_subscription_invoice_lines_currency_code: subscription_invoice_lines.currency_code > currencies.code
+Ref r_subscription_invoice_lines_subscription_invoice_id: subscription_invoice_lines.(organization_id, subscription_invoice_id, currency_code) > subscription_invoices.(organization_id, id, currency_code)
+Ref r_subscription_payments_organization_id: subscription_payments.organization_id > organizations.id
+Ref r_subscription_payments_currency_code: subscription_payments.currency_code > currencies.code
+Ref r_subscription_payments_subscription_invoice_id: subscription_payments.(organization_id, subscription_invoice_id, currency_code) > subscription_invoices.(organization_id, id, currency_code)
+Ref r_subscription_payments_provider_id: subscription_payments.provider_id > payment_providers.id
+Ref r_property_owners_organization_id: property_owners.organization_id > organizations.id
+Ref r_property_owners_contact_document_id: property_owners.contact_document_id > documents.id
+Ref r_properties_organization_id: properties.organization_id > organizations.id
+Ref r_properties_currency_code: properties.currency_code > currencies.code
+Ref r_properties_country_code: properties.country_code > countries.code
+Ref r_property_ownerships_organization_id: property_ownerships.organization_id > organizations.id
+Ref r_property_ownerships_property_id: property_ownerships.(organization_id, property_id) > properties.(organization_id, id)
+Ref r_property_ownerships_property_owner_id: property_ownerships.(organization_id, property_owner_id) > property_owners.(organization_id, id)
+Ref r_property_access_grants_organization_id: property_access_grants.organization_id > organizations.id
+Ref r_property_access_grants_property_id: property_access_grants.(organization_id, property_id) > properties.(organization_id, id)
+Ref r_property_access_grants_granted_by_membership_id: property_access_grants.(organization_id, granted_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_property_access_grants_membership_role_id: property_access_grants.(organization_id, membership_role_id) > membership_roles.(organization_id, id)
+Ref r_unit_types_organization_id: unit_types.organization_id > organizations.id
+Ref r_units_organization_id: units.organization_id > organizations.id
+Ref r_units_currency_code: units.currency_code > currencies.code
+Ref r_units_property_id: units.(organization_id, property_id, currency_code) > properties.(organization_id, id, currency_code)
+Ref r_units_unit_type_id: units.(organization_id, unit_type_id) > unit_types.(organization_id, id)
+Ref r_unit_rates_organization_id: unit_rates.organization_id > organizations.id
+Ref r_unit_rates_currency_code: unit_rates.currency_code > currencies.code
+Ref r_unit_rates_unit_id: unit_rates.(organization_id, unit_id, currency_code) > units.(organization_id, id, currency_code)
+Ref r_property_payout_routes_organization_id: property_payout_routes.organization_id > organizations.id
+Ref r_property_payout_routes_currency_code: property_payout_routes.currency_code > currencies.code
+Ref r_property_payout_routes_property_id: property_payout_routes.(organization_id, property_id, currency_code) > properties.(organization_id, id, currency_code)
+Ref r_property_payout_routes_property_owner_id: property_payout_routes.(organization_id, property_owner_id) > property_owners.(organization_id, id)
+Ref r_property_payout_routes_payout_account_id: property_payout_routes.(organization_id, payout_account_id, currency_code) > payout_accounts.(organization_id, id, currency_code)
+Ref r_property_payout_routes_approved_by_membership_id: property_payout_routes.(organization_id, approved_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_property_owner_memberships_organization_id: property_owner_memberships.organization_id > organizations.id
+Ref r_property_owner_memberships_property_owner_id: property_owner_memberships.(organization_id, property_owner_id) > property_owners.(organization_id, id)
+Ref r_property_owner_memberships_membership_id: property_owner_memberships.(organization_id, membership_id) > organization_memberships.(organization_id, id)
+Ref r_property_owner_memberships_verified_by_membership_id: property_owner_memberships.(organization_id, verified_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_management_agreements_organization_id: management_agreements.organization_id > organizations.id
+Ref r_management_agreements_property_id: management_agreements.(organization_id, property_id) > properties.(organization_id, id)
+Ref r_management_agreements_property_owner_id: management_agreements.(organization_id, property_owner_id) > property_owners.(organization_id, id)
+Ref r_management_agreements_mandate_document_id: management_agreements.mandate_document_id > documents.id
+Ref r_management_agreements_verified_by_admin_id: management_agreements.verified_by_admin_id > platform_admins.id
+Ref r_management_agreement_events_organization_id: management_agreement_events.organization_id > organizations.id
+Ref r_management_agreement_events_management_agreement_id: management_agreement_events.(organization_id, management_agreement_id) > management_agreements.(organization_id, id)
+Ref r_management_agreement_events_actor_user_id: management_agreement_events.actor_user_id > users.id
+Ref r_tenant_profiles_organization_id: tenant_profiles.organization_id > organizations.id
+Ref r_tenant_profiles_tenant_identity_id: tenant_profiles.tenant_identity_id > tenant_identities.id
+Ref r_leases_organization_id: leases.organization_id > organizations.id
+Ref r_leases_currency_code: leases.currency_code > currencies.code
+Ref r_leases_previous_lease_id: leases.(organization_id, previous_lease_id, currency_code) > leases.(organization_id, id, currency_code)
+Ref r_leases_accepted_document_id: leases.accepted_document_id > documents.id
+Ref r_leases_property_id: leases.(organization_id, property_id, currency_code) > properties.(organization_id, id, currency_code)
+Ref r_lease_parties_organization_id: lease_parties.organization_id > organizations.id
+Ref r_lease_parties_lease_id: lease_parties.(organization_id, lease_id) > leases.(organization_id, id)
+Ref r_lease_parties_tenant_profile_id: lease_parties.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_lease_terms_organization_id: lease_terms.organization_id > organizations.id
+Ref r_lease_terms_currency_code: lease_terms.currency_code > currencies.code
+Ref r_lease_terms_lease_id: lease_terms.(organization_id, lease_id, currency_code) > leases.(organization_id, id, currency_code)
+Ref r_lease_terms_accepted_by_user_id: lease_terms.accepted_by_user_id > users.id
+Ref r_unit_assignments_organization_id: unit_assignments.organization_id > organizations.id
+Ref r_unit_assignments_currency_code: unit_assignments.currency_code > currencies.code
+Ref r_unit_assignments_lease_id: unit_assignments.(organization_id, lease_id, currency_code) > leases.(organization_id, id, currency_code)
+Ref r_unit_assignments_unit_id: unit_assignments.(organization_id, unit_id, currency_code) > units.(organization_id, id, currency_code)
+Ref r_lease_invitations_organization_id: lease_invitations.organization_id > organizations.id
+Ref r_lease_invitations_lease_id: lease_invitations.(organization_id, lease_id) > leases.(organization_id, id)
+Ref r_lease_invitations_tenant_profile_id: lease_invitations.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_installment_plans_organization_id: installment_plans.organization_id > organizations.id
+Ref r_installment_plans_currency_code: installment_plans.currency_code > currencies.code
+Ref r_installment_plans_lease_term_id: installment_plans.(organization_id, lease_term_id, currency_code) > lease_terms.(organization_id, id, currency_code)
+Ref r_installment_plans_tenant_profile_id: installment_plans.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_installment_plans_accepted_by_user_id: installment_plans.accepted_by_user_id > users.id
+Ref r_installment_plans_approved_by_membership_id: installment_plans.(organization_id, approved_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_installment_milestones_organization_id: installment_milestones.organization_id > organizations.id
+Ref r_installment_milestones_currency_code: installment_milestones.currency_code > currencies.code
+Ref r_installment_milestones_installment_plan_id: installment_milestones.(organization_id, installment_plan_id, currency_code) > installment_plans.(organization_id, id, currency_code)
+Ref r_unit_transfers_organization_id: unit_transfers.organization_id > organizations.id
+Ref r_unit_transfers_currency_code: unit_transfers.currency_code > currencies.code
+Ref r_unit_transfers_tenant_profile_id: unit_transfers.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_unit_transfers_old_assignment_id: unit_transfers.(organization_id, old_assignment_id, currency_code) > unit_assignments.(organization_id, id, currency_code)
+Ref r_unit_transfers_new_assignment_id: unit_transfers.(organization_id, new_assignment_id, currency_code) > unit_assignments.(organization_id, id, currency_code)
+Ref r_unit_transfers_target_unit_id: unit_transfers.(organization_id, target_unit_id, currency_code) > units.(organization_id, id, currency_code)
+Ref r_unit_transfers_approved_by_membership_id: unit_transfers.(organization_id, approved_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_unit_transfers_accepted_by_user_id: unit_transfers.accepted_by_user_id > users.id
+Ref r_unit_transfers_accepted_quote_id: unit_transfers.(organization_id, accepted_quote_id) > transfer_quotes.(organization_id, id)
+Ref r_transfer_quotes_organization_id: transfer_quotes.organization_id > organizations.id
+Ref r_transfer_quotes_currency_code: transfer_quotes.currency_code > currencies.code
+Ref r_transfer_quotes_unit_transfer_id: transfer_quotes.(organization_id, unit_transfer_id, currency_code) > unit_transfers.(organization_id, id, currency_code)
+Ref r_transfer_quotes_old_term_id: transfer_quotes.(organization_id, old_term_id, currency_code) > lease_terms.(organization_id, id, currency_code)
+Ref r_transfer_quotes_new_term_id: transfer_quotes.(organization_id, new_term_id, currency_code) > lease_terms.(organization_id, id, currency_code)
+Ref r_transfer_quote_lines_organization_id: transfer_quote_lines.organization_id > organizations.id
+Ref r_transfer_quote_lines_currency_code: transfer_quote_lines.currency_code > currencies.code
+Ref r_transfer_quote_lines_transfer_quote_id: transfer_quote_lines.(organization_id, transfer_quote_id, currency_code) > transfer_quotes.(organization_id, id, currency_code)
+Ref r_lease_closeouts_organization_id: lease_closeouts.organization_id > organizations.id
+Ref r_lease_closeouts_currency_code: lease_closeouts.currency_code > currencies.code
+Ref r_lease_closeouts_lease_id: lease_closeouts.(organization_id, lease_id, currency_code) > leases.(organization_id, id, currency_code)
+Ref r_lease_closeouts_unit_assignment_id: lease_closeouts.(organization_id, unit_assignment_id, currency_code) > unit_assignments.(organization_id, id, currency_code)
+Ref r_lease_closeouts_unit_transfer_id: lease_closeouts.(organization_id, unit_transfer_id, currency_code) > unit_transfers.(organization_id, id, currency_code)
+Ref r_lease_closeouts_inspection_document_id: lease_closeouts.inspection_document_id > documents.id
+Ref r_lease_closeouts_approved_by_membership_id: lease_closeouts.(organization_id, approved_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_billing_runs_organization_id: billing_runs.organization_id > organizations.id
+Ref r_invoices_organization_id: invoices.organization_id > organizations.id
+Ref r_invoices_currency_code: invoices.currency_code > currencies.code
+Ref r_invoices_tenant_profile_id: invoices.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_invoices_lease_id: invoices.(organization_id, lease_id, currency_code) > leases.(organization_id, id, currency_code)
+Ref r_invoices_unit_assignment_id: invoices.(organization_id, unit_assignment_id, currency_code) > unit_assignments.(organization_id, id, currency_code)
+Ref r_invoices_lease_term_id: invoices.(organization_id, lease_term_id, currency_code) > lease_terms.(organization_id, id, currency_code)
+Ref r_invoices_billing_run_id: invoices.(organization_id, billing_run_id) > billing_runs.(organization_id, id)
+Ref r_invoice_lines_organization_id: invoice_lines.organization_id > organizations.id
+Ref r_invoice_lines_currency_code: invoice_lines.currency_code > currencies.code
+Ref r_invoice_lines_invoice_id: invoice_lines.(organization_id, invoice_id, currency_code) > invoices.(organization_id, id, currency_code)
+Ref r_payment_obligations_organization_id: payment_obligations.organization_id > organizations.id
+Ref r_payment_obligations_currency_code: payment_obligations.currency_code > currencies.code
+Ref r_payment_obligations_invoice_line_id: payment_obligations.(organization_id, invoice_line_id, currency_code) > invoice_lines.(organization_id, id, currency_code)
+Ref r_payment_obligations_tenant_profile_id: payment_obligations.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_payment_obligations_installment_milestone_id: payment_obligations.(organization_id, installment_milestone_id, currency_code) > installment_milestones.(organization_id, id, currency_code)
+Ref r_credit_notes_organization_id: credit_notes.organization_id > organizations.id
+Ref r_credit_notes_currency_code: credit_notes.currency_code > currencies.code
+Ref r_credit_notes_invoice_id: credit_notes.(organization_id, invoice_id, currency_code) > invoices.(organization_id, id, currency_code)
+Ref r_credit_notes_approved_by_membership_id: credit_notes.(organization_id, approved_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_obligation_adjustments_organization_id: obligation_adjustments.organization_id > organizations.id
+Ref r_obligation_adjustments_currency_code: obligation_adjustments.currency_code > currencies.code
+Ref r_obligation_adjustments_payment_obligation_id: obligation_adjustments.(organization_id, payment_obligation_id, currency_code) > payment_obligations.(organization_id, id, currency_code)
+Ref r_obligation_adjustments_credit_note_id: obligation_adjustments.(organization_id, credit_note_id, currency_code) > credit_notes.(organization_id, id, currency_code)
+Ref r_obligation_adjustments_approved_by_membership_id: obligation_adjustments.(organization_id, approved_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_provider_accounts_organization_id: provider_accounts.organization_id > organizations.id
+Ref r_provider_accounts_provider_id: provider_accounts.provider_id > payment_providers.id
+Ref r_provider_accounts_country_code: provider_accounts.country_code > countries.code
+Ref r_payout_accounts_organization_id: payout_accounts.organization_id > organizations.id
+Ref r_payout_accounts_currency_code: payout_accounts.currency_code > currencies.code
+Ref r_payout_accounts_provider_account_id: payout_accounts.(organization_id, provider_account_id) > provider_accounts.(organization_id, id)
+Ref r_collection_references_organization_id: collection_references.organization_id > organizations.id
+Ref r_collection_references_currency_code: collection_references.currency_code > currencies.code
+Ref r_collection_references_provider_account_id: collection_references.(organization_id, provider_account_id) > provider_accounts.(organization_id, id)
+Ref r_collection_references_unit_assignment_id: collection_references.(organization_id, unit_assignment_id, currency_code) > unit_assignments.(organization_id, id, currency_code)
+Ref r_collection_references_tenant_profile_id: collection_references.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_payment_intents_organization_id: payment_intents.organization_id > organizations.id
+Ref r_payment_intents_currency_code: payment_intents.currency_code > currencies.code
+Ref r_payment_intents_provider_account_id: payment_intents.(organization_id, provider_account_id) > provider_accounts.(organization_id, id)
+Ref r_payment_intents_tenant_profile_id: payment_intents.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_payment_intents_invoice_id: payment_intents.(organization_id, invoice_id, currency_code) > invoices.(organization_id, id, currency_code)
+Ref r_payment_intents_collection_reference_id: payment_intents.(organization_id, collection_reference_id, currency_code) > collection_references.(organization_id, id, currency_code)
+Ref r_payment_intents_property_id: payment_intents.(organization_id, property_id, currency_code) > properties.(organization_id, id, currency_code)
+Ref r_payment_intents_market_payment_capability_id: payment_intents.market_payment_capability_id > market_payment_capabilities.id
+Ref r_payment_intents_payout_route_id: payment_intents.(organization_id, payout_route_id, currency_code) > property_payout_routes.(organization_id, id, currency_code)
+Ref r_payment_intents_retry_of_intent_id: payment_intents.(organization_id, retry_of_intent_id, currency_code) > payment_intents.(organization_id, id, currency_code)
+Ref r_provider_webhook_events_organization_id: provider_webhook_events.organization_id > organizations.id
+Ref r_provider_webhook_events_provider_account_id: provider_webhook_events.(organization_id, provider_account_id) > provider_accounts.(organization_id, id)
+Ref r_provider_webhook_events_payload_document_id: provider_webhook_events.payload_document_id > documents.id
+Ref r_payments_organization_id: payments.organization_id > organizations.id
+Ref r_payments_currency_code: payments.currency_code > currencies.code
+Ref r_payments_provider_account_id: payments.(organization_id, provider_account_id) > provider_accounts.(organization_id, id)
+Ref r_payments_property_id: payments.(organization_id, property_id, currency_code) > properties.(organization_id, id, currency_code)
+Ref r_payments_payment_intent_id: payments.(organization_id, payment_intent_id, currency_code) > payment_intents.(organization_id, id, currency_code)
+Ref r_payments_collection_reference_id: payments.(organization_id, collection_reference_id, currency_code) > collection_references.(organization_id, id, currency_code)
+Ref r_payments_tenant_profile_id: payments.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_payments_confirmation_event_id: payments.(organization_id, confirmation_event_id) > provider_webhook_events.(organization_id, id)
+Ref r_payments_matched_by_membership_id: payments.(organization_id, matched_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_payment_matching_events_organization_id: payment_matching_events.organization_id > organizations.id
+Ref r_payment_matching_events_payment_id: payment_matching_events.(organization_id, payment_id) > payments.(organization_id, id)
+Ref r_payment_matching_events_from_property_id: payment_matching_events.(organization_id, from_property_id) > properties.(organization_id, id)
+Ref r_payment_matching_events_to_property_id: payment_matching_events.(organization_id, to_property_id) > properties.(organization_id, id)
+Ref r_payment_matching_events_from_tenant_profile_id: payment_matching_events.(organization_id, from_tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_payment_matching_events_to_tenant_profile_id: payment_matching_events.(organization_id, to_tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_payment_matching_events_actor_membership_id: payment_matching_events.(organization_id, actor_membership_id) > organization_memberships.(organization_id, id)
+Ref r_payment_matching_events_evidence_document_id: payment_matching_events.evidence_document_id > documents.id
+Ref r_payment_allocations_organization_id: payment_allocations.organization_id > organizations.id
+Ref r_payment_allocations_currency_code: payment_allocations.currency_code > currencies.code
+Ref r_payment_allocations_payment_id: payment_allocations.(organization_id, payment_id, currency_code) > payments.(organization_id, id, currency_code)
+Ref r_payment_allocations_payment_obligation_id: payment_allocations.(organization_id, payment_obligation_id, currency_code) > payment_obligations.(organization_id, id, currency_code)
+Ref r_payment_allocations_unit_transfer_id: payment_allocations.(organization_id, unit_transfer_id, currency_code) > unit_transfers.(organization_id, id, currency_code)
+Ref r_payment_allocations_reverses_allocation_id: payment_allocations.(organization_id, reverses_allocation_id, currency_code) > payment_allocations.(organization_id, id, currency_code)
+Ref r_payment_reversals_organization_id: payment_reversals.organization_id > organizations.id
+Ref r_payment_reversals_currency_code: payment_reversals.currency_code > currencies.code
+Ref r_payment_reversals_payment_id: payment_reversals.(organization_id, payment_id, currency_code) > payments.(organization_id, id, currency_code)
+Ref r_payment_reversals_provider_event_id: payment_reversals.(organization_id, provider_event_id) - provider_webhook_events.(organization_id, id)
+Ref r_receipts_organization_id: receipts.organization_id > organizations.id
+Ref r_receipts_currency_code: receipts.currency_code > currencies.code
+Ref r_receipts_payment_id: receipts.(organization_id, payment_id, currency_code) > payments.(organization_id, id, currency_code)
+Ref r_receipts_tenant_profile_id: receipts.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_receipts_artifact_document_id: receipts.artifact_document_id > documents.id
+Ref r_receipts_supersedes_receipt_id: receipts.(organization_id, supersedes_receipt_id) > receipts.(organization_id, id)
+Ref r_settlements_organization_id: settlements.organization_id > organizations.id
+Ref r_settlements_currency_code: settlements.currency_code > currencies.code
+Ref r_settlements_provider_account_id: settlements.(organization_id, provider_account_id) > provider_accounts.(organization_id, id)
+Ref r_settlements_payout_account_id: settlements.(organization_id, payout_account_id, currency_code) > payout_accounts.(organization_id, id, currency_code)
+Ref r_settlements_reconciled_by_membership_id: settlements.(organization_id, reconciled_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_settlement_items_organization_id: settlement_items.organization_id > organizations.id
+Ref r_settlement_items_currency_code: settlement_items.currency_code > currencies.code
+Ref r_settlement_items_settlement_id: settlement_items.(organization_id, settlement_id, currency_code) > settlements.(organization_id, id, currency_code)
+Ref r_settlement_items_payment_id: settlement_items.(organization_id, payment_id, currency_code) > payments.(organization_id, id, currency_code)
+Ref r_settlement_items_payment_reversal_id: settlement_items.(organization_id, payment_reversal_id, currency_code) > payment_reversals.(organization_id, id, currency_code)
+Ref r_payout_account_verifications_organization_id: payout_account_verifications.organization_id > organizations.id
+Ref r_payout_account_verifications_payout_account_id: payout_account_verifications.(organization_id, payout_account_id) > payout_accounts.(organization_id, id)
+Ref r_payout_account_verifications_reviewed_by_admin_id: payout_account_verifications.reviewed_by_admin_id > platform_admins.id
+Ref r_collection_blocks_organization_id: collection_blocks.organization_id > organizations.id
+Ref r_collection_blocks_property_id: collection_blocks.(organization_id, property_id) > properties.(organization_id, id)
+Ref r_collection_blocks_recorded_by_user_id: collection_blocks.recorded_by_user_id > users.id
+Ref r_collection_blocks_source_verification_application_id: collection_blocks.(organization_id, source_verification_application_id) > verification_applications.(organization_id, id)
+Ref r_payment_intent_targets_organization_id: payment_intent_targets.organization_id > organizations.id
+Ref r_payment_intent_targets_currency_code: payment_intent_targets.currency_code > currencies.code
+Ref r_payment_intent_targets_payment_intent_id: payment_intent_targets.(organization_id, payment_intent_id, currency_code) > payment_intents.(organization_id, id, currency_code)
+Ref r_payment_intent_targets_payment_obligation_id: payment_intent_targets.(organization_id, payment_obligation_id, currency_code) > payment_obligations.(organization_id, id, currency_code)
+Ref r_ledger_accounts_organization_id: ledger_accounts.organization_id > organizations.id
+Ref r_ledger_accounts_currency_code: ledger_accounts.currency_code > currencies.code
+Ref r_ledger_accounts_tenant_profile_id: ledger_accounts.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_ledger_accounts_lease_id: ledger_accounts.(organization_id, lease_id, currency_code) > leases.(organization_id, id, currency_code)
+Ref r_journal_entries_organization_id: journal_entries.organization_id > organizations.id
+Ref r_journal_entries_currency_code: journal_entries.currency_code > currencies.code
+Ref r_journal_entries_payment_id: journal_entries.(organization_id, payment_id, currency_code) > payments.(organization_id, id, currency_code)
+Ref r_journal_entries_invoice_id: journal_entries.(organization_id, invoice_id, currency_code) > invoices.(organization_id, id, currency_code)
+Ref r_journal_entries_settlement_id: journal_entries.(organization_id, settlement_id, currency_code) > settlements.(organization_id, id, currency_code)
+Ref r_journal_entries_refund_id: journal_entries.(organization_id, refund_id, currency_code) > refunds.(organization_id, id, currency_code)
+Ref r_journal_entries_unit_transfer_id: journal_entries.(organization_id, unit_transfer_id, currency_code) > unit_transfers.(organization_id, id, currency_code)
+Ref r_journal_entries_reverses_journal_entry_id: journal_entries.(organization_id, reverses_journal_entry_id, currency_code) > journal_entries.(organization_id, id, currency_code)
+Ref r_journal_entries_created_by_membership_id: journal_entries.(organization_id, created_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_journal_postings_organization_id: journal_postings.organization_id > organizations.id
+Ref r_journal_postings_currency_code: journal_postings.currency_code > currencies.code
+Ref r_journal_postings_journal_entry_id: journal_postings.(organization_id, journal_entry_id, currency_code) > journal_entries.(organization_id, id, currency_code)
+Ref r_journal_postings_ledger_account_id: journal_postings.(organization_id, ledger_account_id, currency_code) > ledger_accounts.(organization_id, id, currency_code)
+Ref r_deposit_accounts_organization_id: deposit_accounts.organization_id > organizations.id
+Ref r_deposit_accounts_currency_code: deposit_accounts.currency_code > currencies.code
+Ref r_deposit_accounts_tenant_profile_id: deposit_accounts.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_deposit_accounts_lease_id: deposit_accounts.(organization_id, lease_id, currency_code) > leases.(organization_id, id, currency_code)
+Ref r_deposit_accounts_ledger_account_id: deposit_accounts.(organization_id, ledger_account_id, currency_code) - ledger_accounts.(organization_id, id, currency_code)
+Ref r_refunds_organization_id: refunds.organization_id > organizations.id
+Ref r_refunds_currency_code: refunds.currency_code > currencies.code
+Ref r_refunds_payment_id: refunds.(organization_id, payment_id, currency_code) > payments.(organization_id, id, currency_code)
+Ref r_refunds_deposit_account_id: refunds.(organization_id, deposit_account_id, currency_code) > deposit_accounts.(organization_id, id, currency_code)
+Ref r_refunds_provider_account_id: refunds.(organization_id, provider_account_id) > provider_accounts.(organization_id, id)
+Ref r_refunds_approved_by_membership_id: refunds.(organization_id, approved_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_deposit_movements_organization_id: deposit_movements.organization_id > organizations.id
+Ref r_deposit_movements_currency_code: deposit_movements.currency_code > currencies.code
+Ref r_deposit_movements_deposit_account_id: deposit_movements.(organization_id, deposit_account_id, currency_code) > deposit_accounts.(organization_id, id, currency_code)
+Ref r_deposit_movements_source_allocation_id: deposit_movements.(organization_id, source_allocation_id, currency_code) - payment_allocations.(organization_id, id, currency_code)
+Ref r_deposit_movements_refund_id: deposit_movements.(organization_id, refund_id, currency_code) > refunds.(organization_id, id, currency_code)
+Ref r_deposit_movements_unit_transfer_id: deposit_movements.(organization_id, unit_transfer_id, currency_code) > unit_transfers.(organization_id, id, currency_code)
+Ref r_deposit_movements_journal_entry_id: deposit_movements.(organization_id, journal_entry_id, currency_code) > journal_entries.(organization_id, id, currency_code)
+Ref r_tenant_verifications_tenant_identity_id: tenant_verifications.tenant_identity_id > tenant_identities.id
+Ref r_tenant_verifications_country_code: tenant_verifications.country_code > countries.code
+Ref r_tenant_verifications_evidence_document_id: tenant_verifications.evidence_document_id > documents.id
+Ref r_tenant_verifications_reviewed_by_admin_id: tenant_verifications.reviewed_by_admin_id > platform_admins.id
+Ref r_score_policy_versions_country_code: score_policy_versions.country_code > countries.code
+Ref r_score_policy_versions_approved_by_admin_id: score_policy_versions.approved_by_admin_id > platform_admins.id
+Ref r_score_rules_score_policy_version_id: score_rules.score_policy_version_id > score_policy_versions.id
+Ref r_credit_market_rules_currency_code: credit_market_rules.currency_code > currencies.code
+Ref r_credit_market_rules_score_policy_version_id: credit_market_rules.score_policy_version_id > score_policy_versions.id
+Ref r_credit_accounts_tenant_identity_id: credit_accounts.tenant_identity_id - tenant_identities.id
+Ref r_credit_accounts_home_country_code: credit_accounts.home_country_code > countries.code
+Ref r_credit_accounts_current_snapshot_id: credit_accounts.current_snapshot_id > score_snapshots.id
+Ref r_credit_cycles_credit_account_id: credit_cycles.credit_account_id > credit_accounts.id
+Ref r_credit_cycles_score_policy_version_id: credit_cycles.score_policy_version_id > score_policy_versions.id
+Ref r_credit_cycles_supersedes_cycle_id: credit_cycles.supersedes_cycle_id > credit_cycles.id
+Ref r_credit_cycles_outcome_rule_id: credit_cycles.outcome_rule_id > score_rules.id
+Ref r_credit_cycle_inputs_organization_id: credit_cycle_inputs.organization_id > organizations.id
+Ref r_credit_cycle_inputs_currency_code: credit_cycle_inputs.currency_code > currencies.code
+Ref r_credit_cycle_inputs_credit_cycle_id: credit_cycle_inputs.credit_cycle_id > credit_cycles.id
+Ref r_credit_cycle_inputs_payment_obligation_id: credit_cycle_inputs.(organization_id, payment_obligation_id, currency_code) > payment_obligations.(organization_id, id, currency_code)
+Ref r_credit_cycle_inputs_tenant_profile_id: credit_cycle_inputs.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_credit_input_payments_organization_id: credit_input_payments.organization_id > organizations.id
+Ref r_credit_input_payments_currency_code: credit_input_payments.currency_code > currencies.code
+Ref r_credit_input_payments_credit_cycle_input_id: credit_input_payments.(organization_id, credit_cycle_input_id, currency_code) > credit_cycle_inputs.(organization_id, id, currency_code)
+Ref r_credit_input_payments_payment_allocation_id: credit_input_payments.(organization_id, payment_allocation_id, currency_code) > payment_allocations.(organization_id, id, currency_code)
+Ref r_credit_recalculation_runs_credit_account_id: credit_recalculation_runs.credit_account_id > credit_accounts.id
+Ref r_credit_recalculation_runs_score_policy_version_id: credit_recalculation_runs.score_policy_version_id > score_policy_versions.id
+Ref r_credit_recalculation_runs_trigger_dispute_id: credit_recalculation_runs.trigger_dispute_id > credit_disputes.id
+Ref r_credit_score_events_credit_account_id: credit_score_events.credit_account_id > credit_accounts.id
+Ref r_credit_score_events_recalculation_run_id: credit_score_events.recalculation_run_id > credit_recalculation_runs.id
+Ref r_credit_score_events_credit_cycle_id: credit_score_events.credit_cycle_id > credit_cycles.id
+Ref r_credit_score_events_score_rule_id: credit_score_events.score_rule_id > score_rules.id
+Ref r_score_snapshots_credit_account_id: score_snapshots.credit_account_id > credit_accounts.id
+Ref r_score_snapshots_score_policy_version_id: score_snapshots.score_policy_version_id > score_policy_versions.id
+Ref r_score_snapshots_recalculation_run_id: score_snapshots.recalculation_run_id > credit_recalculation_runs.id
+Ref r_score_snapshots_last_event_id: score_snapshots.last_event_id > credit_score_events.id
+Ref r_credit_disputes_credit_account_id: credit_disputes.credit_account_id > credit_accounts.id
+Ref r_credit_disputes_credit_cycle_id: credit_disputes.credit_cycle_id > credit_cycles.id
+Ref r_credit_disputes_opened_by_user_id: credit_disputes.opened_by_user_id > users.id
+Ref r_credit_disputes_evidence_document_id: credit_disputes.evidence_document_id > documents.id
+Ref r_credit_disputes_reviewed_by_admin_id: credit_disputes.reviewed_by_admin_id > platform_admins.id
+Ref r_credit_disputes_resolution_document_id: credit_disputes.resolution_document_id > documents.id
+Ref r_credit_risk_flags_credit_account_id: credit_risk_flags.credit_account_id > credit_accounts.id
+Ref r_credit_risk_flags_source_organization_id: credit_risk_flags.source_organization_id > organizations.id
+Ref r_credit_risk_flags_evidence_document_id: credit_risk_flags.evidence_document_id > documents.id
+Ref r_credit_risk_flags_raised_by_admin_id: credit_risk_flags.raised_by_admin_id > platform_admins.id
+Ref r_credit_risk_flags_resolved_by_admin_id: credit_risk_flags.resolved_by_admin_id > platform_admins.id
+Ref r_credit_cycle_exclusions_organization_id: credit_cycle_exclusions.organization_id > organizations.id
+Ref r_credit_cycle_exclusions_credit_cycle_id: credit_cycle_exclusions.credit_cycle_id > credit_cycles.id
+Ref r_credit_cycle_exclusions_collection_block_id: credit_cycle_exclusions.(organization_id, collection_block_id) > collection_blocks.(organization_id, id)
+Ref r_tenant_consents_tenant_identity_id: tenant_consents.tenant_identity_id > tenant_identities.id
+Ref r_tenant_consents_granted_by_user_id: tenant_consents.granted_by_user_id > users.id
+Ref r_tenant_consents_evidence_document_id: tenant_consents.evidence_document_id > documents.id
+Ref r_tenant_consents_report_recipient_id: tenant_consents.report_recipient_id > report_recipients.id
+Ref r_credit_reports_tenant_identity_id: credit_reports.tenant_identity_id > tenant_identities.id
+Ref r_credit_reports_score_snapshot_id: credit_reports.score_snapshot_id > score_snapshots.id
+Ref r_credit_reports_artifact_document_id: credit_reports.artifact_document_id > documents.id
+Ref r_credit_reports_supersedes_report_id: credit_reports.supersedes_report_id > credit_reports.id
+Ref r_report_share_grants_credit_report_id: report_share_grants.credit_report_id > credit_reports.id
+Ref r_report_share_grants_tenant_consent_id: report_share_grants.tenant_consent_id > tenant_consents.id
+Ref r_report_share_grants_created_by_user_id: report_share_grants.created_by_user_id > users.id
+Ref r_report_share_grants_report_recipient_id: report_share_grants.report_recipient_id > report_recipients.id
+Ref r_report_access_logs_report_share_grant_id: report_access_logs.report_share_grant_id > report_share_grants.id
+Ref r_report_access_logs_accessed_by_user_id: report_access_logs.accessed_by_user_id > users.id
+Ref r_report_access_logs_report_recipient_id: report_access_logs.report_recipient_id > report_recipients.id
+Ref r_document_access_grants_document_id: document_access_grants.document_id > documents.id
+Ref r_document_access_grants_grantee_user_id: document_access_grants.grantee_user_id > users.id
+Ref r_document_access_grants_tenant_consent_id: document_access_grants.tenant_consent_id > tenant_consents.id
+Ref r_document_access_grants_report_recipient_id: document_access_grants.report_recipient_id > report_recipients.id
+Ref r_document_access_grants_verification_application_id: document_access_grants.verification_application_id > verification_applications.id
+Ref r_report_recipients_tenant_identity_id: report_recipients.tenant_identity_id > tenant_identities.id
+Ref r_report_recipients_verified_user_id: report_recipients.verified_user_id > users.id
+Ref r_credit_review_cases_credit_account_id: credit_review_cases.credit_account_id > credit_accounts.id
+Ref r_credit_review_cases_credit_dispute_id: credit_review_cases.credit_dispute_id > credit_disputes.id
+Ref r_credit_review_cases_credit_risk_flag_id: credit_review_cases.credit_risk_flag_id > credit_risk_flags.id
+Ref r_credit_review_cases_opened_by_user_id: credit_review_cases.opened_by_user_id > users.id
+Ref r_credit_review_access_grants_credit_review_case_id: credit_review_access_grants.credit_review_case_id > credit_review_cases.id
+Ref r_credit_review_access_grants_credit_account_id: credit_review_access_grants.credit_account_id > credit_accounts.id
+Ref r_credit_review_access_grants_reviewer_admin_id: credit_review_access_grants.reviewer_admin_id > platform_admins.id
+Ref r_credit_review_access_grants_approved_by_admin_id: credit_review_access_grants.approved_by_admin_id > platform_admins.id
+Ref r_credit_review_access_logs_credit_review_access_grant_id: credit_review_access_logs.credit_review_access_grant_id > credit_review_access_grants.id
+Ref r_credit_review_access_logs_actor_admin_id: credit_review_access_logs.actor_admin_id > platform_admins.id
+Ref r_credit_review_access_logs_credit_account_id: credit_review_access_logs.credit_account_id > credit_accounts.id
+Ref r_payment_disputes_organization_id: payment_disputes.organization_id > organizations.id
+Ref r_payment_disputes_tenant_profile_id: payment_disputes.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_payment_disputes_payment_id: payment_disputes.(organization_id, payment_id) > payments.(organization_id, id)
+Ref r_payment_disputes_payment_obligation_id: payment_disputes.(organization_id, payment_obligation_id) > payment_obligations.(organization_id, id)
+Ref r_payment_disputes_opened_by_user_id: payment_disputes.opened_by_user_id > users.id
+Ref r_payment_disputes_evidence_document_id: payment_disputes.evidence_document_id > documents.id
+Ref r_payment_disputes_reviewed_by_membership_id: payment_disputes.(organization_id, reviewed_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_verified_payment_date_corrections_organization_id: verified_payment_date_corrections.organization_id > organizations.id
+Ref r_verified_payment_date_corrections_payment_id: verified_payment_date_corrections.(organization_id, payment_id) > payments.(organization_id, id)
+Ref r_verified_payment_date_corrections_payment_dispute_id: verified_payment_date_corrections.(organization_id, payment_dispute_id) > payment_disputes.(organization_id, id)
+Ref r_verified_payment_date_corrections_evidence_document_id: verified_payment_date_corrections.evidence_document_id > documents.id
+Ref r_verified_payment_date_corrections_approved_by__19df4062dc: verified_payment_date_corrections.(organization_id, approved_by_membership_id) > organization_memberships.(organization_id, id)
+Ref r_maintenance_requests_organization_id: maintenance_requests.organization_id > organizations.id
+Ref r_maintenance_requests_tenant_profile_id: maintenance_requests.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_maintenance_requests_unit_assignment_id: maintenance_requests.(organization_id, unit_assignment_id) > unit_assignments.(organization_id, id)
+Ref r_maintenance_requests_assigned_membership_id: maintenance_requests.(organization_id, assigned_membership_id) > organization_memberships.(organization_id, id)
+Ref r_maintenance_updates_organization_id: maintenance_updates.organization_id > organizations.id
+Ref r_maintenance_updates_maintenance_request_id: maintenance_updates.(organization_id, maintenance_request_id) > maintenance_requests.(organization_id, id)
+Ref r_maintenance_updates_author_user_id: maintenance_updates.author_user_id > users.id
+Ref r_maintenance_updates_document_id: maintenance_updates.document_id > documents.id
+Ref r_notifications_organization_id: notifications.organization_id > organizations.id
+Ref r_notifications_tenant_profile_id: notifications.(organization_id, tenant_profile_id) > tenant_profiles.(organization_id, id)
+Ref r_notifications_recipient_user_id: notifications.recipient_user_id > users.id
+Ref r_notifications_template_id: notifications.template_id > notification_templates.id
+Ref r_notifications_payment_obligation_id: notifications.(organization_id, payment_obligation_id) > payment_obligations.(organization_id, id)
+Ref r_notifications_receipt_id: notifications.(organization_id, receipt_id) > receipts.(organization_id, id)
+Ref r_notification_attempts_organization_id: notification_attempts.organization_id > organizations.id
+Ref r_notification_attempts_notification_id: notification_attempts.(organization_id, notification_id) > notifications.(organization_id, id)
+Ref r_organization_audit_logs_organization_id: organization_audit_logs.organization_id > organizations.id
+Ref r_organization_audit_logs_actor_user_id: organization_audit_logs.actor_user_id > users.id
+Ref r_organization_audit_logs_support_access_session_id: organization_audit_logs.(organization_id, support_access_session_id) > support_access_sessions.(organization_id, id)
+Ref r_outbox_events_organization_id: outbox_events.organization_id > organizations.id
+Ref r_idempotency_keys_organization_id: idempotency_keys.organization_id > organizations.id
+Ref r_idempotency_keys_actor_user_id: idempotency_keys.actor_user_id > users.id
+Ref r_idempotency_keys_response_document_id: idempotency_keys.response_document_id > documents.id
+Ref r_referrals_referrer_user_id: referrals.referrer_user_id > users.id
+Ref r_referrals_referred_organization_id: referrals.referred_organization_id - organizations.id
+Ref r_referral_rewards_currency_code: referral_rewards.currency_code > currencies.code
+Ref r_referral_rewards_referral_id: referral_rewards.referral_id > referrals.id
+Ref r_referral_rewards_approved_by_admin_id: referral_rewards.approved_by_admin_id > platform_admins.id
+Ref case_verification_evidence_documents: verification_evidence_documents.(organization_id, verification_application_id, revision_id) > verification_evidence_revisions.(organization_id, verification_application_id, id)
+Ref case_verification_checks: verification_checks.(organization_id, verification_application_id, revision_id) > verification_evidence_revisions.(organization_id, verification_application_id, id)
+Ref case_verification_decisions: verification_decisions.(organization_id, verification_application_id, revision_id) > verification_evidence_revisions.(organization_id, verification_application_id, id)
+Ref case_verification_applications: verification_applications.(organization_id, id, current_revision_id) > verification_evidence_revisions.(organization_id, verification_application_id, id)

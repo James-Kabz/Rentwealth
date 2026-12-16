@@ -1,0 +1,16 @@
+{
+  "tables": 126,
+  "columns": 1354,
+  "foreign_key_constraints": 464,
+  "png_dimensions": [
+    4340,
+    11540
+  ],
+  "atlas_pages": 26,
+  "all_tables_and_columns_present": true,
+  "column_text_fits": true,
+  "legacy_lending_tables_absent": true,
+  "php_models": 126,
+  "eloquent_relationships": 920,
+  "migration_files": 130
+}

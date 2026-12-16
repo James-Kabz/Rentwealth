@@ -1,0 +1,67 @@
+{
+  "tables": 126,
+  "columns": 1354,
+  "foreign_key_constraints": 464,
+  "png_dimensions": [
+    4340,
+    11540
+  ],
+  "atlas_pages": 26,
+  "all_tables_and_columns_present": true,
+  "column_text_fits": true,
+  "legacy_lending_tables_absent": true,
+  "php_models": 126,
+  "eloquent_relationships": 920,
+  "migration_files": 130,
+  "sql_checks": {
+    "passed": 85,
+    "total": 85
+  },
+  "laravel_checks": {
+    "passed": 21,
+    "total": 21
+  },
+  "php_lint": {
+    "passed": 275,
+    "total": 275
+  },
+  "migration_roundtrip": "migrate, rollback all, migrate and seed passed in isolated scratch database",
+  "schema_parity": {
+    "views": {
+      "matches": true,
+      "items": 5
+    },
+    "columns": {
+      "matches": true,
+      "items": 1354
+    },
+    "indexes": {
+      "matches": true,
+      "items": 698
+    },
+    "policies": {
+      "matches": true,
+      "items": 91
+    },
+    "triggers": {
+      "matches": true,
+      "items": 182
+    },
+    "functions": {
+      "matches": true,
+      "items": 49
+    },
+    "constraints": {
+      "matches": true,
+      "items": 1031
+    },
+    "row_security": {
+      "matches": true,
+      "items": 126
+    }
+  },
+  "framework": "12.77.0",
+  "php": "8.4.17",
+  "postgresql": "17.11 (Homebrew)",
+  "scope": "fresh-install database/model foundation; no HTTP API, live payment/registry integrations or production database deployment"
+}

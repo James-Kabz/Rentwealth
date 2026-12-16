@@ -1,0 +1,279 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="1437" viewBox="0 0 1408 1437" role="img"><title>Platform administration and support</title>
+<defs><marker id="ref-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#54738c"/></marker></defs>
+<rect width="1408" height="1437" fill="#f4f7f6"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="38.0" y="58.0" font-size="32" fill="#183c32" font-weight="700" text-anchor="start">Platform administration and support</text>
+<text x="38.0" y="92.0" font-size="16" fill="#546d65" font-weight="400" text-anchor="start">Every column shown. References outside this module remain named on FK rows.</text>
+<text x="38.0" y="123.0" font-size="14" fill="#546d65" font-weight="400" text-anchor="start">PK primary key  ·  FK foreign key → referenced table  ·  UQ unique  ·  ! required  ·  ? nullable  ·  [org+currency] = composite boundary</text>
+
+<path data-fk="platform_admins.approved_by_admin_id" d="M912 330 H930 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="platform_admin_role_assignments.platform_admin_id" d="M962 265 H937.0 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="platform_admin_role_assignments.platform_role_id" d="M962 305 H704.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="platform_audit_logs.platform_admin_id" d="M446 619 H471.0 V240 H496" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<path data-fk="platform_audit_logs.support_access_session_id" d="M446 699 H460 V1038 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="support_tickets.assigned_admin_id" d="M912 699 H938 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<path data-fk="support_messages.support_ticket_id" d="M962 659 H937.0 V594 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="support_access_sessions.support_ticket_id" d="M446 1103 H471.0 V594 H496" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="support_access_sessions.platform_admin_id" d="M446 1143 H471.0 V240 H496" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<path data-fk="platform_role_permissions.platform_role_id" d="M496 1063 H471.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<g id="table-platform_roles"><title>Internal platform role definitions.</title>
+<rect x="30" y="175" width="416" height="189" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 175 H438 Q446 175 446 183 V215 H30 V183 Q30 175 38 175" fill="#394d77"/>
+<text x="42.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">platform_roles</text>
+<text data-column="platform_roles.id" x="42.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="249" x2="436" y2="249" stroke="#edf1ef"/>
+<text data-column="platform_roles.code" x="42.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">UQ code</text>
+<text x="434.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="274" x2="436" y2="274" stroke="#edf1ef"/>
+<text data-column="platform_roles.name" x="42.0" y="290.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">name</text>
+<text x="434.0" y="290.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="299" x2="436" y2="299" stroke="#edf1ef"/>
+<text data-column="platform_roles.created_at" x="42.0" y="315.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="315.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="324" x2="436" y2="324" stroke="#edf1ef"/>
+<text data-column="platform_roles.updated_at" x="42.0" y="340.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="340.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="349" x2="436" y2="349" stroke="#edf1ef"/>
+</g>
+<g id="table-platform_admins"><title>Approved platform staff accounts.</title>
+<rect x="496" y="175" width="416" height="244" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 175 H904 Q912 175 912 183 V215 H496 V183 Q496 175 504 175" fill="#394d77"/>
+<text x="508.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">platform_admins</text>
+<text data-column="platform_admins.id" x="508.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="249" x2="902" y2="249" stroke="#edf1ef"/>
+<text data-column="platform_admins.user_id" x="508.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK/UQ user_id</text>
+<text x="900.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="506" y1="289" x2="902" y2="289" stroke="#edf1ef"/>
+<text data-column="platform_admins.status" x="508.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="900.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="314" x2="902" y2="314" stroke="#edf1ef"/>
+<text data-column="platform_admins.approved_by_admin_id" x="508.0" y="330.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK approved_by_admin_id</text>
+<text x="900.0" y="330.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="345.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ platform_admins</text>
+<line x1="506" y1="354" x2="902" y2="354" stroke="#edf1ef"/>
+<text data-column="platform_admins.created_at" x="508.0" y="370.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="370.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="379" x2="902" y2="379" stroke="#edf1ef"/>
+<text data-column="platform_admins.updated_at" x="508.0" y="395.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="395.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="404" x2="902" y2="404" stroke="#edf1ef"/>
+</g>
+<g id="table-platform_admin_role_assignments"><title>Many platform roles per administrator.</title>
+<rect x="962" y="175" width="416" height="294" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 175 H1370 Q1378 175 1378 183 V215 H962 V183 Q962 175 970 175" fill="#394d77"/>
+<text x="974.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">platform_admin_role_assignments</text>
+<text data-column="platform_admin_role_assignments.id" x="974.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="249" x2="1368" y2="249" stroke="#edf1ef"/>
+<text data-column="platform_admin_role_assignments.platform_admin_id" x="974.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK platform_admin_id</text>
+<text x="1366.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ platform_admins</text>
+<line x1="972" y1="289" x2="1368" y2="289" stroke="#edf1ef"/>
+<text data-column="platform_admin_role_assignments.platform_role_id" x="974.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK platform_role_id</text>
+<text x="1366.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ platform_roles</text>
+<line x1="972" y1="329" x2="1368" y2="329" stroke="#edf1ef"/>
+<text data-column="platform_admin_role_assignments.created_at" x="974.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="354" x2="1368" y2="354" stroke="#edf1ef"/>
+<text data-column="platform_admin_role_assignments.starts_at" x="974.0" y="370.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">starts_at</text>
+<text x="1366.0" y="370.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="379" x2="1368" y2="379" stroke="#edf1ef"/>
+<text data-column="platform_admin_role_assignments.expires_at" x="974.0" y="395.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">expires_at</text>
+<text x="1366.0" y="395.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="404" x2="1368" y2="404" stroke="#edf1ef"/>
+<text data-column="platform_admin_role_assignments.revoked_at" x="974.0" y="420.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">revoked_at</text>
+<text x="1366.0" y="420.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="429" x2="1368" y2="429" stroke="#edf1ef"/>
+<text data-column="platform_admin_role_assignments.updated_at" x="974.0" y="445.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="445.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="454" x2="1368" y2="454" stroke="#edf1ef"/>
+</g>
+<g id="table-platform_audit_logs"><title>Append-only platform audit envelope; subject IDs are audit references, not ownership.</title>
+<rect x="30" y="529" width="416" height="384" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 529 H438 Q446 529 446 537 V569 H30 V537 Q30 529 38 529" fill="#394d77"/>
+<text x="42.0" y="554.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">platform_audit_logs</text>
+<text data-column="platform_audit_logs.id" x="42.0" y="594.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="594.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="603" x2="436" y2="603" stroke="#edf1ef"/>
+<text data-column="platform_audit_logs.platform_admin_id" x="42.0" y="619.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK platform_admin_id</text>
+<text x="434.0" y="619.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="634.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ platform_admins</text>
+<line x1="40" y1="643" x2="436" y2="643" stroke="#edf1ef"/>
+<text data-column="platform_audit_logs.organization_id" x="42.0" y="659.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="659.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="674.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="683" x2="436" y2="683" stroke="#edf1ef"/>
+<text data-column="platform_audit_logs.support_access_session_id" x="42.0" y="699.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK support_access_session_id</text>
+<text x="434.0" y="699.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="714.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ support_access_sessions [org]</text>
+<line x1="40" y1="723" x2="436" y2="723" stroke="#edf1ef"/>
+<text data-column="platform_audit_logs.action" x="42.0" y="739.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">action</text>
+<text x="434.0" y="739.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="748" x2="436" y2="748" stroke="#edf1ef"/>
+<text data-column="platform_audit_logs.subject_type" x="42.0" y="764.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">subject_type</text>
+<text x="434.0" y="764.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="773" x2="436" y2="773" stroke="#edf1ef"/>
+<text data-column="platform_audit_logs.subject_id" x="42.0" y="789.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">subject_id</text>
+<text x="434.0" y="789.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<line x1="40" y1="798" x2="436" y2="798" stroke="#edf1ef"/>
+<text data-column="platform_audit_logs.request_id" x="42.0" y="814.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">request_id</text>
+<text x="434.0" y="814.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="823" x2="436" y2="823" stroke="#edf1ef"/>
+<text data-column="platform_audit_logs.redacted_context" x="42.0" y="839.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">redacted_context</text>
+<text x="434.0" y="839.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">jsonb !</text>
+<line x1="40" y1="848" x2="436" y2="848" stroke="#edf1ef"/>
+<text data-column="platform_audit_logs.occurred_at" x="42.0" y="864.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">occurred_at</text>
+<text x="434.0" y="864.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="873" x2="436" y2="873" stroke="#edf1ef"/>
+<text data-column="platform_audit_logs.created_at" x="42.0" y="889.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="889.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="898" x2="436" y2="898" stroke="#edf1ef"/>
+</g>
+<g id="table-support_tickets"><title>Organization support cases, separate from tenant maintenance requests.</title>
+<rect x="496" y="529" width="416" height="359" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 529 H904 Q912 529 912 537 V569 H496 V537 Q496 529 504 529" fill="#394d77"/>
+<text x="508.0" y="554.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">support_tickets</text>
+<text data-column="support_tickets.id" x="508.0" y="594.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="594.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="603" x2="902" y2="603" stroke="#edf1ef"/>
+<text data-column="support_tickets.organization_id" x="508.0" y="619.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="619.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="634.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="643" x2="902" y2="643" stroke="#edf1ef"/>
+<text data-column="support_tickets.opened_by_membership_id" x="508.0" y="659.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK opened_by_membership_id</text>
+<text x="900.0" y="659.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="674.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="506" y1="683" x2="902" y2="683" stroke="#edf1ef"/>
+<text data-column="support_tickets.assigned_admin_id" x="508.0" y="699.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK assigned_admin_id</text>
+<text x="900.0" y="699.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="714.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ platform_admins</text>
+<line x1="506" y1="723" x2="902" y2="723" stroke="#edf1ef"/>
+<text data-column="support_tickets.subject" x="508.0" y="739.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">subject</text>
+<text x="900.0" y="739.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="748" x2="902" y2="748" stroke="#edf1ef"/>
+<text data-column="support_tickets.status" x="508.0" y="764.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="900.0" y="764.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="773" x2="902" y2="773" stroke="#edf1ef"/>
+<text data-column="support_tickets.priority" x="508.0" y="789.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">priority</text>
+<text x="900.0" y="789.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="798" x2="902" y2="798" stroke="#edf1ef"/>
+<text data-column="support_tickets.closed_at" x="508.0" y="814.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">closed_at</text>
+<text x="900.0" y="814.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="823" x2="902" y2="823" stroke="#edf1ef"/>
+<text data-column="support_tickets.created_at" x="508.0" y="839.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="839.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="848" x2="902" y2="848" stroke="#edf1ef"/>
+<text data-column="support_tickets.updated_at" x="508.0" y="864.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="864.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="873" x2="902" y2="873" stroke="#edf1ef"/>
+</g>
+<g id="table-support_messages"><title>Support conversation with explicitly identified author.</title>
+<rect x="962" y="529" width="416" height="299" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 529 H1370 Q1378 529 1378 537 V569 H962 V537 Q962 529 970 529" fill="#394d77"/>
+<text x="974.0" y="554.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">support_messages</text>
+<text data-column="support_messages.id" x="974.0" y="594.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="594.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="603" x2="1368" y2="603" stroke="#edf1ef"/>
+<text data-column="support_messages.organization_id" x="974.0" y="619.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="619.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="634.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="643" x2="1368" y2="643" stroke="#edf1ef"/>
+<text data-column="support_messages.support_ticket_id" x="974.0" y="659.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK support_ticket_id</text>
+<text x="1366.0" y="659.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="674.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ support_tickets [org]</text>
+<line x1="972" y1="683" x2="1368" y2="683" stroke="#edf1ef"/>
+<text data-column="support_messages.author_user_id" x="974.0" y="699.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK author_user_id</text>
+<text x="1366.0" y="699.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="714.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="972" y1="723" x2="1368" y2="723" stroke="#edf1ef"/>
+<text data-column="support_messages.body_ciphertext" x="974.0" y="739.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">body_ciphertext</text>
+<text x="1366.0" y="739.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="748" x2="1368" y2="748" stroke="#edf1ef"/>
+<text data-column="support_messages.attachment_document_id" x="974.0" y="764.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK attachment_document_id</text>
+<text x="1366.0" y="764.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="779.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ documents</text>
+<line x1="972" y1="788" x2="1368" y2="788" stroke="#edf1ef"/>
+<text data-column="support_messages.created_at" x="974.0" y="804.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="804.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="813" x2="1368" y2="813" stroke="#edf1ef"/>
+</g>
+<g id="table-support_access_sessions"><title>Approved, scoped, expiring support access; never an unlogged global bypass.</title>
+<rect x="30" y="973" width="416" height="424" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 973 H438 Q446 973 446 981 V1013 H30 V981 Q30 973 38 973" fill="#394d77"/>
+<text x="42.0" y="998.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">support_access_sessions</text>
+<text data-column="support_access_sessions.id" x="42.0" y="1038.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="1038.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="1047" x2="436" y2="1047" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.organization_id" x="42.0" y="1063.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="1063.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1078.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="1087" x2="436" y2="1087" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.support_ticket_id" x="42.0" y="1103.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK support_ticket_id</text>
+<text x="434.0" y="1103.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1118.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ support_tickets [org]</text>
+<line x1="40" y1="1127" x2="436" y2="1127" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.platform_admin_id" x="42.0" y="1143.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK platform_admin_id</text>
+<text x="434.0" y="1143.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1158.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ platform_admins</text>
+<line x1="40" y1="1167" x2="436" y2="1167" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.approved_by_membership_id" x="42.0" y="1183.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK approved_by_membership_id</text>
+<text x="434.0" y="1183.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1198.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="40" y1="1207" x2="436" y2="1207" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.scope" x="42.0" y="1223.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">scope</text>
+<text x="434.0" y="1223.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">jsonb !</text>
+<line x1="40" y1="1232" x2="436" y2="1232" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.reason" x="42.0" y="1248.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason</text>
+<text x="434.0" y="1248.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1257" x2="436" y2="1257" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.starts_at" x="42.0" y="1273.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">starts_at</text>
+<text x="434.0" y="1273.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1282" x2="436" y2="1282" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.expires_at" x="42.0" y="1298.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">expires_at</text>
+<text x="434.0" y="1298.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1307" x2="436" y2="1307" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.revoked_at" x="42.0" y="1323.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">revoked_at</text>
+<text x="434.0" y="1323.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="1332" x2="436" y2="1332" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.created_at" x="42.0" y="1348.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="1348.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1357" x2="436" y2="1357" stroke="#edf1ef"/>
+<text data-column="support_access_sessions.updated_at" x="42.0" y="1373.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="1373.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1382" x2="436" y2="1382" stroke="#edf1ef"/>
+</g>
+<g id="table-platform_role_permissions"><title>Internal platform capabilities, separate from workspace role assignment.</title>
+<rect x="496" y="973" width="416" height="219" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 973 H904 Q912 973 912 981 V1013 H496 V981 Q496 973 504 973" fill="#394d77"/>
+<text x="508.0" y="998.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">platform_role_permissions</text>
+<text data-column="platform_role_permissions.id" x="508.0" y="1038.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="1038.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="1047" x2="902" y2="1047" stroke="#edf1ef"/>
+<text data-column="platform_role_permissions.platform_role_id" x="508.0" y="1063.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK platform_role_id</text>
+<text x="900.0" y="1063.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1078.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ platform_roles</text>
+<line x1="506" y1="1087" x2="902" y2="1087" stroke="#edf1ef"/>
+<text data-column="platform_role_permissions.permission_id" x="508.0" y="1103.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK permission_id</text>
+<text x="900.0" y="1103.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1118.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ permissions</text>
+<line x1="506" y1="1127" x2="902" y2="1127" stroke="#edf1ef"/>
+<text data-column="platform_role_permissions.created_at" x="508.0" y="1143.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="1143.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1152" x2="902" y2="1152" stroke="#edf1ef"/>
+<text data-column="platform_role_permissions.updated_at" x="508.0" y="1168.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="1168.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1177" x2="902" y2="1177" stroke="#edf1ef"/>
+</g>
+</g></svg>

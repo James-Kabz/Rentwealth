@@ -1,0 +1,82 @@
+{
+  "workspace_owner": {
+    "name": "Landlord / workspace owner",
+    "scope": "all_properties",
+    "permissions": [
+      "properties.view",
+      "properties.manage",
+      "tenants.view",
+      "leases.manage",
+      "payments.view",
+      "payments.reconcile",
+      "invoices.manage",
+      "statements.view",
+      "maintenance.manage",
+      "team.manage",
+      "settings.manage",
+      "payouts.manage",
+      "verification.submit"
+    ]
+  },
+  "agency_admin": {
+    "name": "Agency administrator",
+    "scope": "all_properties",
+    "permissions": [
+      "properties.view",
+      "properties.manage",
+      "tenants.view",
+      "leases.manage",
+      "payments.view",
+      "payments.reconcile",
+      "invoices.manage",
+      "statements.view",
+      "maintenance.manage",
+      "team.manage",
+      "settings.manage",
+      "payouts.manage",
+      "verification.submit"
+    ]
+  },
+  "property_manager": {
+    "name": "Property manager",
+    "scope": "assigned_properties",
+    "permissions": [
+      "properties.view",
+      "properties.manage",
+      "tenants.view",
+      "leases.manage",
+      "payments.view",
+      "invoices.manage",
+      "statements.view",
+      "maintenance.manage",
+      "verification.submit"
+    ]
+  },
+  "accountant": {
+    "name": "Accountant",
+    "scope": "assigned_properties",
+    "permissions": [
+      "properties.view",
+      "payments.view",
+      "payments.reconcile",
+      "invoices.manage",
+      "statements.view"
+    ]
+  },
+  "caretaker": {
+    "name": "Caretaker",
+    "scope": "assigned_properties",
+    "permissions": [
+      "properties.view",
+      "maintenance.manage"
+    ]
+  },
+  "property_owner_viewer": {
+    "name": "Represented property owner",
+    "scope": "owned_properties",
+    "permissions": [
+      "properties.view",
+      "statements.view"
+    ]
+  }
+}

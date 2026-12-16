@@ -1,0 +1,625 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="2576" viewBox="0 0 1408 2576" role="img"><title>Leases, installment agreements and unit transfers</title>
+<defs><marker id="ref-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#54738c"/></marker></defs>
+<rect width="1408" height="2576" fill="#f4f7f6"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="38.0" y="58.0" font-size="32" fill="#183c32" font-weight="700" text-anchor="start">Leases, installment agreements and unit transfers</text>
+<text x="38.0" y="92.0" font-size="16" fill="#546d65" font-weight="400" text-anchor="start">Every column shown. References outside this module remain named on FK rows.</text>
+<text x="38.0" y="123.0" font-size="14" fill="#546d65" font-weight="400" text-anchor="start">PK primary key  ·  FK foreign key → referenced table  ·  UQ unique  ·  ! required  ·  ? nullable  ·  [org+currency] = composite boundary</text>
+
+
+
+
+<path data-fk="leases.previous_lease_id" d="M912 445 H942 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="lease_parties.lease_id" d="M962 305 H937.0 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="lease_parties.tenant_profile_id" d="M962 345 H704.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="lease_terms.lease_id" d="M446 894 H471.0 V240 H496" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="unit_assignments.lease_id" d="M912 894 H942 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="lease_invitations.lease_id" d="M962 854 H937.0 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="lease_invitations.tenant_profile_id" d="M962 894 H704.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="installment_plans.lease_term_id" d="M446 1503 H480 V789 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="installment_plans.tenant_profile_id" d="M446 1543 H460 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+
+<path data-fk="installment_milestones.installment_plan_id" d="M496 1503 H471.0 V1398 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="unit_transfers.tenant_profile_id" d="M962 1503 H704.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="unit_transfers.old_assignment_id" d="M962 1543 H937.0 V789 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="unit_transfers.new_assignment_id" d="M962 1583 H937.0 V789 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="unit_transfers.accepted_quote_id" d="M962 1793 H704.0 V2082 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="transfer_quotes.unit_transfer_id" d="M446 2187 H704.0 V1398 H962" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="transfer_quotes.old_term_id" d="M446 2252 H460 V789 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="transfer_quotes.new_term_id" d="M446 2292 H464 V789 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="transfer_quote_lines.transfer_quote_id" d="M496 2187 H471.0 V2082 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="lease_closeouts.lease_id" d="M962 2187 H937.0 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="lease_closeouts.unit_assignment_id" d="M962 2227 H937.0 V789 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="lease_closeouts.unit_transfer_id" d="M1378 2267 H1404 V1398 H1378" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<g id="table-tenant_profiles"><title>Landlord-local customer record linked to a portable tenant with verified onboarding.</title>
+<rect x="30" y="175" width="416" height="319" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 175 H438 Q446 175 446 183 V215 H30 V183 Q30 175 38 175" fill="#0a6b69"/>
+<text x="42.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">tenant_profiles</text>
+<text data-column="tenant_profiles.id" x="42.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="249" x2="436" y2="249" stroke="#edf1ef"/>
+<text data-column="tenant_profiles.organization_id" x="42.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="289" x2="436" y2="289" stroke="#edf1ef"/>
+<text data-column="tenant_profiles.tenant_identity_id" x="42.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_identity_id</text>
+<text x="434.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_identities</text>
+<line x1="40" y1="329" x2="436" y2="329" stroke="#edf1ef"/>
+<text data-column="tenant_profiles.customer_number" x="42.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">customer_number</text>
+<text x="434.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="354" x2="436" y2="354" stroke="#edf1ef"/>
+<text data-column="tenant_profiles.display_name" x="42.0" y="370.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">display_name</text>
+<text x="434.0" y="370.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="379" x2="436" y2="379" stroke="#edf1ef"/>
+<text data-column="tenant_profiles.status" x="42.0" y="395.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="395.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="404" x2="436" y2="404" stroke="#edf1ef"/>
+<text data-column="tenant_profiles.identity_link_verified_at" x="42.0" y="420.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">identity_link_verified_at</text>
+<text x="434.0" y="420.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="429" x2="436" y2="429" stroke="#edf1ef"/>
+<text data-column="tenant_profiles.created_at" x="42.0" y="445.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="445.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="454" x2="436" y2="454" stroke="#edf1ef"/>
+<text data-column="tenant_profiles.updated_at" x="42.0" y="470.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="470.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="479" x2="436" y2="479" stroke="#edf1ef"/>
+</g>
+<g id="table-leases"><title>Contract identity. Renewal creates a new term; transfer can create a linked replacement lease.</title>
+<rect x="496" y="175" width="416" height="489" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 175 H904 Q912 175 912 183 V215 H496 V183 Q496 175 504 175" fill="#0a6b69"/>
+<text x="508.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">leases</text>
+<text data-column="leases.id" x="508.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="249" x2="902" y2="249" stroke="#edf1ef"/>
+<text data-column="leases.organization_id" x="508.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="289" x2="902" y2="289" stroke="#edf1ef"/>
+<text data-column="leases.currency_code" x="508.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="329" x2="902" y2="329" stroke="#edf1ef"/>
+<text data-column="leases.lease_number" x="508.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">lease_number</text>
+<text x="900.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="354" x2="902" y2="354" stroke="#edf1ef"/>
+<text data-column="leases.status" x="508.0" y="370.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="900.0" y="370.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="379" x2="902" y2="379" stroke="#edf1ef"/>
+<text data-column="leases.starts_on" x="508.0" y="395.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">starts_on</text>
+<text x="900.0" y="395.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="506" y1="404" x2="902" y2="404" stroke="#edf1ef"/>
+<text data-column="leases.ends_on" x="508.0" y="420.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">ends_on</text>
+<text x="900.0" y="420.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date ?</text>
+<line x1="506" y1="429" x2="902" y2="429" stroke="#edf1ef"/>
+<text data-column="leases.previous_lease_id" x="508.0" y="445.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK previous_lease_id</text>
+<text x="900.0" y="445.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="460.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ leases [org+currency]</text>
+<line x1="506" y1="469" x2="902" y2="469" stroke="#edf1ef"/>
+<text data-column="leases.accepted_document_id" x="508.0" y="485.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK accepted_document_id</text>
+<text x="900.0" y="485.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="500.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ documents</text>
+<line x1="506" y1="509" x2="902" y2="509" stroke="#edf1ef"/>
+<text data-column="leases.activated_at" x="508.0" y="525.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">activated_at</text>
+<text x="900.0" y="525.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="534" x2="902" y2="534" stroke="#edf1ef"/>
+<text data-column="leases.ended_at" x="508.0" y="550.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">ended_at</text>
+<text x="900.0" y="550.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="559" x2="902" y2="559" stroke="#edf1ef"/>
+<text data-column="leases.created_at" x="508.0" y="575.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="575.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="584" x2="902" y2="584" stroke="#edf1ef"/>
+<text data-column="leases.property_id" x="508.0" y="600.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK property_id</text>
+<text x="900.0" y="600.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="615.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ properties [org+currency]</text>
+<line x1="506" y1="624" x2="902" y2="624" stroke="#edf1ef"/>
+<text data-column="leases.updated_at" x="508.0" y="640.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="640.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="649" x2="902" y2="649" stroke="#edf1ef"/>
+</g>
+<g id="table-lease_parties"><title>Tenant, co-tenant or guarantor; explicit shares prevent duplicate full-rent scoring.</title>
+<rect x="962" y="175" width="416" height="384" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 175 H1370 Q1378 175 1378 183 V215 H962 V183 Q962 175 970 175" fill="#0a6b69"/>
+<text x="974.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">lease_parties</text>
+<text data-column="lease_parties.id" x="974.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="249" x2="1368" y2="249" stroke="#edf1ef"/>
+<text data-column="lease_parties.organization_id" x="974.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="289" x2="1368" y2="289" stroke="#edf1ef"/>
+<text data-column="lease_parties.lease_id" x="974.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK lease_id</text>
+<text x="1366.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ leases [org]</text>
+<line x1="972" y1="329" x2="1368" y2="329" stroke="#edf1ef"/>
+<text data-column="lease_parties.tenant_profile_id" x="974.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="1366.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="360.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="972" y1="369" x2="1368" y2="369" stroke="#edf1ef"/>
+<text data-column="lease_parties.party_role" x="974.0" y="385.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">party_role</text>
+<text x="1366.0" y="385.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="394" x2="1368" y2="394" stroke="#edf1ef"/>
+<text data-column="lease_parties.rent_share_basis_points" x="974.0" y="410.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">rent_share_basis_points</text>
+<text x="1366.0" y="410.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">integer !</text>
+<line x1="972" y1="419" x2="1368" y2="419" stroke="#edf1ef"/>
+<text data-column="lease_parties.starts_on" x="974.0" y="435.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">starts_on</text>
+<text x="1366.0" y="435.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="972" y1="444" x2="1368" y2="444" stroke="#edf1ef"/>
+<text data-column="lease_parties.ends_on" x="974.0" y="460.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">ends_on</text>
+<text x="1366.0" y="460.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date ?</text>
+<line x1="972" y1="469" x2="1368" y2="469" stroke="#edf1ef"/>
+<text data-column="lease_parties.accepted_at" x="974.0" y="485.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">accepted_at</text>
+<text x="1366.0" y="485.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="494" x2="1368" y2="494" stroke="#edf1ef"/>
+<text data-column="lease_parties.created_at" x="974.0" y="510.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="510.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="519" x2="1368" y2="519" stroke="#edf1ef"/>
+<text data-column="lease_parties.updated_at" x="974.0" y="535.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="535.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="544" x2="1368" y2="544" stroke="#edf1ef"/>
+</g>
+<g id="table-lease_terms"><title>Accepted, effective-dated financial snapshots; rent changes never rewrite past deadlines.</title>
+<rect x="30" y="724" width="416" height="549" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 724 H438 Q446 724 446 732 V764 H30 V732 Q30 724 38 724" fill="#0a6b69"/>
+<text x="42.0" y="749.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">lease_terms</text>
+<text data-column="lease_terms.id" x="42.0" y="789.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="789.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="798" x2="436" y2="798" stroke="#edf1ef"/>
+<text data-column="lease_terms.organization_id" x="42.0" y="814.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="814.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="829.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="838" x2="436" y2="838" stroke="#edf1ef"/>
+<text data-column="lease_terms.currency_code" x="42.0" y="854.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="434.0" y="854.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="60.0" y="869.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="40" y1="878" x2="436" y2="878" stroke="#edf1ef"/>
+<text data-column="lease_terms.lease_id" x="42.0" y="894.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK lease_id</text>
+<text x="434.0" y="894.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="909.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ leases [org+currency]</text>
+<line x1="40" y1="918" x2="436" y2="918" stroke="#edf1ef"/>
+<text data-column="lease_terms.version" x="42.0" y="934.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">version</text>
+<text x="434.0" y="934.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">integer !</text>
+<line x1="40" y1="943" x2="436" y2="943" stroke="#edf1ef"/>
+<text data-column="lease_terms.valid_from" x="42.0" y="959.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">valid_from</text>
+<text x="434.0" y="959.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="40" y1="968" x2="436" y2="968" stroke="#edf1ef"/>
+<text data-column="lease_terms.valid_until" x="42.0" y="984.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">valid_until</text>
+<text x="434.0" y="984.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date ?</text>
+<line x1="40" y1="993" x2="436" y2="993" stroke="#edf1ef"/>
+<text data-column="lease_terms.monthly_rent_minor" x="42.0" y="1009.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">monthly_rent_minor</text>
+<text x="434.0" y="1009.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="40" y1="1018" x2="436" y2="1018" stroke="#edf1ef"/>
+<text data-column="lease_terms.deposit_required_minor" x="42.0" y="1034.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">deposit_required_minor</text>
+<text x="434.0" y="1034.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="40" y1="1043" x2="436" y2="1043" stroke="#edf1ef"/>
+<text data-column="lease_terms.due_day" x="42.0" y="1059.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">due_day</text>
+<text x="434.0" y="1059.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">smallint !</text>
+<line x1="40" y1="1068" x2="436" y2="1068" stroke="#edf1ef"/>
+<text data-column="lease_terms.grace_days" x="42.0" y="1084.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">grace_days</text>
+<text x="434.0" y="1084.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">smallint !</text>
+<line x1="40" y1="1093" x2="436" y2="1093" stroke="#edf1ef"/>
+<text data-column="lease_terms.payment_mode" x="42.0" y="1109.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">payment_mode</text>
+<text x="434.0" y="1109.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1118" x2="436" y2="1118" stroke="#edf1ef"/>
+<text data-column="lease_terms.proration_basis" x="42.0" y="1134.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">proration_basis</text>
+<text x="434.0" y="1134.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1143" x2="436" y2="1143" stroke="#edf1ef"/>
+<text data-column="lease_terms.accepted_at" x="42.0" y="1159.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">accepted_at</text>
+<text x="434.0" y="1159.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="1168" x2="436" y2="1168" stroke="#edf1ef"/>
+<text data-column="lease_terms.accepted_by_user_id" x="42.0" y="1184.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK accepted_by_user_id</text>
+<text x="434.0" y="1184.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="1199.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="40" y1="1208" x2="436" y2="1208" stroke="#edf1ef"/>
+<text data-column="lease_terms.created_at" x="42.0" y="1224.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="1224.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1233" x2="436" y2="1233" stroke="#edf1ef"/>
+<text data-column="lease_terms.updated_at" x="42.0" y="1249.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="1249.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1258" x2="436" y2="1258" stroke="#edf1ef"/>
+</g>
+<g id="table-unit_assignments"><title>Half-open occupancy [start,end); database prevents overlapping reservations/occupancy.</title>
+<rect x="496" y="724" width="416" height="399" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 724 H904 Q912 724 912 732 V764 H496 V732 Q496 724 504 724" fill="#0a6b69"/>
+<text x="508.0" y="749.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">unit_assignments</text>
+<text data-column="unit_assignments.id" x="508.0" y="789.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="789.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="798" x2="902" y2="798" stroke="#edf1ef"/>
+<text data-column="unit_assignments.organization_id" x="508.0" y="814.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="814.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="829.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="838" x2="902" y2="838" stroke="#edf1ef"/>
+<text data-column="unit_assignments.currency_code" x="508.0" y="854.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="854.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="869.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="878" x2="902" y2="878" stroke="#edf1ef"/>
+<text data-column="unit_assignments.lease_id" x="508.0" y="894.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK lease_id</text>
+<text x="900.0" y="894.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="909.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ leases [org+currency]</text>
+<line x1="506" y1="918" x2="902" y2="918" stroke="#edf1ef"/>
+<text data-column="unit_assignments.unit_id" x="508.0" y="934.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK unit_id</text>
+<text x="900.0" y="934.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="949.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ units [org+currency]</text>
+<line x1="506" y1="958" x2="902" y2="958" stroke="#edf1ef"/>
+<text data-column="unit_assignments.status" x="508.0" y="974.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="900.0" y="974.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="983" x2="902" y2="983" stroke="#edf1ef"/>
+<text data-column="unit_assignments.starts_on" x="508.0" y="999.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">starts_on</text>
+<text x="900.0" y="999.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="506" y1="1008" x2="902" y2="1008" stroke="#edf1ef"/>
+<text data-column="unit_assignments.ends_on" x="508.0" y="1024.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">ends_on</text>
+<text x="900.0" y="1024.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date ?</text>
+<line x1="506" y1="1033" x2="902" y2="1033" stroke="#edf1ef"/>
+<text data-column="unit_assignments.reservation_expires_at" x="508.0" y="1049.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reservation_expires_at</text>
+<text x="900.0" y="1049.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="1058" x2="902" y2="1058" stroke="#edf1ef"/>
+<text data-column="unit_assignments.created_at" x="508.0" y="1074.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="1074.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1083" x2="902" y2="1083" stroke="#edf1ef"/>
+<text data-column="unit_assignments.updated_at" x="508.0" y="1099.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="1099.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1108" x2="902" y2="1108" stroke="#edf1ef"/>
+</g>
+<g id="table-lease_invitations"><title>Tenant lease invitation, independent of staff invitations.</title>
+<rect x="962" y="724" width="416" height="359" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 724 H1370 Q1378 724 1378 732 V764 H962 V732 Q962 724 970 724" fill="#0a6b69"/>
+<text x="974.0" y="749.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">lease_invitations</text>
+<text data-column="lease_invitations.id" x="974.0" y="789.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="789.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="798" x2="1368" y2="798" stroke="#edf1ef"/>
+<text data-column="lease_invitations.organization_id" x="974.0" y="814.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="814.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="829.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="838" x2="1368" y2="838" stroke="#edf1ef"/>
+<text data-column="lease_invitations.lease_id" x="974.0" y="854.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK lease_id</text>
+<text x="1366.0" y="854.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="869.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ leases [org]</text>
+<line x1="972" y1="878" x2="1368" y2="878" stroke="#edf1ef"/>
+<text data-column="lease_invitations.tenant_profile_id" x="974.0" y="894.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="1366.0" y="894.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="909.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="972" y1="918" x2="1368" y2="918" stroke="#edf1ef"/>
+<text data-column="lease_invitations.token_hash" x="974.0" y="934.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">UQ token_hash</text>
+<text x="1366.0" y="934.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="943" x2="1368" y2="943" stroke="#edf1ef"/>
+<text data-column="lease_invitations.expires_at" x="974.0" y="959.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">expires_at</text>
+<text x="1366.0" y="959.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="968" x2="1368" y2="968" stroke="#edf1ef"/>
+<text data-column="lease_invitations.accepted_at" x="974.0" y="984.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">accepted_at</text>
+<text x="1366.0" y="984.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="993" x2="1368" y2="993" stroke="#edf1ef"/>
+<text data-column="lease_invitations.revoked_at" x="974.0" y="1009.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">revoked_at</text>
+<text x="1366.0" y="1009.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="1018" x2="1368" y2="1018" stroke="#edf1ef"/>
+<text data-column="lease_invitations.created_at" x="974.0" y="1034.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="1034.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1043" x2="1368" y2="1043" stroke="#edf1ef"/>
+<text data-column="lease_invitations.updated_at" x="974.0" y="1059.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="1059.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1068" x2="1368" y2="1068" stroke="#edf1ef"/>
+</g>
+<g id="table-installment_plans"><title>Approved dates and amounts for a tenant share; approvals must precede affected deadlines.</title>
+<rect x="30" y="1333" width="416" height="479" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 1333 H438 Q446 1333 446 1341 V1373 H30 V1341 Q30 1333 38 1333" fill="#0a6b69"/>
+<text x="42.0" y="1358.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">installment_plans</text>
+<text data-column="installment_plans.id" x="42.0" y="1398.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="1398.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="1407" x2="436" y2="1407" stroke="#edf1ef"/>
+<text data-column="installment_plans.organization_id" x="42.0" y="1423.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="1423.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1438.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="1447" x2="436" y2="1447" stroke="#edf1ef"/>
+<text data-column="installment_plans.currency_code" x="42.0" y="1463.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="434.0" y="1463.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="60.0" y="1478.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="40" y1="1487" x2="436" y2="1487" stroke="#edf1ef"/>
+<text data-column="installment_plans.lease_term_id" x="42.0" y="1503.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK lease_term_id</text>
+<text x="434.0" y="1503.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1518.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ lease_terms [org+currency]</text>
+<line x1="40" y1="1527" x2="436" y2="1527" stroke="#edf1ef"/>
+<text data-column="installment_plans.tenant_profile_id" x="42.0" y="1543.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="434.0" y="1543.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1558.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="40" y1="1567" x2="436" y2="1567" stroke="#edf1ef"/>
+<text data-column="installment_plans.period_start" x="42.0" y="1583.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">period_start</text>
+<text x="434.0" y="1583.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="40" y1="1592" x2="436" y2="1592" stroke="#edf1ef"/>
+<text data-column="installment_plans.period_end" x="42.0" y="1608.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">period_end</text>
+<text x="434.0" y="1608.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="40" y1="1617" x2="436" y2="1617" stroke="#edf1ef"/>
+<text data-column="installment_plans.status" x="42.0" y="1633.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="1633.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1642" x2="436" y2="1642" stroke="#edf1ef"/>
+<text data-column="installment_plans.accepted_by_user_id" x="42.0" y="1658.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK accepted_by_user_id</text>
+<text x="434.0" y="1658.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="1673.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="40" y1="1682" x2="436" y2="1682" stroke="#edf1ef"/>
+<text data-column="installment_plans.accepted_at" x="42.0" y="1698.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">accepted_at</text>
+<text x="434.0" y="1698.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="1707" x2="436" y2="1707" stroke="#edf1ef"/>
+<text data-column="installment_plans.approved_by_membership_id" x="42.0" y="1723.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK approved_by_membership_id</text>
+<text x="434.0" y="1723.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="1738.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="40" y1="1747" x2="436" y2="1747" stroke="#edf1ef"/>
+<text data-column="installment_plans.created_at" x="42.0" y="1763.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="1763.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1772" x2="436" y2="1772" stroke="#edf1ef"/>
+<text data-column="installment_plans.updated_at" x="42.0" y="1788.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="1788.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1797" x2="436" y2="1797" stroke="#edf1ef"/>
+</g>
+<g id="table-installment_milestones"><title>Milestones sum to the accepted tenant rent share for that period.</title>
+<rect x="496" y="1333" width="416" height="359" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 1333 H904 Q912 1333 912 1341 V1373 H496 V1341 Q496 1333 504 1333" fill="#0a6b69"/>
+<text x="508.0" y="1358.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">installment_milestones</text>
+<text data-column="installment_milestones.id" x="508.0" y="1398.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="1398.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="1407" x2="902" y2="1407" stroke="#edf1ef"/>
+<text data-column="installment_milestones.organization_id" x="508.0" y="1423.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="1423.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1438.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="1447" x2="902" y2="1447" stroke="#edf1ef"/>
+<text data-column="installment_milestones.currency_code" x="508.0" y="1463.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="1463.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="1478.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="1487" x2="902" y2="1487" stroke="#edf1ef"/>
+<text data-column="installment_milestones.installment_plan_id" x="508.0" y="1503.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK installment_plan_id</text>
+<text x="900.0" y="1503.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1518.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ installment_plans [org+currency]</text>
+<line x1="506" y1="1527" x2="902" y2="1527" stroke="#edf1ef"/>
+<text data-column="installment_milestones.sequence" x="508.0" y="1543.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">sequence</text>
+<text x="900.0" y="1543.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">smallint !</text>
+<line x1="506" y1="1552" x2="902" y2="1552" stroke="#edf1ef"/>
+<text data-column="installment_milestones.due_at" x="508.0" y="1568.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">due_at</text>
+<text x="900.0" y="1568.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1577" x2="902" y2="1577" stroke="#edf1ef"/>
+<text data-column="installment_milestones.amount_minor" x="508.0" y="1593.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="900.0" y="1593.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="506" y1="1602" x2="902" y2="1602" stroke="#edf1ef"/>
+<text data-column="installment_milestones.grace_ends_at" x="508.0" y="1618.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">grace_ends_at</text>
+<text x="900.0" y="1618.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1627" x2="902" y2="1627" stroke="#edf1ef"/>
+<text data-column="installment_milestones.created_at" x="508.0" y="1643.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="1643.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1652" x2="902" y2="1652" stroke="#edf1ef"/>
+<text data-column="installment_milestones.updated_at" x="508.0" y="1668.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="1668.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1677" x2="902" y2="1677" stroke="#edf1ef"/>
+</g>
+<g id="table-unit_transfers"><title>Approved same-workspace, same-currency unit upgrade/downgrade; current lease survives failure.</title>
+<rect x="962" y="1333" width="416" height="624" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 1333 H1370 Q1378 1333 1378 1341 V1373 H962 V1341 Q962 1333 970 1333" fill="#0a6b69"/>
+<text x="974.0" y="1358.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">unit_transfers</text>
+<text data-column="unit_transfers.id" x="974.0" y="1398.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="1398.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="1407" x2="1368" y2="1407" stroke="#edf1ef"/>
+<text data-column="unit_transfers.organization_id" x="974.0" y="1423.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="1423.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1438.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="1447" x2="1368" y2="1447" stroke="#edf1ef"/>
+<text data-column="unit_transfers.currency_code" x="974.0" y="1463.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="1463.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="1478.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="1487" x2="1368" y2="1487" stroke="#edf1ef"/>
+<text data-column="unit_transfers.tenant_profile_id" x="974.0" y="1503.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="1366.0" y="1503.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1518.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="972" y1="1527" x2="1368" y2="1527" stroke="#edf1ef"/>
+<text data-column="unit_transfers.old_assignment_id" x="974.0" y="1543.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK old_assignment_id</text>
+<text x="1366.0" y="1543.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1558.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_assignments [org+currency]</text>
+<line x1="972" y1="1567" x2="1368" y2="1567" stroke="#edf1ef"/>
+<text data-column="unit_transfers.new_assignment_id" x="974.0" y="1583.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK new_assignment_id</text>
+<text x="1366.0" y="1583.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1598.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_assignments [org+currency]</text>
+<line x1="972" y1="1607" x2="1368" y2="1607" stroke="#edf1ef"/>
+<text data-column="unit_transfers.target_unit_id" x="974.0" y="1623.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK target_unit_id</text>
+<text x="1366.0" y="1623.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1638.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ units [org+currency]</text>
+<line x1="972" y1="1647" x2="1368" y2="1647" stroke="#edf1ef"/>
+<text data-column="unit_transfers.effective_on" x="974.0" y="1663.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">effective_on</text>
+<text x="1366.0" y="1663.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="972" y1="1672" x2="1368" y2="1672" stroke="#edf1ef"/>
+<text data-column="unit_transfers.status" x="974.0" y="1688.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="1366.0" y="1688.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1697" x2="1368" y2="1697" stroke="#edf1ef"/>
+<text data-column="unit_transfers.approved_by_membership_id" x="974.0" y="1713.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK approved_by_membership_id</text>
+<text x="1366.0" y="1713.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1728.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="972" y1="1737" x2="1368" y2="1737" stroke="#edf1ef"/>
+<text data-column="unit_transfers.accepted_by_user_id" x="974.0" y="1753.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK accepted_by_user_id</text>
+<text x="1366.0" y="1753.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1768.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="972" y1="1777" x2="1368" y2="1777" stroke="#edf1ef"/>
+<text data-column="unit_transfers.accepted_quote_id" x="974.0" y="1793.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK accepted_quote_id</text>
+<text x="1366.0" y="1793.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1808.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ transfer_quotes [org]</text>
+<line x1="972" y1="1817" x2="1368" y2="1817" stroke="#edf1ef"/>
+<text data-column="unit_transfers.reservation_expires_at" x="974.0" y="1833.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reservation_expires_at</text>
+<text x="1366.0" y="1833.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="1842" x2="1368" y2="1842" stroke="#edf1ef"/>
+<text data-column="unit_transfers.completed_at" x="974.0" y="1858.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">completed_at</text>
+<text x="1366.0" y="1858.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="1867" x2="1368" y2="1867" stroke="#edf1ef"/>
+<text data-column="unit_transfers.idempotency_key" x="974.0" y="1883.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">idempotency_key</text>
+<text x="1366.0" y="1883.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1892" x2="1368" y2="1892" stroke="#edf1ef"/>
+<text data-column="unit_transfers.created_at" x="974.0" y="1908.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="1908.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1917" x2="1368" y2="1917" stroke="#edf1ef"/>
+<text data-column="unit_transfers.updated_at" x="974.0" y="1933.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="1933.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1942" x2="1368" y2="1942" stroke="#edf1ef"/>
+</g>
+<g id="table-transfer_quotes"><title>Versioned transfer proposal; sums are line items, not silently overwritten balance columns.</title>
+<rect x="30" y="2017" width="416" height="464" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 2017 H438 Q446 2017 446 2025 V2057 H30 V2025 Q30 2017 38 2017" fill="#0a6b69"/>
+<text x="42.0" y="2042.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">transfer_quotes</text>
+<text data-column="transfer_quotes.id" x="42.0" y="2082.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="2082.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="2091" x2="436" y2="2091" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.organization_id" x="42.0" y="2107.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="2107.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="2122.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="2131" x2="436" y2="2131" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.currency_code" x="42.0" y="2147.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="434.0" y="2147.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="60.0" y="2162.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="40" y1="2171" x2="436" y2="2171" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.unit_transfer_id" x="42.0" y="2187.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK unit_transfer_id</text>
+<text x="434.0" y="2187.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="2202.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_transfers [org+currency]</text>
+<line x1="40" y1="2211" x2="436" y2="2211" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.version" x="42.0" y="2227.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">version</text>
+<text x="434.0" y="2227.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">integer !</text>
+<line x1="40" y1="2236" x2="436" y2="2236" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.old_term_id" x="42.0" y="2252.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK old_term_id</text>
+<text x="434.0" y="2252.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="2267.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ lease_terms [org+currency]</text>
+<line x1="40" y1="2276" x2="436" y2="2276" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.new_term_id" x="42.0" y="2292.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK new_term_id</text>
+<text x="434.0" y="2292.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="2307.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ lease_terms [org+currency]</text>
+<line x1="40" y1="2316" x2="436" y2="2316" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.proration_basis" x="42.0" y="2332.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">proration_basis</text>
+<text x="434.0" y="2332.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="2341" x2="436" y2="2341" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.expires_at" x="42.0" y="2357.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">expires_at</text>
+<text x="434.0" y="2357.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2366" x2="436" y2="2366" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.accepted_at" x="42.0" y="2382.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">accepted_at</text>
+<text x="434.0" y="2382.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="2391" x2="436" y2="2391" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.superseded_at" x="42.0" y="2407.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">superseded_at</text>
+<text x="434.0" y="2407.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="2416" x2="436" y2="2416" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.created_at" x="42.0" y="2432.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="2432.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2441" x2="436" y2="2441" stroke="#edf1ef"/>
+<text data-column="transfer_quotes.updated_at" x="42.0" y="2457.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="2457.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2466" x2="436" y2="2466" stroke="#edf1ef"/>
+</g>
+<g id="table-transfer_quote_lines"><title>Explicit old/new rent, credit, deposit top-up, refund and deduction calculations.</title>
+<rect x="496" y="2017" width="416" height="384" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 2017 H904 Q912 2017 912 2025 V2057 H496 V2025 Q496 2017 504 2017" fill="#0a6b69"/>
+<text x="508.0" y="2042.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">transfer_quote_lines</text>
+<text data-column="transfer_quote_lines.id" x="508.0" y="2082.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="2082.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="2091" x2="902" y2="2091" stroke="#edf1ef"/>
+<text data-column="transfer_quote_lines.organization_id" x="508.0" y="2107.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="2107.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="2122.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="2131" x2="902" y2="2131" stroke="#edf1ef"/>
+<text data-column="transfer_quote_lines.currency_code" x="508.0" y="2147.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="2147.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="2162.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="2171" x2="902" y2="2171" stroke="#edf1ef"/>
+<text data-column="transfer_quote_lines.transfer_quote_id" x="508.0" y="2187.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK transfer_quote_id</text>
+<text x="900.0" y="2187.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="2202.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ transfer_quotes [org+currency]</text>
+<line x1="506" y1="2211" x2="902" y2="2211" stroke="#edf1ef"/>
+<text data-column="transfer_quote_lines.line_kind" x="508.0" y="2227.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">line_kind</text>
+<text x="900.0" y="2227.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="2236" x2="902" y2="2236" stroke="#edf1ef"/>
+<text data-column="transfer_quote_lines.description" x="508.0" y="2252.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">description</text>
+<text x="900.0" y="2252.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="2261" x2="902" y2="2261" stroke="#edf1ef"/>
+<text data-column="transfer_quote_lines.period_start" x="508.0" y="2277.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">period_start</text>
+<text x="900.0" y="2277.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date ?</text>
+<line x1="506" y1="2286" x2="902" y2="2286" stroke="#edf1ef"/>
+<text data-column="transfer_quote_lines.period_end" x="508.0" y="2302.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">period_end</text>
+<text x="900.0" y="2302.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date ?</text>
+<line x1="506" y1="2311" x2="902" y2="2311" stroke="#edf1ef"/>
+<text data-column="transfer_quote_lines.signed_amount_minor" x="508.0" y="2327.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">signed_amount_minor</text>
+<text x="900.0" y="2327.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="506" y1="2336" x2="902" y2="2336" stroke="#edf1ef"/>
+<text data-column="transfer_quote_lines.created_at" x="508.0" y="2352.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="2352.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="2361" x2="902" y2="2361" stroke="#edf1ef"/>
+<text data-column="transfer_quote_lines.updated_at" x="508.0" y="2377.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="2377.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="2386" x2="902" y2="2386" stroke="#edf1ef"/>
+</g>
+<g id="table-lease_closeouts"><title>Final statement, inspection and debt retention; end of lease does not mean debt deletion.</title>
+<rect x="962" y="2017" width="416" height="519" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 2017 H1370 Q1378 2017 1378 2025 V2057 H962 V2025 Q962 2017 970 2017" fill="#0a6b69"/>
+<text x="974.0" y="2042.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">lease_closeouts</text>
+<text data-column="lease_closeouts.id" x="974.0" y="2082.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="2082.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="2091" x2="1368" y2="2091" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.organization_id" x="974.0" y="2107.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="2107.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="2122.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="2131" x2="1368" y2="2131" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.currency_code" x="974.0" y="2147.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="2147.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="2162.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="2171" x2="1368" y2="2171" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.lease_id" x="974.0" y="2187.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK lease_id</text>
+<text x="1366.0" y="2187.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="2202.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ leases [org+currency]</text>
+<line x1="972" y1="2211" x2="1368" y2="2211" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.unit_assignment_id" x="974.0" y="2227.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK unit_assignment_id</text>
+<text x="1366.0" y="2227.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="2242.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_assignments [org+currency]</text>
+<line x1="972" y1="2251" x2="1368" y2="2251" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.unit_transfer_id" x="974.0" y="2267.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK unit_transfer_id</text>
+<text x="1366.0" y="2267.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="2282.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_transfers [org+currency]</text>
+<line x1="972" y1="2291" x2="1368" y2="2291" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.inspection_document_id" x="974.0" y="2307.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK inspection_document_id</text>
+<text x="1366.0" y="2307.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="2322.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ documents</text>
+<line x1="972" y1="2331" x2="1368" y2="2331" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.status" x="974.0" y="2347.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="1366.0" y="2347.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="2356" x2="1368" y2="2356" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.handover_on" x="974.0" y="2372.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">handover_on</text>
+<text x="1366.0" y="2372.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="972" y1="2381" x2="1368" y2="2381" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.approved_by_membership_id" x="974.0" y="2397.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK approved_by_membership_id</text>
+<text x="1366.0" y="2397.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="2412.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="972" y1="2421" x2="1368" y2="2421" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.tenant_accepted_at" x="974.0" y="2437.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">tenant_accepted_at</text>
+<text x="1366.0" y="2437.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="2446" x2="1368" y2="2446" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.completed_at" x="974.0" y="2462.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">completed_at</text>
+<text x="1366.0" y="2462.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="2471" x2="1368" y2="2471" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.created_at" x="974.0" y="2487.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="2487.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="2496" x2="1368" y2="2496" stroke="#edf1ef"/>
+<text data-column="lease_closeouts.updated_at" x="974.0" y="2512.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="2512.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="2521" x2="1368" y2="2521" stroke="#edf1ef"/>
+</g>
+</g></svg>

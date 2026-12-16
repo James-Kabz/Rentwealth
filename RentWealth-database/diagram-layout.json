@@ -1,0 +1,1139 @@
+{
+  "width": 4340,
+  "height": 11540,
+  "tables": {
+    "countries": [
+      58,
+      235,
+      416,
+      189
+    ],
+    "currencies": [
+      524,
+      235,
+      416,
+      189
+    ],
+    "users": [
+      990,
+      235,
+      416,
+      364
+    ],
+    "tenant_identities": [
+      58,
+      659,
+      416,
+      384
+    ],
+    "documents": [
+      524,
+      659,
+      416,
+      434
+    ],
+    "payment_providers": [
+      990,
+      659,
+      416,
+      214
+    ],
+    "market_payment_capabilities": [
+      58,
+      1153,
+      416,
+      384
+    ],
+    "platform_roles": [
+      1496,
+      235,
+      416,
+      189
+    ],
+    "platform_admins": [
+      1962,
+      235,
+      416,
+      244
+    ],
+    "platform_admin_role_assignments": [
+      2428,
+      235,
+      416,
+      294
+    ],
+    "platform_audit_logs": [
+      1496,
+      589,
+      416,
+      384
+    ],
+    "support_tickets": [
+      1962,
+      589,
+      416,
+      359
+    ],
+    "support_messages": [
+      2428,
+      589,
+      416,
+      299
+    ],
+    "support_access_sessions": [
+      1496,
+      1033,
+      416,
+      424
+    ],
+    "platform_role_permissions": [
+      1962,
+      1033,
+      416,
+      219
+    ],
+    "organizations": [
+      2934,
+      235,
+      416,
+      359
+    ],
+    "organization_settings": [
+      3400,
+      235,
+      416,
+      304
+    ],
+    "organization_memberships": [
+      3866,
+      235,
+      416,
+      294
+    ],
+    "permissions": [
+      2934,
+      654,
+      416,
+      214
+    ],
+    "organization_roles": [
+      3400,
+      654,
+      416,
+      254
+    ],
+    "role_permissions": [
+      3866,
+      654,
+      416,
+      259
+    ],
+    "membership_roles": [
+      2934,
+      973,
+      416,
+      439
+    ],
+    "organization_invitations": [
+      3400,
+      973,
+      416,
+      514
+    ],
+    "organization_status_history": [
+      3866,
+      973,
+      416,
+      294
+    ],
+    "organization_deletion_requests": [
+      2934,
+      1547,
+      416,
+      359
+    ],
+    "organization_invitation_properties": [
+      3400,
+      1547,
+      416,
+      259
+    ],
+    "verification_applications": [
+      3866,
+      1547,
+      416,
+      544
+    ],
+    "verification_evidence_revisions": [
+      2934,
+      2151,
+      416,
+      359
+    ],
+    "verification_evidence_documents": [
+      3400,
+      2151,
+      416,
+      299
+    ],
+    "verification_checks": [
+      3866,
+      2151,
+      416,
+      439
+    ],
+    "verification_decisions": [
+      2934,
+      2650,
+      416,
+      374
+    ],
+    "verification_application_events": [
+      3400,
+      2650,
+      416,
+      374
+    ],
+    "plans": [
+      58,
+      3164,
+      416,
+      214
+    ],
+    "plan_entitlements": [
+      524,
+      3164,
+      416,
+      254
+    ],
+    "plan_prices": [
+      990,
+      3164,
+      416,
+      359
+    ],
+    "organization_subscriptions": [
+      58,
+      3583,
+      416,
+      434
+    ],
+    "subscription_events": [
+      524,
+      3583,
+      416,
+      349
+    ],
+    "subscription_usage": [
+      990,
+      3583,
+      416,
+      344
+    ],
+    "subscription_invoices": [
+      58,
+      4077,
+      416,
+      409
+    ],
+    "subscription_invoice_lines": [
+      524,
+      4077,
+      416,
+      334
+    ],
+    "subscription_payments": [
+      990,
+      4077,
+      416,
+      424
+    ],
+    "property_owners": [
+      1496,
+      3164,
+      416,
+      269
+    ],
+    "properties": [
+      1962,
+      3164,
+      416,
+      384
+    ],
+    "property_ownerships": [
+      2428,
+      3164,
+      416,
+      334
+    ],
+    "property_access_grants": [
+      1496,
+      3608,
+      416,
+      374
+    ],
+    "unit_types": [
+      1962,
+      3608,
+      416,
+      279
+    ],
+    "units": [
+      2428,
+      3608,
+      416,
+      374
+    ],
+    "unit_rates": [
+      1496,
+      4042,
+      416,
+      359
+    ],
+    "property_payout_routes": [
+      1962,
+      4042,
+      416,
+      454
+    ],
+    "property_owner_memberships": [
+      2428,
+      4042,
+      416,
+      374
+    ],
+    "management_agreements": [
+      1496,
+      4556,
+      416,
+      489
+    ],
+    "management_agreement_events": [
+      1962,
+      4556,
+      416,
+      309
+    ],
+    "tenant_profiles": [
+      2934,
+      3164,
+      416,
+      319
+    ],
+    "leases": [
+      3400,
+      3164,
+      416,
+      489
+    ],
+    "lease_parties": [
+      3866,
+      3164,
+      416,
+      384
+    ],
+    "lease_terms": [
+      2934,
+      3713,
+      416,
+      549
+    ],
+    "unit_assignments": [
+      3400,
+      3713,
+      416,
+      399
+    ],
+    "lease_invitations": [
+      3866,
+      3713,
+      416,
+      359
+    ],
+    "installment_plans": [
+      2934,
+      4322,
+      416,
+      479
+    ],
+    "installment_milestones": [
+      3400,
+      4322,
+      416,
+      359
+    ],
+    "unit_transfers": [
+      3866,
+      4322,
+      416,
+      624
+    ],
+    "transfer_quotes": [
+      2934,
+      5006,
+      416,
+      464
+    ],
+    "transfer_quote_lines": [
+      3400,
+      5006,
+      416,
+      384
+    ],
+    "lease_closeouts": [
+      3866,
+      5006,
+      416,
+      519
+    ],
+    "billing_runs": [
+      58,
+      5665,
+      416,
+      329
+    ],
+    "invoices": [
+      524,
+      5665,
+      416,
+      569
+    ],
+    "invoice_lines": [
+      990,
+      5665,
+      416,
+      434
+    ],
+    "payment_obligations": [
+      58,
+      6294,
+      416,
+      464
+    ],
+    "credit_notes": [
+      524,
+      6294,
+      416,
+      349
+    ],
+    "obligation_adjustments": [
+      990,
+      6294,
+      416,
+      389
+    ],
+    "provider_accounts": [
+      1496,
+      5665,
+      416,
+      384
+    ],
+    "payout_accounts": [
+      1962,
+      5665,
+      416,
+      384
+    ],
+    "collection_references": [
+      2428,
+      5665,
+      416,
+      439
+    ],
+    "payment_intents": [
+      1496,
+      6164,
+      416,
+      689
+    ],
+    "provider_webhook_events": [
+      1962,
+      6164,
+      416,
+      484
+    ],
+    "payments": [
+      2428,
+      6164,
+      416,
+      674
+    ],
+    "payment_matching_events": [
+      1496,
+      6913,
+      416,
+      484
+    ],
+    "payment_allocations": [
+      1962,
+      6913,
+      416,
+      454
+    ],
+    "payment_reversals": [
+      2428,
+      6913,
+      416,
+      349
+    ],
+    "receipts": [
+      1496,
+      7457,
+      416,
+      429
+    ],
+    "settlements": [
+      1962,
+      7457,
+      416,
+      489
+    ],
+    "settlement_items": [
+      2428,
+      7457,
+      416,
+      439
+    ],
+    "payout_account_verifications": [
+      1496,
+      8006,
+      416,
+      359
+    ],
+    "collection_blocks": [
+      1962,
+      8006,
+      416,
+      399
+    ],
+    "payment_intent_targets": [
+      2428,
+      8006,
+      416,
+      299
+    ],
+    "ledger_accounts": [
+      2934,
+      5665,
+      416,
+      399
+    ],
+    "journal_entries": [
+      3400,
+      5665,
+      416,
+      649
+    ],
+    "journal_postings": [
+      3866,
+      5665,
+      416,
+      374
+    ],
+    "deposit_accounts": [
+      2934,
+      6374,
+      416,
+      389
+    ],
+    "refunds": [
+      3400,
+      6374,
+      416,
+      529
+    ],
+    "deposit_movements": [
+      3866,
+      6374,
+      416,
+      494
+    ],
+    "tenant_verifications": [
+      58,
+      8545,
+      416,
+      424
+    ],
+    "score_policy_versions": [
+      524,
+      8545,
+      416,
+      594
+    ],
+    "score_rules": [
+      990,
+      8545,
+      416,
+      279
+    ],
+    "credit_market_rules": [
+      58,
+      9199,
+      416,
+      269
+    ],
+    "credit_accounts": [
+      524,
+      9199,
+      416,
+      309
+    ],
+    "credit_cycles": [
+      990,
+      9199,
+      416,
+      524
+    ],
+    "credit_cycle_inputs": [
+      58,
+      9783,
+      416,
+      664
+    ],
+    "credit_input_payments": [
+      524,
+      9783,
+      416,
+      349
+    ],
+    "credit_recalculation_runs": [
+      990,
+      9783,
+      416,
+      384
+    ],
+    "credit_score_events": [
+      58,
+      10507,
+      416,
+      449
+    ],
+    "score_snapshots": [
+      524,
+      10507,
+      416,
+      449
+    ],
+    "credit_disputes": [
+      990,
+      10507,
+      416,
+      454
+    ],
+    "credit_risk_flags": [
+      58,
+      11021,
+      416,
+      414
+    ],
+    "credit_cycle_exclusions": [
+      524,
+      11021,
+      416,
+      259
+    ],
+    "tenant_consents": [
+      1496,
+      8545,
+      416,
+      449
+    ],
+    "credit_reports": [
+      1962,
+      8545,
+      416,
+      374
+    ],
+    "report_share_grants": [
+      2428,
+      8545,
+      416,
+      374
+    ],
+    "report_access_logs": [
+      1496,
+      9054,
+      416,
+      334
+    ],
+    "document_access_grants": [
+      1962,
+      9054,
+      416,
+      414
+    ],
+    "report_recipients": [
+      2428,
+      9054,
+      416,
+      319
+    ],
+    "credit_review_cases": [
+      1496,
+      9528,
+      416,
+      399
+    ],
+    "credit_review_access_grants": [
+      1962,
+      9528,
+      416,
+      424
+    ],
+    "credit_review_access_logs": [
+      2428,
+      9528,
+      416,
+      334
+    ],
+    "payment_disputes": [
+      2934,
+      8545,
+      416,
+      494
+    ],
+    "verified_payment_date_corrections": [
+      3400,
+      8545,
+      416,
+      364
+    ],
+    "maintenance_requests": [
+      3866,
+      8545,
+      416,
+      449
+    ],
+    "maintenance_updates": [
+      2934,
+      9099,
+      416,
+      299
+    ],
+    "notification_templates": [
+      3400,
+      9099,
+      416,
+      264
+    ],
+    "notifications": [
+      3866,
+      9099,
+      416,
+      479
+    ],
+    "notification_attempts": [
+      2934,
+      9638,
+      416,
+      319
+    ],
+    "organization_audit_logs": [
+      3400,
+      9638,
+      416,
+      384
+    ],
+    "outbox_events": [
+      3866,
+      9638,
+      416,
+      404
+    ],
+    "idempotency_keys": [
+      2934,
+      10102,
+      416,
+      384
+    ],
+    "referrals": [
+      3400,
+      10102,
+      416,
+      294
+    ],
+    "referral_rewards": [
+      3866,
+      10102,
+      416,
+      359
+    ]
+  },
+  "modules": {
+    "01_identity": [
+      38,
+      170,
+      1388,
+      1392
+    ],
+    "02_platform": [
+      1476,
+      170,
+      1388,
+      1312
+    ],
+    "03_workspaces": [
+      2914,
+      170,
+      1388,
+      2879
+    ],
+    "04_saas": [
+      38,
+      3099,
+      1388,
+      1427
+    ],
+    "05_properties": [
+      1476,
+      3099,
+      1388,
+      1971
+    ],
+    "06_tenancies": [
+      2914,
+      3099,
+      1388,
+      2451
+    ],
+    "07_billing": [
+      38,
+      5600,
+      1388,
+      1183
+    ],
+    "08_payments": [
+      1476,
+      5600,
+      1388,
+      2830
+    ],
+    "09_accounting": [
+      2914,
+      5600,
+      1388,
+      1328
+    ],
+    "10_credit": [
+      38,
+      8480,
+      1388,
+      2980
+    ],
+    "11_reports": [
+      1476,
+      8480,
+      1388,
+      1497
+    ],
+    "12_operations": [
+      2914,
+      8480,
+      1388,
+      2031
+    ]
+  },
+  "atlas_pages": [
+    {
+      "page": 2,
+      "module": "01_identity",
+      "tables": [
+        "countries",
+        "currencies",
+        "users",
+        "tenant_identities",
+        "documents",
+        "payment_providers"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 3,
+      "module": "01_identity",
+      "tables": [
+        "market_payment_capabilities"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 4,
+      "module": "02_platform",
+      "tables": [
+        "platform_roles",
+        "platform_admins",
+        "platform_admin_role_assignments",
+        "platform_audit_logs",
+        "support_tickets",
+        "support_messages"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 5,
+      "module": "02_platform",
+      "tables": [
+        "support_access_sessions",
+        "platform_role_permissions"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 6,
+      "module": "03_workspaces",
+      "tables": [
+        "organizations",
+        "organization_settings",
+        "organization_memberships",
+        "permissions",
+        "organization_roles",
+        "role_permissions"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 7,
+      "module": "03_workspaces",
+      "tables": [
+        "membership_roles",
+        "organization_invitations",
+        "organization_status_history",
+        "organization_deletion_requests",
+        "organization_invitation_properties",
+        "verification_applications"
+      ],
+      "scale": 1.401390375975287
+    },
+    {
+      "page": 8,
+      "module": "03_workspaces",
+      "tables": [
+        "verification_evidence_revisions",
+        "verification_evidence_documents",
+        "verification_checks",
+        "verification_decisions",
+        "verification_application_events"
+      ],
+      "scale": 1.6671339070232323
+    },
+    {
+      "page": 9,
+      "module": "04_saas",
+      "tables": [
+        "plans",
+        "plan_entitlements",
+        "plan_prices",
+        "organization_subscriptions",
+        "subscription_events",
+        "subscription_usage"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 10,
+      "module": "04_saas",
+      "tables": [
+        "subscription_invoices",
+        "subscription_invoice_lines",
+        "subscription_payments"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 11,
+      "module": "05_properties",
+      "tables": [
+        "property_owners",
+        "properties",
+        "property_ownerships",
+        "property_access_grants",
+        "unit_types",
+        "units"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 12,
+      "module": "05_properties",
+      "tables": [
+        "unit_rates",
+        "property_payout_routes",
+        "property_owner_memberships",
+        "management_agreements",
+        "management_agreement_events"
+      ],
+      "scale": 1.5699249328527816
+    },
+    {
+      "page": 13,
+      "module": "06_tenancies",
+      "tables": [
+        "tenant_profiles",
+        "leases",
+        "lease_parties",
+        "lease_terms",
+        "unit_assignments",
+        "lease_invitations"
+      ],
+      "scale": 1.3833892150764395
+    },
+    {
+      "page": 14,
+      "module": "06_tenancies",
+      "tables": [
+        "installment_plans",
+        "installment_milestones",
+        "unit_transfers",
+        "transfer_quotes",
+        "transfer_quote_lines",
+        "lease_closeouts"
+      ],
+      "scale": 1.2364735980907096
+    },
+    {
+      "page": 15,
+      "module": "07_billing",
+      "tables": [
+        "billing_runs",
+        "invoices",
+        "invoice_lines",
+        "payment_obligations",
+        "credit_notes",
+        "obligation_adjustments"
+      ],
+      "scale": 1.3968463086083114
+    },
+    {
+      "page": 16,
+      "module": "08_payments",
+      "tables": [
+        "provider_accounts",
+        "payout_accounts",
+        "collection_references",
+        "payment_intents",
+        "provider_webhook_events",
+        "payments"
+      ],
+      "scale": 1.1536888097879037
+    },
+    {
+      "page": 17,
+      "module": "08_payments",
+      "tables": [
+        "payment_matching_events",
+        "payment_allocations",
+        "payment_reversals",
+        "receipts",
+        "settlements",
+        "settlement_items"
+      ],
+      "scale": 1.4152017134520474
+    },
+    {
+      "page": 18,
+      "module": "08_payments",
+      "tables": [
+        "payout_account_verifications",
+        "collection_blocks",
+        "payment_intent_targets"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 19,
+      "module": "09_accounting",
+      "tables": [
+        "ledger_accounts",
+        "journal_entries",
+        "journal_postings",
+        "deposit_accounts",
+        "refunds",
+        "deposit_movements"
+      ],
+      "scale": 1.2767854225690671
+    },
+    {
+      "page": 20,
+      "module": "10_credit",
+      "tables": [
+        "tenant_verifications",
+        "score_policy_versions",
+        "score_rules",
+        "credit_market_rules",
+        "credit_accounts",
+        "credit_cycles"
+      ],
+      "scale": 1.4198661884469455
+    },
+    {
+      "page": 21,
+      "module": "10_credit",
+      "tables": [
+        "credit_cycle_inputs",
+        "credit_input_payments",
+        "credit_recalculation_runs",
+        "credit_score_events",
+        "score_snapshots",
+        "credit_disputes"
+      ],
+      "scale": 1.2767854225690671
+    },
+    {
+      "page": 22,
+      "module": "10_credit",
+      "tables": [
+        "credit_risk_flags",
+        "credit_cycle_exclusions"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 23,
+      "module": "11_reports",
+      "tables": [
+        "tenant_consents",
+        "credit_reports",
+        "report_share_grants",
+        "report_access_logs",
+        "document_access_grants",
+        "report_recipients"
+      ],
+      "scale": 1.587278561439953
+    },
+    {
+      "page": 24,
+      "module": "11_reports",
+      "tables": [
+        "credit_review_cases",
+        "credit_review_access_grants",
+        "credit_review_access_logs"
+      ],
+      "scale": 1.7
+    },
+    {
+      "page": 25,
+      "module": "12_operations",
+      "tables": [
+        "payment_disputes",
+        "verified_payment_date_corrections",
+        "maintenance_requests",
+        "maintenance_updates",
+        "notification_templates",
+        "notifications"
+      ],
+      "scale": 1.3968463086083114
+    },
+    {
+      "page": 26,
+      "module": "12_operations",
+      "tables": [
+        "notification_attempts",
+        "organization_audit_logs",
+        "outbox_events",
+        "idempotency_keys",
+        "referrals",
+        "referral_rewards"
+      ],
+      "scale": 1.7
+    }
+  ]
+}

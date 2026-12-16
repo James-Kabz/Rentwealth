@@ -1,0 +1,793 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="2955" viewBox="0 0 1408 2955" role="img"><title>Cashless collections, matching and settlement</title>
+<defs><marker id="ref-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#54738c"/></marker></defs>
+<rect width="1408" height="2955" fill="#f4f7f6"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="38.0" y="58.0" font-size="32" fill="#183c32" font-weight="700" text-anchor="start">Cashless collections, matching and settlement</text>
+<text x="38.0" y="92.0" font-size="16" fill="#546d65" font-weight="400" text-anchor="start">Every column shown. References outside this module remain named on FK rows.</text>
+<text x="38.0" y="123.0" font-size="14" fill="#546d65" font-weight="400" text-anchor="start">PK primary key  ·  FK foreign key → referenced table  ·  UQ unique  ·  ! required  ·  ? nullable  ·  [org+currency] = composite boundary</text>
+
+
+
+
+
+<path data-fk="payout_accounts.provider_account_id" d="M496 345 H471.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="collection_references.provider_account_id" d="M962 345 H704.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+
+<path data-fk="payment_intents.provider_account_id" d="M446 844 H464 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="payment_intents.collection_reference_id" d="M446 964 H704.0 V240 H962" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="payment_intents.retry_of_intent_id" d="M446 1299 H468 V739 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<path data-fk="provider_webhook_events.provider_account_id" d="M496 804 H471.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="payments.provider_account_id" d="M962 844 H704.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<path data-fk="payments.payment_intent_id" d="M962 924 H704.0 V739 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="payments.collection_reference_id" d="M1378 964 H1412 V240 H1378" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<path data-fk="payments.confirmation_event_id" d="M962 1194 H937.0 V739 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="payment_matching_events.payment_id" d="M446 1553 H704.0 V739 H962" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+
+
+
+
+
+<path data-fk="payment_allocations.payment_id" d="M912 1593 H937.0 V739 H962" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="payment_allocations.reverses_allocation_id" d="M912 1763 H942 V1488 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="payment_reversals.payment_id" d="M1378 1593 H1396 V739 H1378" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="payment_reversals.provider_event_id" d="M962 1633 H937.0 V739 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="receipts.payment_id" d="M446 2137 H704.0 V739 H962" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="receipts.supersedes_receipt_id" d="M446 2332 H468 V2032 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="settlements.provider_account_id" d="M496 2137 H471.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="settlements.payout_account_id" d="M912 2177 H926 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="settlement_items.settlement_id" d="M962 2137 H937.0 V2032 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="settlement_items.payment_id" d="M1378 2177 H1412 V739 H1378" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="settlement_items.payment_reversal_id" d="M1378 2242 H1392 V1488 H1378" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<path data-fk="payout_account_verifications.payout_account_id" d="M446 2646 H471.0 V240 H496" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+
+
+
+
+<path data-fk="payment_intent_targets.payment_intent_id" d="M962 2686 H704.0 V739 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<g id="table-provider_accounts"><title>Landlord collection adapter; secret-manager references only.</title>
+<rect x="30" y="175" width="416" height="384" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 175 H438 Q446 175 446 183 V215 H30 V183 Q30 175 38 175" fill="#865020"/>
+<text x="42.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">provider_accounts</text>
+<text data-column="provider_accounts.id" x="42.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="249" x2="436" y2="249" stroke="#edf1ef"/>
+<text data-column="provider_accounts.organization_id" x="42.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="289" x2="436" y2="289" stroke="#edf1ef"/>
+<text data-column="provider_accounts.provider_id" x="42.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK provider_id</text>
+<text x="434.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_providers</text>
+<line x1="40" y1="329" x2="436" y2="329" stroke="#edf1ef"/>
+<text data-column="provider_accounts.provider_account_reference" x="42.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_account_reference</text>
+<text x="434.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="354" x2="436" y2="354" stroke="#edf1ef"/>
+<text data-column="provider_accounts.country_code" x="42.0" y="370.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK country_code</text>
+<text x="434.0" y="370.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(2) !</text>
+<text x="60.0" y="385.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ countries</text>
+<line x1="40" y1="394" x2="436" y2="394" stroke="#edf1ef"/>
+<text data-column="provider_accounts.credentials_secret_ref" x="42.0" y="410.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">credentials_secret_ref</text>
+<text x="434.0" y="410.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="419" x2="436" y2="419" stroke="#edf1ef"/>
+<text data-column="provider_accounts.webhook_secret_ref" x="42.0" y="435.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">webhook_secret_ref</text>
+<text x="434.0" y="435.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="444" x2="436" y2="444" stroke="#edf1ef"/>
+<text data-column="provider_accounts.status" x="42.0" y="460.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="460.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="469" x2="436" y2="469" stroke="#edf1ef"/>
+<text data-column="provider_accounts.verified_at" x="42.0" y="485.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">verified_at</text>
+<text x="434.0" y="485.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="494" x2="436" y2="494" stroke="#edf1ef"/>
+<text data-column="provider_accounts.created_at" x="42.0" y="510.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="510.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="519" x2="436" y2="519" stroke="#edf1ef"/>
+<text data-column="provider_accounts.updated_at" x="42.0" y="535.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="535.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="544" x2="436" y2="544" stroke="#edf1ef"/>
+</g>
+<g id="table-payout_accounts"><title>Verified destination; account/token details are encrypted, not raw bank credentials.</title>
+<rect x="496" y="175" width="416" height="384" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 175 H904 Q912 175 912 183 V215 H496 V183 Q496 175 504 175" fill="#865020"/>
+<text x="508.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">payout_accounts</text>
+<text data-column="payout_accounts.id" x="508.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="249" x2="902" y2="249" stroke="#edf1ef"/>
+<text data-column="payout_accounts.organization_id" x="508.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="289" x2="902" y2="289" stroke="#edf1ef"/>
+<text data-column="payout_accounts.currency_code" x="508.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="329" x2="902" y2="329" stroke="#edf1ef"/>
+<text data-column="payout_accounts.provider_account_id" x="508.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK provider_account_id</text>
+<text x="900.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="360.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ provider_accounts [org]</text>
+<line x1="506" y1="369" x2="902" y2="369" stroke="#edf1ef"/>
+<text data-column="payout_accounts.destination_type" x="508.0" y="385.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">destination_type</text>
+<text x="900.0" y="385.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="394" x2="902" y2="394" stroke="#edf1ef"/>
+<text data-column="payout_accounts.account_token_ciphertext" x="508.0" y="410.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">account_token_ciphertext</text>
+<text x="900.0" y="410.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="419" x2="902" y2="419" stroke="#edf1ef"/>
+<text data-column="payout_accounts.display_last_four" x="508.0" y="435.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">display_last_four</text>
+<text x="900.0" y="435.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">varchar(4) ?</text>
+<line x1="506" y1="444" x2="902" y2="444" stroke="#edf1ef"/>
+<text data-column="payout_accounts.status" x="508.0" y="460.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="900.0" y="460.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="469" x2="902" y2="469" stroke="#edf1ef"/>
+<text data-column="payout_accounts.verified_at" x="508.0" y="485.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">verified_at</text>
+<text x="900.0" y="485.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="494" x2="902" y2="494" stroke="#edf1ef"/>
+<text data-column="payout_accounts.created_at" x="508.0" y="510.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="510.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="519" x2="902" y2="519" stroke="#edf1ef"/>
+<text data-column="payout_accounts.updated_at" x="508.0" y="535.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="535.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="544" x2="902" y2="544" stroke="#edf1ef"/>
+</g>
+<g id="table-collection_references"><title>Permanent reference per lease assignment and tenant; never reassign old references.</title>
+<rect x="962" y="175" width="416" height="439" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 175 H1370 Q1378 175 1378 183 V215 H962 V183 Q962 175 970 175" fill="#865020"/>
+<text x="974.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">collection_references</text>
+<text data-column="collection_references.id" x="974.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="249" x2="1368" y2="249" stroke="#edf1ef"/>
+<text data-column="collection_references.organization_id" x="974.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="289" x2="1368" y2="289" stroke="#edf1ef"/>
+<text data-column="collection_references.currency_code" x="974.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="329" x2="1368" y2="329" stroke="#edf1ef"/>
+<text data-column="collection_references.provider_account_id" x="974.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK provider_account_id</text>
+<text x="1366.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="360.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ provider_accounts [org]</text>
+<line x1="972" y1="369" x2="1368" y2="369" stroke="#edf1ef"/>
+<text data-column="collection_references.unit_assignment_id" x="974.0" y="385.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK unit_assignment_id</text>
+<text x="1366.0" y="385.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="400.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_assignments [org+currency]</text>
+<line x1="972" y1="409" x2="1368" y2="409" stroke="#edf1ef"/>
+<text data-column="collection_references.tenant_profile_id" x="974.0" y="425.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="1366.0" y="425.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="440.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="972" y1="449" x2="1368" y2="449" stroke="#edf1ef"/>
+<text data-column="collection_references.reference" x="974.0" y="465.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reference</text>
+<text x="1366.0" y="465.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="474" x2="1368" y2="474" stroke="#edf1ef"/>
+<text data-column="collection_references.channel" x="974.0" y="490.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">channel</text>
+<text x="1366.0" y="490.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="499" x2="1368" y2="499" stroke="#edf1ef"/>
+<text data-column="collection_references.active_from" x="974.0" y="515.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">active_from</text>
+<text x="1366.0" y="515.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="524" x2="1368" y2="524" stroke="#edf1ef"/>
+<text data-column="collection_references.retired_at" x="974.0" y="540.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">retired_at</text>
+<text x="1366.0" y="540.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="549" x2="1368" y2="549" stroke="#edf1ef"/>
+<text data-column="collection_references.created_at" x="974.0" y="565.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="565.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="574" x2="1368" y2="574" stroke="#edf1ef"/>
+<text data-column="collection_references.updated_at" x="974.0" y="590.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="590.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="599" x2="1368" y2="599" stroke="#edf1ef"/>
+</g>
+<g id="table-payment_intents"><title>Idempotent initiated collection; not evidence that money arrived.</title>
+<rect x="30" y="674" width="416" height="689" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 674 H438 Q446 674 446 682 V714 H30 V682 Q30 674 38 674" fill="#865020"/>
+<text x="42.0" y="699.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">payment_intents</text>
+<text data-column="payment_intents.id" x="42.0" y="739.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="739.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="748" x2="436" y2="748" stroke="#edf1ef"/>
+<text data-column="payment_intents.organization_id" x="42.0" y="764.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="764.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="779.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="788" x2="436" y2="788" stroke="#edf1ef"/>
+<text data-column="payment_intents.currency_code" x="42.0" y="804.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="434.0" y="804.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="60.0" y="819.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="40" y1="828" x2="436" y2="828" stroke="#edf1ef"/>
+<text data-column="payment_intents.provider_account_id" x="42.0" y="844.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK provider_account_id</text>
+<text x="434.0" y="844.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="859.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ provider_accounts [org]</text>
+<line x1="40" y1="868" x2="436" y2="868" stroke="#edf1ef"/>
+<text data-column="payment_intents.tenant_profile_id" x="42.0" y="884.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="434.0" y="884.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="899.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="40" y1="908" x2="436" y2="908" stroke="#edf1ef"/>
+<text data-column="payment_intents.invoice_id" x="42.0" y="924.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK invoice_id</text>
+<text x="434.0" y="924.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="939.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ invoices [org+currency]</text>
+<line x1="40" y1="948" x2="436" y2="948" stroke="#edf1ef"/>
+<text data-column="payment_intents.collection_reference_id" x="42.0" y="964.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK collection_reference_id</text>
+<text x="434.0" y="964.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="979.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ collection_references [org+currency]</text>
+<line x1="40" y1="988" x2="436" y2="988" stroke="#edf1ef"/>
+<text data-column="payment_intents.amount_minor" x="42.0" y="1004.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="434.0" y="1004.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="40" y1="1013" x2="436" y2="1013" stroke="#edf1ef"/>
+<text data-column="payment_intents.idempotency_key" x="42.0" y="1029.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">idempotency_key</text>
+<text x="434.0" y="1029.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1038" x2="436" y2="1038" stroke="#edf1ef"/>
+<text data-column="payment_intents.provider_reference" x="42.0" y="1054.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_reference</text>
+<text x="434.0" y="1054.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text ?</text>
+<line x1="40" y1="1063" x2="436" y2="1063" stroke="#edf1ef"/>
+<text data-column="payment_intents.channel" x="42.0" y="1079.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">channel</text>
+<text x="434.0" y="1079.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1088" x2="436" y2="1088" stroke="#edf1ef"/>
+<text data-column="payment_intents.status" x="42.0" y="1104.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="1104.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1113" x2="436" y2="1113" stroke="#edf1ef"/>
+<text data-column="payment_intents.expires_at" x="42.0" y="1129.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">expires_at</text>
+<text x="434.0" y="1129.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="1138" x2="436" y2="1138" stroke="#edf1ef"/>
+<text data-column="payment_intents.created_at" x="42.0" y="1154.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="1154.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1163" x2="436" y2="1163" stroke="#edf1ef"/>
+<text data-column="payment_intents.property_id" x="42.0" y="1179.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK property_id</text>
+<text x="434.0" y="1179.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1194.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ properties [org+currency]</text>
+<line x1="40" y1="1203" x2="436" y2="1203" stroke="#edf1ef"/>
+<text data-column="payment_intents.market_payment_capability_id" x="42.0" y="1219.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK market_payment_capability_id</text>
+<text x="434.0" y="1219.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1234.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ market_payment_capabilities</text>
+<line x1="40" y1="1243" x2="436" y2="1243" stroke="#edf1ef"/>
+<text data-column="payment_intents.payout_route_id" x="42.0" y="1259.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payout_route_id</text>
+<text x="434.0" y="1259.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1274.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ property_payout_routes [org+currency]</text>
+<line x1="40" y1="1283" x2="436" y2="1283" stroke="#edf1ef"/>
+<text data-column="payment_intents.retry_of_intent_id" x="42.0" y="1299.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK retry_of_intent_id</text>
+<text x="434.0" y="1299.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="1314.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_intents [org+currency]</text>
+<line x1="40" y1="1323" x2="436" y2="1323" stroke="#edf1ef"/>
+<text data-column="payment_intents.updated_at" x="42.0" y="1339.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="1339.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1348" x2="436" y2="1348" stroke="#edf1ef"/>
+</g>
+<g id="table-provider_webhook_events"><title>Verified provider inbox with duplicate guard and immutable evidence hash.</title>
+<rect x="496" y="674" width="416" height="484" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 674 H904 Q912 674 912 682 V714 H496 V682 Q496 674 504 674" fill="#865020"/>
+<text x="508.0" y="699.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">provider_webhook_events</text>
+<text data-column="provider_webhook_events.id" x="508.0" y="739.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="739.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="748" x2="902" y2="748" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.organization_id" x="508.0" y="764.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="764.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="779.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="788" x2="902" y2="788" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.provider_account_id" x="508.0" y="804.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK provider_account_id</text>
+<text x="900.0" y="804.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="819.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ provider_accounts [org]</text>
+<line x1="506" y1="828" x2="902" y2="828" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.provider_event_key" x="508.0" y="844.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_event_key</text>
+<text x="900.0" y="844.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="853" x2="902" y2="853" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.event_type" x="508.0" y="869.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">event_type</text>
+<text x="900.0" y="869.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="878" x2="902" y2="878" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.provider_reference" x="508.0" y="894.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_reference</text>
+<text x="900.0" y="894.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text ?</text>
+<line x1="506" y1="903" x2="902" y2="903" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.payload_sha256" x="508.0" y="919.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">payload_sha256</text>
+<text x="900.0" y="919.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(64) !</text>
+<line x1="506" y1="928" x2="902" y2="928" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.payload_document_id" x="508.0" y="944.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payload_document_id</text>
+<text x="900.0" y="944.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="959.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ documents</text>
+<line x1="506" y1="968" x2="902" y2="968" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.signature_verified_at" x="508.0" y="984.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">signature_verified_at</text>
+<text x="900.0" y="984.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="993" x2="902" y2="993" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.received_at" x="508.0" y="1009.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">received_at</text>
+<text x="900.0" y="1009.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1018" x2="902" y2="1018" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.processed_at" x="508.0" y="1034.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">processed_at</text>
+<text x="900.0" y="1034.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="1043" x2="902" y2="1043" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.processing_status" x="508.0" y="1059.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">processing_status</text>
+<text x="900.0" y="1059.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1068" x2="902" y2="1068" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.last_error_code" x="508.0" y="1084.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">last_error_code</text>
+<text x="900.0" y="1084.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text ?</text>
+<line x1="506" y1="1093" x2="902" y2="1093" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.created_at" x="508.0" y="1109.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="1109.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1118" x2="902" y2="1118" stroke="#edf1ef"/>
+<text data-column="provider_webhook_events.updated_at" x="508.0" y="1134.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="1134.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1143" x2="902" y2="1143" stroke="#edf1ef"/>
+</g>
+<g id="table-payments"><title>Observed cash movement; unmatched third-party payments may have no tenant until verified matching.</title>
+<rect x="962" y="674" width="416" height="674" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 674 H1370 Q1378 674 1378 682 V714 H962 V682 Q962 674 970 674" fill="#865020"/>
+<text x="974.0" y="699.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">payments</text>
+<text data-column="payments.id" x="974.0" y="739.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="739.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="748" x2="1368" y2="748" stroke="#edf1ef"/>
+<text data-column="payments.organization_id" x="974.0" y="764.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="764.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="779.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="788" x2="1368" y2="788" stroke="#edf1ef"/>
+<text data-column="payments.currency_code" x="974.0" y="804.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="804.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="819.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="828" x2="1368" y2="828" stroke="#edf1ef"/>
+<text data-column="payments.provider_account_id" x="974.0" y="844.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK provider_account_id</text>
+<text x="1366.0" y="844.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="859.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ provider_accounts [org]</text>
+<line x1="972" y1="868" x2="1368" y2="868" stroke="#edf1ef"/>
+<text data-column="payments.property_id" x="974.0" y="884.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK property_id</text>
+<text x="1366.0" y="884.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="899.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ properties [org+currency]</text>
+<line x1="972" y1="908" x2="1368" y2="908" stroke="#edf1ef"/>
+<text data-column="payments.payment_intent_id" x="974.0" y="924.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_intent_id</text>
+<text x="1366.0" y="924.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="939.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_intents [org+currency]</text>
+<line x1="972" y1="948" x2="1368" y2="948" stroke="#edf1ef"/>
+<text data-column="payments.collection_reference_id" x="974.0" y="964.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK collection_reference_id</text>
+<text x="1366.0" y="964.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="979.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ collection_references [org+currency]</text>
+<line x1="972" y1="988" x2="1368" y2="988" stroke="#edf1ef"/>
+<text data-column="payments.tenant_profile_id" x="974.0" y="1004.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="1366.0" y="1004.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1019.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="972" y1="1028" x2="1368" y2="1028" stroke="#edf1ef"/>
+<text data-column="payments.provider_reference" x="974.0" y="1044.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_reference</text>
+<text x="1366.0" y="1044.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1053" x2="1368" y2="1053" stroke="#edf1ef"/>
+<text data-column="payments.amount_minor" x="974.0" y="1069.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="1366.0" y="1069.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="1078" x2="1368" y2="1078" stroke="#edf1ef"/>
+<text data-column="payments.status" x="974.0" y="1094.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="1366.0" y="1094.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1103" x2="1368" y2="1103" stroke="#edf1ef"/>
+<text data-column="payments.funding_source" x="974.0" y="1119.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">funding_source</text>
+<text x="1366.0" y="1119.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1128" x2="1368" y2="1128" stroke="#edf1ef"/>
+<text data-column="payments.provider_paid_at" x="974.0" y="1144.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_paid_at</text>
+<text x="1366.0" y="1144.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="1153" x2="1368" y2="1153" stroke="#edf1ef"/>
+<text data-column="payments.verified_at" x="974.0" y="1169.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">verified_at</text>
+<text x="1366.0" y="1169.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="1178" x2="1368" y2="1178" stroke="#edf1ef"/>
+<text data-column="payments.confirmation_event_id" x="974.0" y="1194.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK confirmation_event_id</text>
+<text x="1366.0" y="1194.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1209.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ provider_webhook_events [org]</text>
+<line x1="972" y1="1218" x2="1368" y2="1218" stroke="#edf1ef"/>
+<text data-column="payments.matched_by_membership_id" x="974.0" y="1234.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK matched_by_membership_id</text>
+<text x="1366.0" y="1234.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1249.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="972" y1="1258" x2="1368" y2="1258" stroke="#edf1ef"/>
+<text data-column="payments.match_reason" x="974.0" y="1274.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">match_reason</text>
+<text x="1366.0" y="1274.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text ?</text>
+<line x1="972" y1="1283" x2="1368" y2="1283" stroke="#edf1ef"/>
+<text data-column="payments.created_at" x="974.0" y="1299.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="1299.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1308" x2="1368" y2="1308" stroke="#edf1ef"/>
+<text data-column="payments.updated_at" x="974.0" y="1324.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="1324.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1333" x2="1368" y2="1333" stroke="#edf1ef"/>
+</g>
+<g id="table-payment_matching_events"><title>Immutable matching/reassignment audit for bad references and family/employer payers.</title>
+<rect x="30" y="1423" width="416" height="484" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 1423 H438 Q446 1423 446 1431 V1463 H30 V1431 Q30 1423 38 1423" fill="#865020"/>
+<text x="42.0" y="1448.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">payment_matching_events</text>
+<text data-column="payment_matching_events.id" x="42.0" y="1488.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="1488.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="1497" x2="436" y2="1497" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.organization_id" x="42.0" y="1513.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="1513.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1528.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="1537" x2="436" y2="1537" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.payment_id" x="42.0" y="1553.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_id</text>
+<text x="434.0" y="1553.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1568.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payments [org]</text>
+<line x1="40" y1="1577" x2="436" y2="1577" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.from_property_id" x="42.0" y="1593.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK from_property_id</text>
+<text x="434.0" y="1593.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="1608.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ properties [org]</text>
+<line x1="40" y1="1617" x2="436" y2="1617" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.to_property_id" x="42.0" y="1633.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK to_property_id</text>
+<text x="434.0" y="1633.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1648.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ properties [org]</text>
+<line x1="40" y1="1657" x2="436" y2="1657" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.from_tenant_profile_id" x="42.0" y="1673.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK from_tenant_profile_id</text>
+<text x="434.0" y="1673.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="1688.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="40" y1="1697" x2="436" y2="1697" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.to_tenant_profile_id" x="42.0" y="1713.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK to_tenant_profile_id</text>
+<text x="434.0" y="1713.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1728.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="40" y1="1737" x2="436" y2="1737" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.actor_membership_id" x="42.0" y="1753.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK actor_membership_id</text>
+<text x="434.0" y="1753.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1768.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="40" y1="1777" x2="436" y2="1777" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.evidence_document_id" x="42.0" y="1793.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK evidence_document_id</text>
+<text x="434.0" y="1793.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="1808.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ documents</text>
+<line x1="40" y1="1817" x2="436" y2="1817" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.reason" x="42.0" y="1833.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason</text>
+<text x="434.0" y="1833.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1842" x2="436" y2="1842" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.matched_at" x="42.0" y="1858.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">matched_at</text>
+<text x="434.0" y="1858.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1867" x2="436" y2="1867" stroke="#edf1ef"/>
+<text data-column="payment_matching_events.created_at" x="42.0" y="1883.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="1883.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1892" x2="436" y2="1892" stroke="#edf1ef"/>
+</g>
+<g id="table-payment_allocations"><title>Append-only apply/release entries; no payment or obligation can be overallocated.</title>
+<rect x="496" y="1423" width="416" height="454" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 1423 H904 Q912 1423 912 1431 V1463 H496 V1431 Q496 1423 504 1423" fill="#865020"/>
+<text x="508.0" y="1448.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">payment_allocations</text>
+<text data-column="payment_allocations.id" x="508.0" y="1488.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="1488.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="1497" x2="902" y2="1497" stroke="#edf1ef"/>
+<text data-column="payment_allocations.organization_id" x="508.0" y="1513.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="1513.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1528.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="1537" x2="902" y2="1537" stroke="#edf1ef"/>
+<text data-column="payment_allocations.currency_code" x="508.0" y="1553.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="1553.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="1568.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="1577" x2="902" y2="1577" stroke="#edf1ef"/>
+<text data-column="payment_allocations.payment_id" x="508.0" y="1593.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_id</text>
+<text x="900.0" y="1593.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1608.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payments [org+currency]</text>
+<line x1="506" y1="1617" x2="902" y2="1617" stroke="#edf1ef"/>
+<text data-column="payment_allocations.payment_obligation_id" x="508.0" y="1633.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_obligation_id</text>
+<text x="900.0" y="1633.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1648.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_obligations [org+currency]</text>
+<line x1="506" y1="1657" x2="902" y2="1657" stroke="#edf1ef"/>
+<text data-column="payment_allocations.unit_transfer_id" x="508.0" y="1673.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK unit_transfer_id</text>
+<text x="900.0" y="1673.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="1688.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_transfers [org+currency]</text>
+<line x1="506" y1="1697" x2="902" y2="1697" stroke="#edf1ef"/>
+<text data-column="payment_allocations.entry_type" x="508.0" y="1713.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">entry_type</text>
+<text x="900.0" y="1713.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1722" x2="902" y2="1722" stroke="#edf1ef"/>
+<text data-column="payment_allocations.amount_minor" x="508.0" y="1738.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="900.0" y="1738.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="506" y1="1747" x2="902" y2="1747" stroke="#edf1ef"/>
+<text data-column="payment_allocations.reverses_allocation_id" x="508.0" y="1763.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK reverses_allocation_id</text>
+<text x="900.0" y="1763.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="1778.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_allocations [org+currency]</text>
+<line x1="506" y1="1787" x2="902" y2="1787" stroke="#edf1ef"/>
+<text data-column="payment_allocations.allocation_key" x="508.0" y="1803.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">allocation_key</text>
+<text x="900.0" y="1803.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1812" x2="902" y2="1812" stroke="#edf1ef"/>
+<text data-column="payment_allocations.effective_at" x="508.0" y="1828.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">effective_at</text>
+<text x="900.0" y="1828.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1837" x2="902" y2="1837" stroke="#edf1ef"/>
+<text data-column="payment_allocations.created_at" x="508.0" y="1853.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="1853.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1862" x2="902" y2="1862" stroke="#edf1ef"/>
+</g>
+<g id="table-payment_reversals"><title>Confirmed reversal/chargeback; release affected allocations in the same transaction.</title>
+<rect x="962" y="1423" width="416" height="349" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 1423 H1370 Q1378 1423 1378 1431 V1463 H962 V1431 Q962 1423 970 1423" fill="#865020"/>
+<text x="974.0" y="1448.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">payment_reversals</text>
+<text data-column="payment_reversals.id" x="974.0" y="1488.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="1488.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="1497" x2="1368" y2="1497" stroke="#edf1ef"/>
+<text data-column="payment_reversals.organization_id" x="974.0" y="1513.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="1513.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1528.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="1537" x2="1368" y2="1537" stroke="#edf1ef"/>
+<text data-column="payment_reversals.currency_code" x="974.0" y="1553.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="1553.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="1568.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="1577" x2="1368" y2="1577" stroke="#edf1ef"/>
+<text data-column="payment_reversals.payment_id" x="974.0" y="1593.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_id</text>
+<text x="1366.0" y="1593.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1608.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payments [org+currency]</text>
+<line x1="972" y1="1617" x2="1368" y2="1617" stroke="#edf1ef"/>
+<text data-column="payment_reversals.provider_event_id" x="974.0" y="1633.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK provider_event_id</text>
+<text x="1366.0" y="1633.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1648.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ provider_webhook_events [org]</text>
+<line x1="972" y1="1657" x2="1368" y2="1657" stroke="#edf1ef"/>
+<text data-column="payment_reversals.amount_minor" x="974.0" y="1673.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="1366.0" y="1673.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="1682" x2="1368" y2="1682" stroke="#edf1ef"/>
+<text data-column="payment_reversals.reason" x="974.0" y="1698.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason</text>
+<text x="1366.0" y="1698.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1707" x2="1368" y2="1707" stroke="#edf1ef"/>
+<text data-column="payment_reversals.effective_at" x="974.0" y="1723.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">effective_at</text>
+<text x="1366.0" y="1723.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1732" x2="1368" y2="1732" stroke="#edf1ef"/>
+<text data-column="payment_reversals.created_at" x="974.0" y="1748.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="1748.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1757" x2="1368" y2="1757" stroke="#edf1ef"/>
+</g>
+<g id="table-receipts"><title>Immutable confirmed-payment receipts; correction references supersede rather than overwrite.</title>
+<rect x="30" y="1967" width="416" height="429" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 1967 H438 Q446 1967 446 1975 V2007 H30 V1975 Q30 1967 38 1967" fill="#865020"/>
+<text x="42.0" y="1992.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">receipts</text>
+<text data-column="receipts.id" x="42.0" y="2032.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="2032.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="2041" x2="436" y2="2041" stroke="#edf1ef"/>
+<text data-column="receipts.organization_id" x="42.0" y="2057.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="2057.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="2072.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="2081" x2="436" y2="2081" stroke="#edf1ef"/>
+<text data-column="receipts.currency_code" x="42.0" y="2097.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="434.0" y="2097.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="60.0" y="2112.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="40" y1="2121" x2="436" y2="2121" stroke="#edf1ef"/>
+<text data-column="receipts.payment_id" x="42.0" y="2137.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_id</text>
+<text x="434.0" y="2137.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="2152.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payments [org+currency]</text>
+<line x1="40" y1="2161" x2="436" y2="2161" stroke="#edf1ef"/>
+<text data-column="receipts.tenant_profile_id" x="42.0" y="2177.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="434.0" y="2177.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="2192.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="40" y1="2201" x2="436" y2="2201" stroke="#edf1ef"/>
+<text data-column="receipts.receipt_number" x="42.0" y="2217.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">receipt_number</text>
+<text x="434.0" y="2217.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="2226" x2="436" y2="2226" stroke="#edf1ef"/>
+<text data-column="receipts.amount_minor" x="42.0" y="2242.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="434.0" y="2242.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="40" y1="2251" x2="436" y2="2251" stroke="#edf1ef"/>
+<text data-column="receipts.issued_at" x="42.0" y="2267.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">issued_at</text>
+<text x="434.0" y="2267.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2276" x2="436" y2="2276" stroke="#edf1ef"/>
+<text data-column="receipts.artifact_document_id" x="42.0" y="2292.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK artifact_document_id</text>
+<text x="434.0" y="2292.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="2307.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ documents</text>
+<line x1="40" y1="2316" x2="436" y2="2316" stroke="#edf1ef"/>
+<text data-column="receipts.supersedes_receipt_id" x="42.0" y="2332.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK supersedes_receipt_id</text>
+<text x="434.0" y="2332.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="2347.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ receipts [org]</text>
+<line x1="40" y1="2356" x2="436" y2="2356" stroke="#edf1ef"/>
+<text data-column="receipts.created_at" x="42.0" y="2372.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="2372.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2381" x2="436" y2="2381" stroke="#edf1ef"/>
+</g>
+<g id="table-settlements"><title>Provider payout batch; does not determine the tenant paid date.</title>
+<rect x="496" y="1967" width="416" height="489" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 1967 H904 Q912 1967 912 1975 V2007 H496 V1975 Q496 1967 504 1967" fill="#865020"/>
+<text x="508.0" y="1992.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">settlements</text>
+<text data-column="settlements.id" x="508.0" y="2032.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="2032.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="2041" x2="902" y2="2041" stroke="#edf1ef"/>
+<text data-column="settlements.organization_id" x="508.0" y="2057.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="2057.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="2072.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="2081" x2="902" y2="2081" stroke="#edf1ef"/>
+<text data-column="settlements.currency_code" x="508.0" y="2097.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="2097.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="2112.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="2121" x2="902" y2="2121" stroke="#edf1ef"/>
+<text data-column="settlements.provider_account_id" x="508.0" y="2137.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK provider_account_id</text>
+<text x="900.0" y="2137.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="2152.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ provider_accounts [org]</text>
+<line x1="506" y1="2161" x2="902" y2="2161" stroke="#edf1ef"/>
+<text data-column="settlements.payout_account_id" x="508.0" y="2177.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payout_account_id</text>
+<text x="900.0" y="2177.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="2192.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payout_accounts [org+currency]</text>
+<line x1="506" y1="2201" x2="902" y2="2201" stroke="#edf1ef"/>
+<text data-column="settlements.provider_settlement_reference" x="508.0" y="2217.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_settlement_reference</text>
+<text x="900.0" y="2217.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="2226" x2="902" y2="2226" stroke="#edf1ef"/>
+<text data-column="settlements.gross_minor" x="508.0" y="2242.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">gross_minor</text>
+<text x="900.0" y="2242.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="506" y1="2251" x2="902" y2="2251" stroke="#edf1ef"/>
+<text data-column="settlements.fees_minor" x="508.0" y="2267.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">fees_minor</text>
+<text x="900.0" y="2267.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="506" y1="2276" x2="902" y2="2276" stroke="#edf1ef"/>
+<text data-column="settlements.net_minor" x="508.0" y="2292.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">net_minor</text>
+<text x="900.0" y="2292.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="506" y1="2301" x2="902" y2="2301" stroke="#edf1ef"/>
+<text data-column="settlements.status" x="508.0" y="2317.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="900.0" y="2317.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="2326" x2="902" y2="2326" stroke="#edf1ef"/>
+<text data-column="settlements.paid_at" x="508.0" y="2342.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">paid_at</text>
+<text x="900.0" y="2342.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="2351" x2="902" y2="2351" stroke="#edf1ef"/>
+<text data-column="settlements.reconciled_by_membership_id" x="508.0" y="2367.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK reconciled_by_membership_id</text>
+<text x="900.0" y="2367.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="2382.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="506" y1="2391" x2="902" y2="2391" stroke="#edf1ef"/>
+<text data-column="settlements.created_at" x="508.0" y="2407.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="2407.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="2416" x2="902" y2="2416" stroke="#edf1ef"/>
+<text data-column="settlements.updated_at" x="508.0" y="2432.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="2432.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="2441" x2="902" y2="2441" stroke="#edf1ef"/>
+</g>
+<g id="table-settlement_items"><title>Maps each collection or reversal to payout evidence and disclosed fees.</title>
+<rect x="962" y="1967" width="416" height="439" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 1967 H1370 Q1378 1967 1378 1975 V2007 H962 V1975 Q962 1967 970 1967" fill="#865020"/>
+<text x="974.0" y="1992.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">settlement_items</text>
+<text data-column="settlement_items.id" x="974.0" y="2032.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="2032.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="2041" x2="1368" y2="2041" stroke="#edf1ef"/>
+<text data-column="settlement_items.organization_id" x="974.0" y="2057.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="2057.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="2072.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="2081" x2="1368" y2="2081" stroke="#edf1ef"/>
+<text data-column="settlement_items.currency_code" x="974.0" y="2097.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="2097.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="2112.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="2121" x2="1368" y2="2121" stroke="#edf1ef"/>
+<text data-column="settlement_items.settlement_id" x="974.0" y="2137.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK settlement_id</text>
+<text x="1366.0" y="2137.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="2152.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ settlements [org+currency]</text>
+<line x1="972" y1="2161" x2="1368" y2="2161" stroke="#edf1ef"/>
+<text data-column="settlement_items.payment_id" x="974.0" y="2177.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_id</text>
+<text x="1366.0" y="2177.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="2192.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payments [org+currency]</text>
+<line x1="972" y1="2201" x2="1368" y2="2201" stroke="#edf1ef"/>
+<text data-column="settlement_items.provider_item_reference" x="974.0" y="2217.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_item_reference</text>
+<text x="1366.0" y="2217.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="2226" x2="1368" y2="2226" stroke="#edf1ef"/>
+<text data-column="settlement_items.payment_reversal_id" x="974.0" y="2242.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_reversal_id</text>
+<text x="1366.0" y="2242.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="2257.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_reversals [org+currency]</text>
+<line x1="972" y1="2266" x2="1368" y2="2266" stroke="#edf1ef"/>
+<text data-column="settlement_items.item_kind" x="974.0" y="2282.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">item_kind</text>
+<text x="1366.0" y="2282.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="2291" x2="1368" y2="2291" stroke="#edf1ef"/>
+<text data-column="settlement_items.gross_minor" x="974.0" y="2307.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">gross_minor</text>
+<text x="1366.0" y="2307.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="2316" x2="1368" y2="2316" stroke="#edf1ef"/>
+<text data-column="settlement_items.fee_minor" x="974.0" y="2332.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">fee_minor</text>
+<text x="1366.0" y="2332.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="2341" x2="1368" y2="2341" stroke="#edf1ef"/>
+<text data-column="settlement_items.created_at" x="974.0" y="2357.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="2357.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="2366" x2="1368" y2="2366" stroke="#edf1ef"/>
+<text data-column="settlement_items.updated_at" x="974.0" y="2382.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="2382.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="2391" x2="1368" y2="2391" stroke="#edf1ef"/>
+</g>
+<g id="table-payout_account_verifications"><title>Independent payout-beneficiary checks; a change creates a new account/version requiring re-verification.</title>
+<rect x="30" y="2516" width="416" height="359" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 2516 H438 Q446 2516 446 2524 V2556 H30 V2524 Q30 2516 38 2516" fill="#865020"/>
+<text x="42.0" y="2541.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">payout_account_verifications</text>
+<text data-column="payout_account_verifications.id" x="42.0" y="2581.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="2581.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="2590" x2="436" y2="2590" stroke="#edf1ef"/>
+<text data-column="payout_account_verifications.organization_id" x="42.0" y="2606.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="2606.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="2621.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="2630" x2="436" y2="2630" stroke="#edf1ef"/>
+<text data-column="payout_account_verifications.payout_account_id" x="42.0" y="2646.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payout_account_id</text>
+<text x="434.0" y="2646.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="2661.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payout_accounts [org]</text>
+<line x1="40" y1="2670" x2="436" y2="2670" stroke="#edf1ef"/>
+<text data-column="payout_account_verifications.reviewed_by_admin_id" x="42.0" y="2686.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK reviewed_by_admin_id</text>
+<text x="434.0" y="2686.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="2701.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ platform_admins</text>
+<line x1="40" y1="2710" x2="436" y2="2710" stroke="#edf1ef"/>
+<text data-column="payout_account_verifications.beneficiary_digest" x="42.0" y="2726.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">beneficiary_digest</text>
+<text x="434.0" y="2726.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(64) !</text>
+<line x1="40" y1="2735" x2="436" y2="2735" stroke="#edf1ef"/>
+<text data-column="payout_account_verifications.provider_reference" x="42.0" y="2751.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_reference</text>
+<text x="434.0" y="2751.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="2760" x2="436" y2="2760" stroke="#edf1ef"/>
+<text data-column="payout_account_verifications.status" x="42.0" y="2776.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="2776.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="2785" x2="436" y2="2785" stroke="#edf1ef"/>
+<text data-column="payout_account_verifications.verified_at" x="42.0" y="2801.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">verified_at</text>
+<text x="434.0" y="2801.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2810" x2="436" y2="2810" stroke="#edf1ef"/>
+<text data-column="payout_account_verifications.expires_at" x="42.0" y="2826.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">expires_at</text>
+<text x="434.0" y="2826.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2835" x2="436" y2="2835" stroke="#edf1ef"/>
+<text data-column="payout_account_verifications.created_at" x="42.0" y="2851.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="2851.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2860" x2="436" y2="2860" stroke="#edf1ef"/>
+</g>
+<g id="table-collection_blocks"><title>Administrative/provider collection pauses. Preserve receipts and prevent tenant score penalties in overlapping periods.</title>
+<rect x="496" y="2516" width="416" height="399" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 2516 H904 Q912 2516 912 2524 V2556 H496 V2524 Q496 2516 504 2516" fill="#865020"/>
+<text x="508.0" y="2541.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">collection_blocks</text>
+<text data-column="collection_blocks.id" x="508.0" y="2581.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="2581.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="2590" x2="902" y2="2590" stroke="#edf1ef"/>
+<text data-column="collection_blocks.organization_id" x="508.0" y="2606.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="2606.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="2621.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="2630" x2="902" y2="2630" stroke="#edf1ef"/>
+<text data-column="collection_blocks.property_id" x="508.0" y="2646.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK property_id</text>
+<text x="900.0" y="2646.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="2661.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ properties [org]</text>
+<line x1="506" y1="2670" x2="902" y2="2670" stroke="#edf1ef"/>
+<text data-column="collection_blocks.reason_code" x="508.0" y="2686.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason_code</text>
+<text x="900.0" y="2686.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="2695" x2="902" y2="2695" stroke="#edf1ef"/>
+<text data-column="collection_blocks.reason" x="508.0" y="2711.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason</text>
+<text x="900.0" y="2711.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="2720" x2="902" y2="2720" stroke="#edf1ef"/>
+<text data-column="collection_blocks.starts_at" x="508.0" y="2736.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">starts_at</text>
+<text x="900.0" y="2736.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="2745" x2="902" y2="2745" stroke="#edf1ef"/>
+<text data-column="collection_blocks.ends_at" x="508.0" y="2761.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">ends_at</text>
+<text x="900.0" y="2761.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="2770" x2="902" y2="2770" stroke="#edf1ef"/>
+<text data-column="collection_blocks.recorded_by_user_id" x="508.0" y="2786.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK recorded_by_user_id</text>
+<text x="900.0" y="2786.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="2801.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="506" y1="2810" x2="902" y2="2810" stroke="#edf1ef"/>
+<text data-column="collection_blocks.source_verification_application_id" x="508.0" y="2826.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK source_verification_application_id</text>
+<text x="900.0" y="2826.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="2841.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ verification_applications [org]</text>
+<line x1="506" y1="2850" x2="902" y2="2850" stroke="#edf1ef"/>
+<text data-column="collection_blocks.created_at" x="508.0" y="2866.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="2866.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="2875" x2="902" y2="2875" stroke="#edf1ef"/>
+<text data-column="collection_blocks.updated_at" x="508.0" y="2891.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="2891.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="2900" x2="902" y2="2900" stroke="#edf1ef"/>
+</g>
+<g id="table-payment_intent_targets"><title>Exact requested portion targets; intentions are not cash and never reduce balances before verified allocation.</title>
+<rect x="962" y="2516" width="416" height="299" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 2516 H1370 Q1378 2516 1378 2524 V2556 H962 V2524 Q962 2516 970 2516" fill="#865020"/>
+<text x="974.0" y="2541.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">payment_intent_targets</text>
+<text data-column="payment_intent_targets.id" x="974.0" y="2581.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="2581.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="2590" x2="1368" y2="2590" stroke="#edf1ef"/>
+<text data-column="payment_intent_targets.organization_id" x="974.0" y="2606.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="2606.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="2621.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="2630" x2="1368" y2="2630" stroke="#edf1ef"/>
+<text data-column="payment_intent_targets.currency_code" x="974.0" y="2646.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="2646.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="2661.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="2670" x2="1368" y2="2670" stroke="#edf1ef"/>
+<text data-column="payment_intent_targets.payment_intent_id" x="974.0" y="2686.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_intent_id</text>
+<text x="1366.0" y="2686.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="2701.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_intents [org+currency]</text>
+<line x1="972" y1="2710" x2="1368" y2="2710" stroke="#edf1ef"/>
+<text data-column="payment_intent_targets.payment_obligation_id" x="974.0" y="2726.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_obligation_id</text>
+<text x="1366.0" y="2726.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="2741.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_obligations [org+currency]</text>
+<line x1="972" y1="2750" x2="1368" y2="2750" stroke="#edf1ef"/>
+<text data-column="payment_intent_targets.amount_minor" x="974.0" y="2766.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="1366.0" y="2766.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="2775" x2="1368" y2="2775" stroke="#edf1ef"/>
+<text data-column="payment_intent_targets.created_at" x="974.0" y="2791.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="2791.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="2800" x2="1368" y2="2800" stroke="#edf1ef"/>
+</g>
+</g></svg>

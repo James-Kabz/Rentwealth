@@ -1,0 +1,40 @@
+{
+  "database": "rentwealth_r3_test",
+  "reference": "rentwealth_design_test",
+  "checks": {
+    "views": {
+      "matches": true,
+      "items": 5
+    },
+    "columns": {
+      "matches": true,
+      "items": 1354
+    },
+    "indexes": {
+      "matches": true,
+      "items": 698
+    },
+    "policies": {
+      "matches": true,
+      "items": 91
+    },
+    "triggers": {
+      "matches": true,
+      "items": 182
+    },
+    "functions": {
+      "matches": true,
+      "items": 49
+    },
+    "constraints": {
+      "matches": true,
+      "items": 1031
+    },
+    "row_security": {
+      "matches": true,
+      "items": 126
+    }
+  },
+  "all_match": true,
+  "intentional_difference": "PUBLIC privilege revokes are limited to RentWealth objects rather than the whole public schema; object definitions are unchanged."
+}

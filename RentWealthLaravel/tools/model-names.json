@@ -1,0 +1,506 @@
+{
+  "countries": [
+    "Country",
+    "countries"
+  ],
+  "currencies": [
+    "Currency",
+    "currencies"
+  ],
+  "users": [
+    "User",
+    "users"
+  ],
+  "tenant_identities": [
+    "TenantIdentity",
+    "tenantIdentities"
+  ],
+  "documents": [
+    "Document",
+    "documents"
+  ],
+  "payment_providers": [
+    "PaymentProvider",
+    "paymentProviders"
+  ],
+  "market_payment_capabilities": [
+    "MarketPaymentCapability",
+    "marketPaymentCapabilities"
+  ],
+  "platform_roles": [
+    "PlatformRole",
+    "platformRoles"
+  ],
+  "platform_admins": [
+    "PlatformAdmin",
+    "platformAdmins"
+  ],
+  "platform_admin_role_assignments": [
+    "PlatformAdminRoleAssignment",
+    "platformAdminRoleAssignments"
+  ],
+  "platform_audit_logs": [
+    "PlatformAuditLog",
+    "platformAuditLogs"
+  ],
+  "support_tickets": [
+    "SupportTicket",
+    "supportTickets"
+  ],
+  "support_messages": [
+    "SupportMessage",
+    "supportMessages"
+  ],
+  "support_access_sessions": [
+    "SupportAccessSession",
+    "supportAccessSessions"
+  ],
+  "organizations": [
+    "Organization",
+    "organizations"
+  ],
+  "organization_settings": [
+    "OrganizationSetting",
+    "organizationSettings"
+  ],
+  "organization_memberships": [
+    "OrganizationMembership",
+    "organizationMemberships"
+  ],
+  "permissions": [
+    "Permission",
+    "permissions"
+  ],
+  "organization_roles": [
+    "OrganizationRole",
+    "organizationRoles"
+  ],
+  "role_permissions": [
+    "RolePermission",
+    "rolePermissions"
+  ],
+  "membership_roles": [
+    "MembershipRole",
+    "membershipRoles"
+  ],
+  "organization_invitations": [
+    "OrganizationInvitation",
+    "organizationInvitations"
+  ],
+  "organization_status_history": [
+    "OrganizationStatusHistory",
+    "organizationStatusHistory"
+  ],
+  "organization_deletion_requests": [
+    "OrganizationDeletionRequest",
+    "organizationDeletionRequests"
+  ],
+  "plans": [
+    "Plan",
+    "plans"
+  ],
+  "plan_entitlements": [
+    "PlanEntitlement",
+    "planEntitlements"
+  ],
+  "plan_prices": [
+    "PlanPrice",
+    "planPrices"
+  ],
+  "organization_subscriptions": [
+    "OrganizationSubscription",
+    "organizationSubscriptions"
+  ],
+  "subscription_events": [
+    "SubscriptionEvent",
+    "subscriptionEvents"
+  ],
+  "subscription_usage": [
+    "SubscriptionUsage",
+    "subscriptionUsage"
+  ],
+  "subscription_invoices": [
+    "SubscriptionInvoice",
+    "subscriptionInvoices"
+  ],
+  "subscription_invoice_lines": [
+    "SubscriptionInvoiceLine",
+    "subscriptionInvoiceLines"
+  ],
+  "subscription_payments": [
+    "SubscriptionPayment",
+    "subscriptionPayments"
+  ],
+  "property_owners": [
+    "PropertyOwner",
+    "propertyOwners"
+  ],
+  "properties": [
+    "Property",
+    "properties"
+  ],
+  "property_ownerships": [
+    "PropertyOwnership",
+    "propertyOwnerships"
+  ],
+  "property_access_grants": [
+    "PropertyAccessGrant",
+    "propertyAccessGrants"
+  ],
+  "unit_types": [
+    "UnitType",
+    "unitTypes"
+  ],
+  "units": [
+    "Unit",
+    "units"
+  ],
+  "unit_rates": [
+    "UnitRate",
+    "unitRates"
+  ],
+  "property_payout_routes": [
+    "PropertyPayoutRoute",
+    "propertyPayoutRoutes"
+  ],
+  "tenant_profiles": [
+    "TenantProfile",
+    "tenantProfiles"
+  ],
+  "leases": [
+    "Lease",
+    "leases"
+  ],
+  "lease_parties": [
+    "LeaseParty",
+    "leaseParties"
+  ],
+  "lease_terms": [
+    "LeaseTerm",
+    "leaseTerms"
+  ],
+  "unit_assignments": [
+    "UnitAssignment",
+    "unitAssignments"
+  ],
+  "lease_invitations": [
+    "LeaseInvitation",
+    "leaseInvitations"
+  ],
+  "installment_plans": [
+    "InstallmentPlan",
+    "installmentPlans"
+  ],
+  "installment_milestones": [
+    "InstallmentMilestone",
+    "installmentMilestones"
+  ],
+  "unit_transfers": [
+    "UnitTransfer",
+    "unitTransfers"
+  ],
+  "transfer_quotes": [
+    "TransferQuote",
+    "transferQuotes"
+  ],
+  "transfer_quote_lines": [
+    "TransferQuoteLine",
+    "transferQuoteLines"
+  ],
+  "lease_closeouts": [
+    "LeaseCloseout",
+    "leaseCloseouts"
+  ],
+  "billing_runs": [
+    "BillingRun",
+    "billingRuns"
+  ],
+  "invoices": [
+    "Invoice",
+    "invoices"
+  ],
+  "invoice_lines": [
+    "InvoiceLine",
+    "invoiceLines"
+  ],
+  "payment_obligations": [
+    "PaymentObligation",
+    "paymentObligations"
+  ],
+  "credit_notes": [
+    "CreditNote",
+    "creditNotes"
+  ],
+  "obligation_adjustments": [
+    "ObligationAdjustment",
+    "obligationAdjustments"
+  ],
+  "provider_accounts": [
+    "ProviderAccount",
+    "providerAccounts"
+  ],
+  "payout_accounts": [
+    "PayoutAccount",
+    "payoutAccounts"
+  ],
+  "collection_references": [
+    "CollectionReference",
+    "collectionReferences"
+  ],
+  "payment_intents": [
+    "PaymentIntent",
+    "paymentIntents"
+  ],
+  "provider_webhook_events": [
+    "ProviderWebhookEvent",
+    "providerWebhookEvents"
+  ],
+  "payments": [
+    "Payment",
+    "payments"
+  ],
+  "payment_matching_events": [
+    "PaymentMatchingEvent",
+    "paymentMatchingEvents"
+  ],
+  "payment_allocations": [
+    "PaymentAllocation",
+    "paymentAllocations"
+  ],
+  "payment_reversals": [
+    "PaymentReversal",
+    "paymentReversals"
+  ],
+  "receipts": [
+    "Receipt",
+    "receipts"
+  ],
+  "settlements": [
+    "Settlement",
+    "settlements"
+  ],
+  "settlement_items": [
+    "SettlementItem",
+    "settlementItems"
+  ],
+  "ledger_accounts": [
+    "LedgerAccount",
+    "ledgerAccounts"
+  ],
+  "journal_entries": [
+    "JournalEntry",
+    "journalEntries"
+  ],
+  "journal_postings": [
+    "JournalPosting",
+    "journalPostings"
+  ],
+  "deposit_accounts": [
+    "DepositAccount",
+    "depositAccounts"
+  ],
+  "refunds": [
+    "Refund",
+    "refunds"
+  ],
+  "deposit_movements": [
+    "DepositMovement",
+    "depositMovements"
+  ],
+  "tenant_verifications": [
+    "TenantVerification",
+    "tenantVerifications"
+  ],
+  "score_policy_versions": [
+    "ScorePolicyVersion",
+    "scorePolicyVersions"
+  ],
+  "score_rules": [
+    "ScoreRule",
+    "scoreRules"
+  ],
+  "credit_market_rules": [
+    "CreditMarketRule",
+    "creditMarketRules"
+  ],
+  "credit_accounts": [
+    "CreditAccount",
+    "creditAccounts"
+  ],
+  "credit_cycles": [
+    "CreditCycle",
+    "creditCycles"
+  ],
+  "credit_cycle_inputs": [
+    "CreditCycleInput",
+    "creditCycleInputs"
+  ],
+  "credit_input_payments": [
+    "CreditInputPayment",
+    "creditInputPayments"
+  ],
+  "credit_recalculation_runs": [
+    "CreditRecalculationRun",
+    "creditRecalculationRuns"
+  ],
+  "credit_score_events": [
+    "CreditScoreEvent",
+    "creditScoreEvents"
+  ],
+  "score_snapshots": [
+    "ScoreSnapshot",
+    "scoreSnapshots"
+  ],
+  "credit_disputes": [
+    "CreditDispute",
+    "creditDisputes"
+  ],
+  "credit_risk_flags": [
+    "CreditRiskFlag",
+    "creditRiskFlags"
+  ],
+  "tenant_consents": [
+    "TenantConsent",
+    "tenantConsents"
+  ],
+  "credit_reports": [
+    "CreditReport",
+    "creditReports"
+  ],
+  "report_share_grants": [
+    "ReportShareGrant",
+    "reportShareGrants"
+  ],
+  "report_access_logs": [
+    "ReportAccessLog",
+    "reportAccessLogs"
+  ],
+  "payment_disputes": [
+    "PaymentDispute",
+    "paymentDisputes"
+  ],
+  "verified_payment_date_corrections": [
+    "VerifiedPaymentDateCorrection",
+    "verifiedPaymentDateCorrections"
+  ],
+  "maintenance_requests": [
+    "MaintenanceRequest",
+    "maintenanceRequests"
+  ],
+  "maintenance_updates": [
+    "MaintenanceUpdate",
+    "maintenanceUpdates"
+  ],
+  "notification_templates": [
+    "NotificationTemplate",
+    "notificationTemplates"
+  ],
+  "notifications": [
+    "Notification",
+    "notifications"
+  ],
+  "notification_attempts": [
+    "NotificationAttempt",
+    "notificationAttempts"
+  ],
+  "organization_audit_logs": [
+    "OrganizationAuditLog",
+    "organizationAuditLogs"
+  ],
+  "outbox_events": [
+    "OutboxEvent",
+    "outboxEvents"
+  ],
+  "idempotency_keys": [
+    "IdempotencyKey",
+    "idempotencyKeys"
+  ],
+  "referrals": [
+    "Referral",
+    "referrals"
+  ],
+  "referral_rewards": [
+    "ReferralReward",
+    "referralRewards"
+  ],
+  "document_access_grants": [
+    "DocumentAccessGrant",
+    "documentAccessGrants"
+  ],
+  "platform_role_permissions": [
+    "PlatformRolePermission",
+    "platformRolePermissions"
+  ],
+  "organization_invitation_properties": [
+    "OrganizationInvitationProperty",
+    "organizationInvitationProperties"
+  ],
+  "verification_applications": [
+    "VerificationApplication",
+    "verificationApplications"
+  ],
+  "verification_evidence_revisions": [
+    "VerificationEvidenceRevision",
+    "verificationEvidenceRevisions"
+  ],
+  "verification_evidence_documents": [
+    "VerificationEvidenceDocument",
+    "verificationEvidenceDocuments"
+  ],
+  "verification_checks": [
+    "VerificationCheck",
+    "verificationChecks"
+  ],
+  "verification_decisions": [
+    "VerificationDecision",
+    "verificationDecisions"
+  ],
+  "verification_application_events": [
+    "VerificationApplicationEvent",
+    "verificationApplicationEvents"
+  ],
+  "property_owner_memberships": [
+    "PropertyOwnerMembership",
+    "propertyOwnerMemberships"
+  ],
+  "management_agreements": [
+    "ManagementAgreement",
+    "managementAgreements"
+  ],
+  "management_agreement_events": [
+    "ManagementAgreementEvent",
+    "managementAgreementEvents"
+  ],
+  "payout_account_verifications": [
+    "PayoutAccountVerification",
+    "payoutAccountVerifications"
+  ],
+  "collection_blocks": [
+    "CollectionBlock",
+    "collectionBlocks"
+  ],
+  "credit_cycle_exclusions": [
+    "CreditCycleExclusion",
+    "creditCycleExclusions"
+  ],
+  "report_recipients": [
+    "ReportRecipient",
+    "reportRecipients"
+  ],
+  "credit_review_cases": [
+    "CreditReviewCase",
+    "creditReviewCases"
+  ],
+  "credit_review_access_grants": [
+    "CreditReviewAccessGrant",
+    "creditReviewAccessGrants"
+  ],
+  "credit_review_access_logs": [
+    "CreditReviewAccessLog",
+    "creditReviewAccessLogs"
+  ],
+  "payment_intent_targets": [
+    "PaymentIntentTarget",
+    "paymentIntentTargets"
+  ]
+}

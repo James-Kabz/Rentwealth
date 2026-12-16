@@ -1,0 +1,1106 @@
+{
+  "passed": 275,
+  "total": 275,
+  "files": [
+    {
+      "file": "bootstrap/app.php",
+      "passed": true
+    },
+    {
+      "file": "bootstrap/providers.php",
+      "passed": true
+    },
+    {
+      "file": "config/app.php",
+      "passed": true
+    },
+    {
+      "file": "config/auth.php",
+      "passed": true
+    },
+    {
+      "file": "config/database.php",
+      "passed": true
+    },
+    {
+      "file": "config/rentwealth.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000000_require_postgresql_and_gist.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000001_create_countries_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000002_create_currencies_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000003_create_users_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000004_create_tenant_identities_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000005_create_documents_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000006_create_payment_providers_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000007_create_market_payment_capabilities_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000008_create_platform_roles_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000009_create_platform_admins_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000010_create_platform_admin_role_assignments_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000011_create_platform_audit_logs_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000012_create_support_tickets_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000013_create_support_messages_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000014_create_support_access_sessions_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000015_create_platform_role_permissions_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000016_create_organizations_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000017_create_organization_settings_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000018_create_organization_memberships_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000019_create_permissions_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000020_create_organization_roles_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000021_create_role_permissions_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000022_create_membership_roles_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000023_create_organization_invitations_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000024_create_organization_status_history_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000025_create_organization_deletion_requests_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000026_create_organization_invitation_properties_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000027_create_verification_applications_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000028_create_verification_evidence_revisions_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000029_create_verification_evidence_documents_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000030_create_verification_checks_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000031_create_verification_decisions_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000032_create_verification_application_events_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000033_create_plans_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000034_create_plan_entitlements_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000035_create_plan_prices_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000036_create_organization_subscriptions_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000037_create_subscription_events_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000038_create_subscription_usage_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000039_create_subscription_invoices_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000040_create_subscription_invoice_lines_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000041_create_subscription_payments_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000042_create_property_owners_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000043_create_properties_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000044_create_property_ownerships_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000045_create_property_access_grants_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000046_create_unit_types_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000047_create_units_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000048_create_unit_rates_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000049_create_property_payout_routes_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000050_create_property_owner_memberships_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000051_create_management_agreements_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000052_create_management_agreement_events_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000053_create_tenant_profiles_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000054_create_leases_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000055_create_lease_parties_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000056_create_lease_terms_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000057_create_unit_assignments_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000058_create_lease_invitations_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000059_create_installment_plans_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000060_create_installment_milestones_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000061_create_unit_transfers_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000062_create_transfer_quotes_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000063_create_transfer_quote_lines_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000064_create_lease_closeouts_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000065_create_billing_runs_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000066_create_invoices_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000067_create_invoice_lines_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000068_create_payment_obligations_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000069_create_credit_notes_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000070_create_obligation_adjustments_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000071_create_provider_accounts_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000072_create_payout_accounts_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000073_create_collection_references_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000074_create_payment_intents_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000075_create_provider_webhook_events_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000076_create_payments_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000077_create_payment_matching_events_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000078_create_payment_allocations_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000079_create_payment_reversals_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000080_create_receipts_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000081_create_settlements_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000082_create_settlement_items_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000083_create_payout_account_verifications_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000084_create_collection_blocks_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000085_create_payment_intent_targets_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000086_create_ledger_accounts_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000087_create_journal_entries_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000088_create_journal_postings_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000089_create_deposit_accounts_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000090_create_refunds_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000091_create_deposit_movements_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000092_create_tenant_verifications_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000093_create_score_policy_versions_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000094_create_score_rules_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000095_create_credit_market_rules_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000096_create_credit_accounts_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000097_create_credit_cycles_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000098_create_credit_cycle_inputs_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000099_create_credit_input_payments_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000100_create_credit_recalculation_runs_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000101_create_credit_score_events_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000102_create_score_snapshots_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000103_create_credit_disputes_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000104_create_credit_risk_flags_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000105_create_credit_cycle_exclusions_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000106_create_tenant_consents_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000107_create_credit_reports_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000108_create_report_share_grants_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000109_create_report_access_logs_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000110_create_document_access_grants_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000111_create_report_recipients_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000112_create_credit_review_cases_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000113_create_credit_review_access_grants_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000114_create_credit_review_access_logs_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000115_create_payment_disputes_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000116_create_verified_payment_date_corrections_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000117_create_maintenance_requests_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000118_create_maintenance_updates_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000119_create_notification_templates_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000120_create_notifications_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000121_create_notification_attempts_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000122_create_organization_audit_logs_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000123_create_outbox_events_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000124_create_idempotency_keys_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000125_create_referrals_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000126_create_referral_rewards_table.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000127_add_foreign_keys_indexes_and_exclusions.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000128_install_financial_and_credit_invariants.php",
+      "passed": true
+    },
+    {
+      "file": "database/migrations/2026_12_16_000129_install_workspace_security_and_balance_views.php",
+      "passed": true
+    },
+    {
+      "file": "database/seeders/ReferenceDataSeeder.php",
+      "passed": true
+    },
+    {
+      "file": "src/Authorization/PropertyPermissions.php",
+      "passed": true
+    },
+    {
+      "file": "src/Authorization/TenantScorePermissions.php",
+      "passed": true
+    },
+    {
+      "file": "src/Authorization/WorkspaceRoleBootstrap.php",
+      "passed": true
+    },
+    {
+      "file": "src/Casts/PostgresTextArray.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/BillingRun.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CollectionBlock.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CollectionReference.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Concerns/AppendOnly.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Concerns/BelongsToOrganization.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Country.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditAccount.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditCycle.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditCycleExclusion.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditCycleInput.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditDispute.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditInputPayment.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditMarketRule.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditNote.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditRecalculationRun.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditReport.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditReviewAccessGrant.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditReviewAccessLog.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditReviewCase.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditRiskFlag.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/CreditScoreEvent.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Currency.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/DepositAccount.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/DepositMovement.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Document.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/DocumentAccessGrant.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/IdempotencyKey.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/InstallmentMilestone.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/InstallmentPlan.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Invoice.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/InvoiceLine.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/JournalEntry.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/JournalPosting.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Lease.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/LeaseCloseout.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/LeaseInvitation.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/LeaseParty.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/LeaseTerm.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/LedgerAccount.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/MaintenanceRequest.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/MaintenanceUpdate.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ManagementAgreement.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ManagementAgreementEvent.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/MarketPaymentCapability.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/MembershipRole.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Notification.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/NotificationAttempt.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/NotificationTemplate.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ObligationAdjustment.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Organization.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/OrganizationAuditLog.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/OrganizationDeletionRequest.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/OrganizationInvitation.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/OrganizationInvitationProperty.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/OrganizationMembership.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/OrganizationRole.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/OrganizationSetting.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/OrganizationStatusHistory.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/OrganizationSubscription.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/OutboxEvent.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Payment.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PaymentAllocation.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PaymentDispute.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PaymentIntent.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PaymentIntentTarget.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PaymentMatchingEvent.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PaymentObligation.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PaymentProvider.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PaymentReversal.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PayoutAccount.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PayoutAccountVerification.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Permission.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Plan.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PlanEntitlement.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PlanPrice.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PlatformAdmin.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PlatformAdminRoleAssignment.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PlatformAuditLog.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PlatformRole.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PlatformRolePermission.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Property.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PropertyAccessGrant.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PropertyOwner.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PropertyOwnerMembership.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PropertyOwnership.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/PropertyPayoutRoute.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ProviderAccount.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ProviderWebhookEvent.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Receipt.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ReferenceModel.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Referral.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ReferralReward.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Refund.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/RentWealthModel.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ReportAccessLog.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ReportRecipient.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ReportShareGrant.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/RolePermission.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ScorePolicyVersion.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ScoreRule.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/ScoreSnapshot.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Settlement.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/SettlementItem.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/SubscriptionEvent.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/SubscriptionInvoice.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/SubscriptionInvoiceLine.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/SubscriptionPayment.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/SubscriptionUsage.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/SupportAccessSession.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/SupportMessage.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/SupportTicket.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/TenantConsent.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/TenantIdentity.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/TenantProfile.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/TenantVerification.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/TransferQuote.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/TransferQuoteLine.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/Unit.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/UnitAssignment.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/UnitRate.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/UnitTransfer.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/UnitType.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/User.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/VerificationApplication.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/VerificationApplicationEvent.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/VerificationCheck.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/VerificationDecision.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/VerificationEvidenceDocument.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/VerificationEvidenceRevision.php",
+      "passed": true
+    },
+    {
+      "file": "src/Models/VerifiedPaymentDateCorrection.php",
+      "passed": true
+    },
+    {
+      "file": "src/RentWealthServiceProvider.php",
+      "passed": true
+    },
+    {
+      "file": "src/Tenancy/OrganizationContext.php",
+      "passed": true
+    },
+    {
+      "file": "src/Tenancy/WorkspaceSession.php",
+      "passed": true
+    },
+    {
+      "file": "tests/integration.php",
+      "passed": true
+    }
+  ]
+}

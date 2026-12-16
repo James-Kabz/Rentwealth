@@ -1,0 +1,94 @@
+{
+    "framework": "12.77.0",
+    "php": "8.4.17",
+    "postgresql": "17.11 (Homebrew)",
+    "database": "rentwealth_r3_test",
+    "passed": 21,
+    "total": 21,
+    "cases": [
+        {
+            "name": "all tables, ordered columns, native types and nullability match the design",
+            "passed": true
+        },
+        {
+            "name": "every composite foreign key preserves tenant/currency boundaries and RESTRICT semantics",
+            "passed": true
+        },
+        {
+            "name": "all generated Eloquent relationships instantiate and compile without method collisions",
+            "passed": true
+        },
+        {
+            "name": "unguarded workspace reads fail before executing SQL",
+            "passed": true
+        },
+        {
+            "name": "models reject unvalidated mass assignment",
+            "passed": true
+        },
+        {
+            "name": "country uses a string code key and database defaults load correctly",
+            "passed": true
+        },
+        {
+            "name": "native text array preserves escaped strings, empty values and SQL NULL",
+            "passed": true
+        },
+        {
+            "name": "password uses password_hash and secrets are hidden from serialization",
+            "passed": true
+        },
+        {
+            "name": "workspace creation assigns UUID and organization; eager relations resolve real rows",
+            "passed": true
+        },
+        {
+            "name": "workspace scope prevents cross-landlord reads and ownership changes",
+            "passed": true
+        },
+        {
+            "name": "money stays integer and dates retain explicit timezones and microseconds",
+            "passed": true
+        },
+        {
+            "name": "append-only allocation model rejects edits before the database",
+            "passed": true
+        },
+        {
+            "name": "runtime PostgreSQL RLS protects raw SQL and unscoped Eloquent queries",
+            "passed": true
+        },
+        {
+            "name": "workspace session clears context and database settings after commit",
+            "passed": true
+        },
+        {
+            "name": "workspace session clears context after rollback and disallows changing actor/workspace",
+            "passed": true
+        },
+        {
+            "name": "workspace session refuses ambient transactions and invalid IDs",
+            "passed": true
+        },
+        {
+            "name": "reference seeder is repeatable and never activates a payment market or credit policy",
+            "passed": true
+        },
+        {
+            "name": "repeat seeding leaves an existing non-draft policy and its rules untouched",
+            "passed": true
+        },
+        {
+            "name": "property permission helper binds actor and workspace and denies another user",
+            "passed": true
+        },
+        {
+            "name": "score helper allows own identity and denies another subject or absent case grant",
+            "passed": true
+        },
+        {
+            "name": "short signup bootstrap provisions six scoped templates idempotently",
+            "passed": true
+        }
+    ]
+}

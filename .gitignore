@@ -13,3 +13,9 @@ next-env.d.ts
 tmp/
 
 output/playwright/*-log.txt
+
+# Python schema-generation caches
+**/__pycache__/
+*.pyc
+# Commit safe configuration templates; real environment files remain ignored.
+!**/.env.example

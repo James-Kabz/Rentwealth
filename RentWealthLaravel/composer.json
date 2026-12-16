@@ -1,0 +1,30 @@
+{
+  "name": "rentwealth/database-foundation",
+  "description": "RentWealth Laravel models, PostgreSQL migrations and workspace context",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.4",
+    "ext-pdo": "*",
+    "ext-pdo_pgsql": "*",
+    "laravel/framework": "^12.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "RentWealth\\": "src/",
+      "RentWealth\\Database\\Seeders\\": "database/seeders/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": ["RentWealth\\RentWealthServiceProvider"]
+    }
+  },
+  "scripts": {
+    "test": "@php tests/integration.php"
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {}
+  }
+}

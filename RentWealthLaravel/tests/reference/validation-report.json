@@ -1,0 +1,433 @@
+{
+  "database": "rentwealth_r3_test",
+  "engine": "PostgreSQL 17.11",
+  "cases": [
+    {
+      "name": "partial payment reduces balance exactly",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "allocation cannot exceed confirmed cash",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "pending payment cannot fund rent",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "duplicate provider payment reference rejected",
+      "passed": true,
+      "expected_sqlstate": "23505"
+    },
+    {
+      "name": "cross-workspace foreign key rejected",
+      "passed": true,
+      "expected_sqlstate": "23503"
+    },
+    {
+      "name": "cross-currency allocation rejected",
+      "passed": true,
+      "expected_sqlstate": "23503"
+    },
+    {
+      "name": "overlapping unit occupancy rejected",
+      "passed": true,
+      "expected_sqlstate": "23P01"
+    },
+    {
+      "name": "adjacent occupancy intervals allowed",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "issued rent amount is immutable",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "issued deadline is immutable",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "confirmed paid date is immutable",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "posted balanced journal accepted",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "unbalanced journal rejected",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "posted journal lines cannot change",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "over-refund cannot consume allocated cash",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "allocation release is bounded by original apply",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "negative deposit balance rejected",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "rent shares cannot duplicate the full charge",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "credit sources cannot target a different person",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "same obligation cannot manufacture another credit month",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "credit payment buckets require allocation evidence",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "real credit source and ordered score event accepted",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "lender-funded rent cannot earn positive points",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "landlord database role cannot read global tenant identity",
+      "passed": true,
+      "expected_sqlstate": "42501"
+    },
+    {
+      "name": "workspace row security hides other landlords",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "workspace row security blocks cross-workspace writes",
+      "passed": true,
+      "expected_sqlstate": "42501"
+    },
+    {
+      "name": "core role cannot forge credit source facts",
+      "passed": true,
+      "expected_sqlstate": "42501"
+    },
+    {
+      "name": "completed transfer cannot omit its new assignment",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "reversal plus allocation release reopens balance",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "rental runtime role can allocate verified rent",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "rental command can commit workspace outbox event",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "rental role cannot publish private global credit event",
+      "passed": true,
+      "expected_sqlstate": "42501"
+    },
+    {
+      "name": "complete unit switch preserves portable tenant identity",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "monthly score event cannot be awarded twice",
+      "passed": true,
+      "expected_sqlstate": "23505"
+    },
+    {
+      "name": "score ledger rejects a fabricated result",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "valid consent allows current report grant",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "revocation stops an existing share link",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "expiry stops an existing share link",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "caretaker sees only explicitly assigned property",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "caretaker cannot read rent payments",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "caretaker cannot be assigned all properties",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "cross-organization property grant rejected",
+      "passed": true,
+      "expected_sqlstate": "23503"
+    },
+    {
+      "name": "workspace roles cannot acquire platform review capabilities",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "property RLS hides unassigned buildings from caretaker",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "caretaker cannot escalate their own team role",
+      "passed": true,
+      "expected_sqlstate": "42501"
+    },
+    {
+      "name": "revoked staff assignment removes access immediately",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "agency owner sees their own building only",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "owner viewer cannot obtain unrestricted scope",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "workspace record alone does not prove property authority",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "tenant invitation blocked without independent authority review",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "platform collection blocks cannot create a negative score month",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "an excluded month has no outcome or score award",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "evidence versions cannot skip sequence numbers",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "submitted evidence is immutable",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "submit requires actual versioned evidence documents",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "super admin has no automatic private score permission",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "ownership reviewer role does not authorize personal score reads",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "rental DB role cannot read tenant score snapshots",
+      "passed": true,
+      "expected_sqlstate": "42501"
+    },
+    {
+      "name": "platform DB role cannot read tenant score snapshots",
+      "passed": true,
+      "expected_sqlstate": "42501"
+    },
+    {
+      "name": "applicant cannot independently review their own property",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "independent identity and property approvals enable only the reviewed building",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "approved property allows an invitation without requiring another registration wizard",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "authority revocation disables a property immediately",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "revoked authority preserves historic rent receipts and evidence",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "review transitions append immutable actor and evidence history",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "one tenant cannot consent to share another tenant report",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "report share cannot swap recipient after consent",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "consent scope cannot silently expand",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "designated reviewer can read only an independently approved case",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "case grant does not expose another tenant account",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "case grant does not exceed approved data scopes",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "revoked case grant removes score access",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "closed case removes score access",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "approved property merchant channel and payout can initiate a rent portion",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "payment intentions and targets do not reduce rent balances",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "test-only payment market cannot initiate live collection",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "portion targets cannot exceed the intended amount",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "administrative block prevents new checkout intents",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "verified payout destination changes require a new account verification",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "closed score cycles cannot be inserted without source evidence",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "workspace role bootstrap is scoped and repeatable",
+      "passed": true,
+      "expected_sqlstate": null
+    },
+    {
+      "name": "workspace creator cannot bootstrap another landlord roles",
+      "passed": true,
+      "expected_sqlstate": "42501"
+    },
+    {
+      "name": "private report artifact cannot belong to another tenant",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "consent expiry must follow the recorded consent",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    },
+    {
+      "name": "private scoring sees administrative blocks in the tenant other workspace",
+      "passed": true,
+      "expected_sqlstate": "23514"
+    }
+  ],
+  "passed": 85,
+  "total": 85
+}

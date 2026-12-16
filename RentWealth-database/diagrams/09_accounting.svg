@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="1453" viewBox="0 0 1408 1453" role="img"><title>Double-entry ledger, deposits and refunds</title>
+<defs><marker id="ref-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#54738c"/></marker></defs>
+<rect width="1408" height="1453" fill="#f4f7f6"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="38.0" y="58.0" font-size="32" fill="#183c32" font-weight="700" text-anchor="start">Double-entry ledger, deposits and refunds</text>
+<text x="38.0" y="92.0" font-size="16" fill="#546d65" font-weight="400" text-anchor="start">Every column shown. References outside this module remain named on FK rows.</text>
+<text x="38.0" y="123.0" font-size="14" fill="#546d65" font-weight="400" text-anchor="start">PK primary key  ·  FK foreign key → referenced table  ·  UQ unique  ·  ! required  ·  ? nullable  ·  [org+currency] = composite boundary</text>
+
+
+
+
+
+
+
+
+
+<path data-fk="journal_entries.refund_id" d="M912 590 H938 V949 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<path data-fk="journal_entries.reverses_journal_entry_id" d="M912 670 H946 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="journal_postings.journal_entry_id" d="M962 345 H937.0 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="journal_postings.ledger_account_id" d="M962 385 H704.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+
+<path data-fk="deposit_accounts.ledger_account_id" d="M446 1134 H472 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="refunds.deposit_account_id" d="M496 1094 H471.0 V949 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+
+<path data-fk="deposit_movements.deposit_account_id" d="M962 1054 H704.0 V949 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<path data-fk="deposit_movements.refund_id" d="M962 1184 H937.0 V949 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<path data-fk="deposit_movements.journal_entry_id" d="M962 1264 H937.0 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<g id="table-ledger_accounts"><title>Per-workspace, per-currency chart of accounts; no cross-currency balancing.</title>
+<rect x="30" y="175" width="416" height="399" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 175 H438 Q446 175 446 183 V215 H30 V183 Q30 175 38 175" fill="#315c48"/>
+<text x="42.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">ledger_accounts</text>
+<text data-column="ledger_accounts.id" x="42.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="249" x2="436" y2="249" stroke="#edf1ef"/>
+<text data-column="ledger_accounts.organization_id" x="42.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="289" x2="436" y2="289" stroke="#edf1ef"/>
+<text data-column="ledger_accounts.currency_code" x="42.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="434.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="60.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="40" y1="329" x2="436" y2="329" stroke="#edf1ef"/>
+<text data-column="ledger_accounts.account_code" x="42.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">account_code</text>
+<text x="434.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="354" x2="436" y2="354" stroke="#edf1ef"/>
+<text data-column="ledger_accounts.account_name" x="42.0" y="370.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">account_name</text>
+<text x="434.0" y="370.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="379" x2="436" y2="379" stroke="#edf1ef"/>
+<text data-column="ledger_accounts.account_class" x="42.0" y="395.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">account_class</text>
+<text x="434.0" y="395.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="404" x2="436" y2="404" stroke="#edf1ef"/>
+<text data-column="ledger_accounts.tenant_profile_id" x="42.0" y="420.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="434.0" y="420.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="435.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="40" y1="444" x2="436" y2="444" stroke="#edf1ef"/>
+<text data-column="ledger_accounts.lease_id" x="42.0" y="460.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK lease_id</text>
+<text x="434.0" y="460.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="475.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ leases [org+currency]</text>
+<line x1="40" y1="484" x2="436" y2="484" stroke="#edf1ef"/>
+<text data-column="ledger_accounts.active" x="42.0" y="500.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">active</text>
+<text x="434.0" y="500.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">boolean !</text>
+<line x1="40" y1="509" x2="436" y2="509" stroke="#edf1ef"/>
+<text data-column="ledger_accounts.created_at" x="42.0" y="525.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="525.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="534" x2="436" y2="534" stroke="#edf1ef"/>
+<text data-column="ledger_accounts.updated_at" x="42.0" y="550.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="550.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="559" x2="436" y2="559" stroke="#edf1ef"/>
+</g>
+<g id="table-journal_entries"><title>Posted balanced journal headers are immutable; corrections post linked reversals.</title>
+<rect x="496" y="175" width="416" height="649" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 175 H904 Q912 175 912 183 V215 H496 V183 Q496 175 504 175" fill="#315c48"/>
+<text x="508.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">journal_entries</text>
+<text data-column="journal_entries.id" x="508.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="249" x2="902" y2="249" stroke="#edf1ef"/>
+<text data-column="journal_entries.organization_id" x="508.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="289" x2="902" y2="289" stroke="#edf1ef"/>
+<text data-column="journal_entries.currency_code" x="508.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="329" x2="902" y2="329" stroke="#edf1ef"/>
+<text data-column="journal_entries.business_key" x="508.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">business_key</text>
+<text x="900.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="354" x2="902" y2="354" stroke="#edf1ef"/>
+<text data-column="journal_entries.entry_kind" x="508.0" y="370.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">entry_kind</text>
+<text x="900.0" y="370.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="379" x2="902" y2="379" stroke="#edf1ef"/>
+<text data-column="journal_entries.status" x="508.0" y="395.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="900.0" y="395.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="404" x2="902" y2="404" stroke="#edf1ef"/>
+<text data-column="journal_entries.effective_at" x="508.0" y="420.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">effective_at</text>
+<text x="900.0" y="420.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="429" x2="902" y2="429" stroke="#edf1ef"/>
+<text data-column="journal_entries.posted_at" x="508.0" y="445.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">posted_at</text>
+<text x="900.0" y="445.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="454" x2="902" y2="454" stroke="#edf1ef"/>
+<text data-column="journal_entries.payment_id" x="508.0" y="470.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_id</text>
+<text x="900.0" y="470.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="485.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payments [org+currency]</text>
+<line x1="506" y1="494" x2="902" y2="494" stroke="#edf1ef"/>
+<text data-column="journal_entries.invoice_id" x="508.0" y="510.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK invoice_id</text>
+<text x="900.0" y="510.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="525.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ invoices [org+currency]</text>
+<line x1="506" y1="534" x2="902" y2="534" stroke="#edf1ef"/>
+<text data-column="journal_entries.settlement_id" x="508.0" y="550.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK settlement_id</text>
+<text x="900.0" y="550.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="565.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ settlements [org+currency]</text>
+<line x1="506" y1="574" x2="902" y2="574" stroke="#edf1ef"/>
+<text data-column="journal_entries.refund_id" x="508.0" y="590.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK refund_id</text>
+<text x="900.0" y="590.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="605.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ refunds [org+currency]</text>
+<line x1="506" y1="614" x2="902" y2="614" stroke="#edf1ef"/>
+<text data-column="journal_entries.unit_transfer_id" x="508.0" y="630.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK unit_transfer_id</text>
+<text x="900.0" y="630.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="645.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_transfers [org+currency]</text>
+<line x1="506" y1="654" x2="902" y2="654" stroke="#edf1ef"/>
+<text data-column="journal_entries.reverses_journal_entry_id" x="508.0" y="670.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK reverses_journal_entry_id</text>
+<text x="900.0" y="670.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="685.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ journal_entries [org+currency]</text>
+<line x1="506" y1="694" x2="902" y2="694" stroke="#edf1ef"/>
+<text data-column="journal_entries.description" x="508.0" y="710.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">description</text>
+<text x="900.0" y="710.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="719" x2="902" y2="719" stroke="#edf1ef"/>
+<text data-column="journal_entries.created_by_membership_id" x="508.0" y="735.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK created_by_membership_id</text>
+<text x="900.0" y="735.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="750.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="506" y1="759" x2="902" y2="759" stroke="#edf1ef"/>
+<text data-column="journal_entries.created_at" x="508.0" y="775.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="775.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="784" x2="902" y2="784" stroke="#edf1ef"/>
+<text data-column="journal_entries.updated_at" x="508.0" y="800.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="800.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="809" x2="902" y2="809" stroke="#edf1ef"/>
+</g>
+<g id="table-journal_postings"><title>Positive debit or credit lines; deferred constraint enforces balanced posted journals.</title>
+<rect x="962" y="175" width="416" height="374" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 175 H1370 Q1378 175 1378 183 V215 H962 V183 Q962 175 970 175" fill="#315c48"/>
+<text x="974.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">journal_postings</text>
+<text data-column="journal_postings.id" x="974.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="249" x2="1368" y2="249" stroke="#edf1ef"/>
+<text data-column="journal_postings.organization_id" x="974.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="289" x2="1368" y2="289" stroke="#edf1ef"/>
+<text data-column="journal_postings.currency_code" x="974.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="329" x2="1368" y2="329" stroke="#edf1ef"/>
+<text data-column="journal_postings.journal_entry_id" x="974.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK journal_entry_id</text>
+<text x="1366.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="360.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ journal_entries [org+currency]</text>
+<line x1="972" y1="369" x2="1368" y2="369" stroke="#edf1ef"/>
+<text data-column="journal_postings.ledger_account_id" x="974.0" y="385.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK ledger_account_id</text>
+<text x="1366.0" y="385.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="400.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ ledger_accounts [org+currency]</text>
+<line x1="972" y1="409" x2="1368" y2="409" stroke="#edf1ef"/>
+<text data-column="journal_postings.side" x="974.0" y="425.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">side</text>
+<text x="1366.0" y="425.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="434" x2="1368" y2="434" stroke="#edf1ef"/>
+<text data-column="journal_postings.amount_minor" x="974.0" y="450.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="1366.0" y="450.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="459" x2="1368" y2="459" stroke="#edf1ef"/>
+<text data-column="journal_postings.line_number" x="974.0" y="475.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">line_number</text>
+<text x="1366.0" y="475.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">integer !</text>
+<line x1="972" y1="484" x2="1368" y2="484" stroke="#edf1ef"/>
+<text data-column="journal_postings.created_at" x="974.0" y="500.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="500.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="509" x2="1368" y2="509" stroke="#edf1ef"/>
+<text data-column="journal_postings.updated_at" x="974.0" y="525.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="525.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="534" x2="1368" y2="534" stroke="#edf1ef"/>
+</g>
+<g id="table-deposit_accounts"><title>Lease-specific deposit liability, separate from rent and credit score inputs.</title>
+<rect x="30" y="884" width="416" height="389" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 884 H438 Q446 884 446 892 V924 H30 V892 Q30 884 38 884" fill="#315c48"/>
+<text x="42.0" y="909.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">deposit_accounts</text>
+<text data-column="deposit_accounts.id" x="42.0" y="949.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="949.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="958" x2="436" y2="958" stroke="#edf1ef"/>
+<text data-column="deposit_accounts.organization_id" x="42.0" y="974.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="974.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="989.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="998" x2="436" y2="998" stroke="#edf1ef"/>
+<text data-column="deposit_accounts.currency_code" x="42.0" y="1014.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="434.0" y="1014.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="60.0" y="1029.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="40" y1="1038" x2="436" y2="1038" stroke="#edf1ef"/>
+<text data-column="deposit_accounts.tenant_profile_id" x="42.0" y="1054.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="434.0" y="1054.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1069.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="40" y1="1078" x2="436" y2="1078" stroke="#edf1ef"/>
+<text data-column="deposit_accounts.lease_id" x="42.0" y="1094.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK lease_id</text>
+<text x="434.0" y="1094.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1109.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ leases [org+currency]</text>
+<line x1="40" y1="1118" x2="436" y2="1118" stroke="#edf1ef"/>
+<text data-column="deposit_accounts.ledger_account_id" x="42.0" y="1134.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK/UQ ledger_account_id</text>
+<text x="434.0" y="1134.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1149.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ ledger_accounts [org+currency]</text>
+<line x1="40" y1="1158" x2="436" y2="1158" stroke="#edf1ef"/>
+<text data-column="deposit_accounts.required_minor" x="42.0" y="1174.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">required_minor</text>
+<text x="434.0" y="1174.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="40" y1="1183" x2="436" y2="1183" stroke="#edf1ef"/>
+<text data-column="deposit_accounts.status" x="42.0" y="1199.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="1199.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1208" x2="436" y2="1208" stroke="#edf1ef"/>
+<text data-column="deposit_accounts.created_at" x="42.0" y="1224.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="1224.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1233" x2="436" y2="1233" stroke="#edf1ef"/>
+<text data-column="deposit_accounts.updated_at" x="42.0" y="1249.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="1249.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1258" x2="436" y2="1258" stroke="#edf1ef"/>
+</g>
+<g id="table-refunds"><title>Overpayment refund or deposit return; a deposit return does not undo paid-rent history.</title>
+<rect x="496" y="884" width="416" height="529" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 884 H904 Q912 884 912 892 V924 H496 V892 Q496 884 504 884" fill="#315c48"/>
+<text x="508.0" y="909.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">refunds</text>
+<text data-column="refunds.id" x="508.0" y="949.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="949.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="958" x2="902" y2="958" stroke="#edf1ef"/>
+<text data-column="refunds.organization_id" x="508.0" y="974.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="974.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="989.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="998" x2="902" y2="998" stroke="#edf1ef"/>
+<text data-column="refunds.currency_code" x="508.0" y="1014.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="1014.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="1029.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="1038" x2="902" y2="1038" stroke="#edf1ef"/>
+<text data-column="refunds.payment_id" x="508.0" y="1054.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_id</text>
+<text x="900.0" y="1054.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="1069.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payments [org+currency]</text>
+<line x1="506" y1="1078" x2="902" y2="1078" stroke="#edf1ef"/>
+<text data-column="refunds.deposit_account_id" x="508.0" y="1094.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK deposit_account_id</text>
+<text x="900.0" y="1094.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="1109.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ deposit_accounts [org+currency]</text>
+<line x1="506" y1="1118" x2="902" y2="1118" stroke="#edf1ef"/>
+<text data-column="refunds.provider_account_id" x="508.0" y="1134.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK provider_account_id</text>
+<text x="900.0" y="1134.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1149.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ provider_accounts [org]</text>
+<line x1="506" y1="1158" x2="902" y2="1158" stroke="#edf1ef"/>
+<text data-column="refunds.provider_refund_reference" x="508.0" y="1174.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_refund_reference</text>
+<text x="900.0" y="1174.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text ?</text>
+<line x1="506" y1="1183" x2="902" y2="1183" stroke="#edf1ef"/>
+<text data-column="refunds.idempotency_key" x="508.0" y="1199.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">idempotency_key</text>
+<text x="900.0" y="1199.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1208" x2="902" y2="1208" stroke="#edf1ef"/>
+<text data-column="refunds.amount_minor" x="508.0" y="1224.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="900.0" y="1224.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="506" y1="1233" x2="902" y2="1233" stroke="#edf1ef"/>
+<text data-column="refunds.status" x="508.0" y="1249.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="900.0" y="1249.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1258" x2="902" y2="1258" stroke="#edf1ef"/>
+<text data-column="refunds.reason" x="508.0" y="1274.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason</text>
+<text x="900.0" y="1274.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1283" x2="902" y2="1283" stroke="#edf1ef"/>
+<text data-column="refunds.approved_by_membership_id" x="508.0" y="1299.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK approved_by_membership_id</text>
+<text x="900.0" y="1299.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="1314.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="506" y1="1323" x2="902" y2="1323" stroke="#edf1ef"/>
+<text data-column="refunds.confirmed_at" x="508.0" y="1339.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">confirmed_at</text>
+<text x="900.0" y="1339.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="1348" x2="902" y2="1348" stroke="#edf1ef"/>
+<text data-column="refunds.created_at" x="508.0" y="1364.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="1364.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1373" x2="902" y2="1373" stroke="#edf1ef"/>
+<text data-column="refunds.updated_at" x="508.0" y="1389.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="1389.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1398" x2="902" y2="1398" stroke="#edf1ef"/>
+</g>
+<g id="table-deposit_movements"><title>Append-only deposit funding, agreed deductions, returns and paired same-owner transfers.</title>
+<rect x="962" y="884" width="416" height="494" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 884 H1370 Q1378 884 1378 892 V924 H962 V892 Q962 884 970 884" fill="#315c48"/>
+<text x="974.0" y="909.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">deposit_movements</text>
+<text data-column="deposit_movements.id" x="974.0" y="949.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="949.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="958" x2="1368" y2="958" stroke="#edf1ef"/>
+<text data-column="deposit_movements.organization_id" x="974.0" y="974.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="974.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="989.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="998" x2="1368" y2="998" stroke="#edf1ef"/>
+<text data-column="deposit_movements.currency_code" x="974.0" y="1014.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="1014.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="1029.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="1038" x2="1368" y2="1038" stroke="#edf1ef"/>
+<text data-column="deposit_movements.deposit_account_id" x="974.0" y="1054.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK deposit_account_id</text>
+<text x="1366.0" y="1054.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1069.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ deposit_accounts [org+currency]</text>
+<line x1="972" y1="1078" x2="1368" y2="1078" stroke="#edf1ef"/>
+<text data-column="deposit_movements.movement_kind" x="974.0" y="1094.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">movement_kind</text>
+<text x="1366.0" y="1094.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1103" x2="1368" y2="1103" stroke="#edf1ef"/>
+<text data-column="deposit_movements.signed_amount_minor" x="974.0" y="1119.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">signed_amount_minor</text>
+<text x="1366.0" y="1119.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="1128" x2="1368" y2="1128" stroke="#edf1ef"/>
+<text data-column="deposit_movements.source_allocation_id" x="974.0" y="1144.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK/UQ source_allocation_id</text>
+<text x="1366.0" y="1144.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1159.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_allocations [org+currency]</text>
+<line x1="972" y1="1168" x2="1368" y2="1168" stroke="#edf1ef"/>
+<text data-column="deposit_movements.refund_id" x="974.0" y="1184.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK refund_id</text>
+<text x="1366.0" y="1184.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1199.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ refunds [org+currency]</text>
+<line x1="972" y1="1208" x2="1368" y2="1208" stroke="#edf1ef"/>
+<text data-column="deposit_movements.unit_transfer_id" x="974.0" y="1224.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK unit_transfer_id</text>
+<text x="1366.0" y="1224.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1239.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_transfers [org+currency]</text>
+<line x1="972" y1="1248" x2="1368" y2="1248" stroke="#edf1ef"/>
+<text data-column="deposit_movements.journal_entry_id" x="974.0" y="1264.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK journal_entry_id</text>
+<text x="1366.0" y="1264.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1279.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ journal_entries [org+currency]</text>
+<line x1="972" y1="1288" x2="1368" y2="1288" stroke="#edf1ef"/>
+<text data-column="deposit_movements.effective_at" x="974.0" y="1304.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">effective_at</text>
+<text x="1366.0" y="1304.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1313" x2="1368" y2="1313" stroke="#edf1ef"/>
+<text data-column="deposit_movements.reason" x="974.0" y="1329.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason</text>
+<text x="1366.0" y="1329.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1338" x2="1368" y2="1338" stroke="#edf1ef"/>
+<text data-column="deposit_movements.created_at" x="974.0" y="1354.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="1354.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1363" x2="1368" y2="1363" stroke="#edf1ef"/>
+</g>
+</g></svg>

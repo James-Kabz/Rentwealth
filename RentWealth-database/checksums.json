@@ -1,0 +1,17 @@
+{
+  "model.py": "e15d4bfe457ddef3f132f6e7841c8f72390ddaf2e2c5d248c288d2d91928c77d",
+  "schema_revision.py": "eefaf5fb37b1d9b14ac0e95d0da9e9de29a90ec27fae138e1497ea9214c446b5",
+  "01_schema.sql": "f0a4c191087ccb1b5e73cf86aebe08877cc4d0afbf4750dd3f47e6bb0baa7701",
+  "02_invariants.sql": "40a6df58c7f0c5b861e8998326d312ba44770399a5e580d0633c664ae8e0bc5b",
+  "03_views_and_access.sql": "c7ee065a78b11e9776f6536dabcbb3344c97b6a72018287498a9135daec69a32",
+  "04_reference_seed.sql": "8f260e6809853836242058388e8b622dfb531c0055613b26b6d0de9331db1954",
+  "05_role_templates.sql": "db11276f4b53273956136c5b40cae02fd8e2dba64ae573167f18b0e532dd5de7",
+  "schema-manifest.json": "0feca4f129d73d30b028501e3d36a550ce28682eebd3e3a25663dc456c0cff28",
+  "rentwealth.dbml": "f5d3d534ec63d908d7fa07ce33e5ac89d3fe6cd87ff3c8476b87fb79c5ca8aae",
+  "rentwealth-full-erd.mmd": "7db303b77227414d2c2bf97a0cf4077dbf70d195ffb2cfb737458423bbdbd64a",
+  "rentwealth-full-erd.svg": "0f7ddf0aa9efd768890762223fc3e325e452ae7bf885825c112f7cb34858b119",
+  "rentwealth-full-erd.png": "6638fffab063cdfc605d2002eb6b77bb4d475eda4b6f0e651c270f246325b676",
+  "rentwealth-full-erd.pdf": "f3066acc42c1a67cddfdb4bb3350d6914833865dca140919a18dadc2a352546a",
+  "rentwealth-erd-atlas.pdf": "14ed89c33faedae9a3e3d7c288097a0269f397936f7634ee23bc0c028a82b33f",
+  "rentwealth-full-erd.drawio": "8d1a51ccde720caed81577557a4ddaf6bdb134862e55c398f518cac8b7da469b"
+}

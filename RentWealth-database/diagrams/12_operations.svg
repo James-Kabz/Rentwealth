@@ -1,0 +1,522 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="2156" viewBox="0 0 1408 2156" role="img"><title>Maintenance, communication and operational reliability</title>
+<defs><marker id="ref-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#54738c"/></marker></defs>
+<rect width="1408" height="2156" fill="#f4f7f6"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="38.0" y="58.0" font-size="32" fill="#183c32" font-weight="700" text-anchor="start">Maintenance, communication and operational reliability</text>
+<text x="38.0" y="92.0" font-size="16" fill="#546d65" font-weight="400" text-anchor="start">Every column shown. References outside this module remain named on FK rows.</text>
+<text x="38.0" y="123.0" font-size="14" fill="#546d65" font-weight="400" text-anchor="start">PK primary key  ·  FK foreign key → referenced table  ·  UQ unique  ·  ! required  ·  ? nullable  ·  [org+currency] = composite boundary</text>
+
+
+
+
+
+
+
+
+
+<path data-fk="verified_payment_date_corrections.payment_dispute_id" d="M496 345 H471.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+
+
+
+
+<path data-fk="maintenance_updates.maintenance_request_id" d="M446 859 H704.0 V240 H962" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+
+
+<path data-fk="notifications.template_id" d="M962 939 H937.0 V794 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="notification_attempts.notification_id" d="M446 1398 H704.0 V794 H962" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+
+
+
+
+
+
+
+<path data-fk="referral_rewards.referral_id" d="M962 1862 H937.0 V1797 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<g id="table-payment_disputes"><title>Payment/date disputes require evidence; submitting a dispute never edits paid dates.</title>
+<rect x="30" y="175" width="416" height="494" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 175 H438 Q446 175 446 183 V215 H30 V183 Q30 175 38 175" fill="#6d5c3e"/>
+<text x="42.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">payment_disputes</text>
+<text data-column="payment_disputes.id" x="42.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="249" x2="436" y2="249" stroke="#edf1ef"/>
+<text data-column="payment_disputes.organization_id" x="42.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="289" x2="436" y2="289" stroke="#edf1ef"/>
+<text data-column="payment_disputes.tenant_profile_id" x="42.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="434.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="40" y1="329" x2="436" y2="329" stroke="#edf1ef"/>
+<text data-column="payment_disputes.payment_id" x="42.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_id</text>
+<text x="434.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="360.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payments [org]</text>
+<line x1="40" y1="369" x2="436" y2="369" stroke="#edf1ef"/>
+<text data-column="payment_disputes.payment_obligation_id" x="42.0" y="385.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_obligation_id</text>
+<text x="434.0" y="385.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="400.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_obligations [org]</text>
+<line x1="40" y1="409" x2="436" y2="409" stroke="#edf1ef"/>
+<text data-column="payment_disputes.opened_by_user_id" x="42.0" y="425.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK opened_by_user_id</text>
+<text x="434.0" y="425.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="440.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="40" y1="449" x2="436" y2="449" stroke="#edf1ef"/>
+<text data-column="payment_disputes.evidence_document_id" x="42.0" y="465.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK evidence_document_id</text>
+<text x="434.0" y="465.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="480.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ documents</text>
+<line x1="40" y1="489" x2="436" y2="489" stroke="#edf1ef"/>
+<text data-column="payment_disputes.reason" x="42.0" y="505.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason</text>
+<text x="434.0" y="505.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="514" x2="436" y2="514" stroke="#edf1ef"/>
+<text data-column="payment_disputes.status" x="42.0" y="530.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="530.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="539" x2="436" y2="539" stroke="#edf1ef"/>
+<text data-column="payment_disputes.reviewed_by_membership_id" x="42.0" y="555.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK reviewed_by_membership_id</text>
+<text x="434.0" y="555.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="570.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="40" y1="579" x2="436" y2="579" stroke="#edf1ef"/>
+<text data-column="payment_disputes.resolved_at" x="42.0" y="595.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">resolved_at</text>
+<text x="434.0" y="595.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="604" x2="436" y2="604" stroke="#edf1ef"/>
+<text data-column="payment_disputes.created_at" x="42.0" y="620.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="620.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="629" x2="436" y2="629" stroke="#edf1ef"/>
+<text data-column="payment_disputes.updated_at" x="42.0" y="645.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="645.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="654" x2="436" y2="654" stroke="#edf1ef"/>
+</g>
+<g id="table-verified_payment_date_corrections"><title>Append-only approved provider/bank timing evidence, replayable by credit engine.</title>
+<rect x="496" y="175" width="416" height="364" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 175 H904 Q912 175 912 183 V215 H496 V183 Q496 175 504 175" fill="#6d5c3e"/>
+<text x="508.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">verified_payment_date_corrections</text>
+<text data-column="verified_payment_date_corrections.id" x="508.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="249" x2="902" y2="249" stroke="#edf1ef"/>
+<text data-column="verified_payment_date_corrections.organization_id" x="508.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="289" x2="902" y2="289" stroke="#edf1ef"/>
+<text data-column="verified_payment_date_corrections.payment_id" x="508.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_id</text>
+<text x="900.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payments [org]</text>
+<line x1="506" y1="329" x2="902" y2="329" stroke="#edf1ef"/>
+<text data-column="verified_payment_date_corrections.payment_dispute_id" x="508.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_dispute_id</text>
+<text x="900.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="360.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_disputes [org]</text>
+<line x1="506" y1="369" x2="902" y2="369" stroke="#edf1ef"/>
+<text data-column="verified_payment_date_corrections.effective_paid_at" x="508.0" y="385.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">effective_paid_at</text>
+<text x="900.0" y="385.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="394" x2="902" y2="394" stroke="#edf1ef"/>
+<text data-column="verified_payment_date_corrections.evidence_document_id" x="508.0" y="410.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK evidence_document_id</text>
+<text x="900.0" y="410.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="425.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ documents</text>
+<line x1="506" y1="434" x2="902" y2="434" stroke="#edf1ef"/>
+<text data-column="verified_payment_date_corrections.approved_by_membership_id" x="508.0" y="450.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK approved_by_membership_id</text>
+<text x="900.0" y="450.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="465.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="506" y1="474" x2="902" y2="474" stroke="#edf1ef"/>
+<text data-column="verified_payment_date_corrections.reason" x="508.0" y="490.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason</text>
+<text x="900.0" y="490.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="499" x2="902" y2="499" stroke="#edf1ef"/>
+<text data-column="verified_payment_date_corrections.created_at" x="508.0" y="515.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="515.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="524" x2="902" y2="524" stroke="#edf1ef"/>
+</g>
+<g id="table-maintenance_requests"><title>Tenant service route attached to an assignment; independent of lender participation.</title>
+<rect x="962" y="175" width="416" height="449" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 175 H1370 Q1378 175 1378 183 V215 H962 V183 Q962 175 970 175" fill="#6d5c3e"/>
+<text x="974.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">maintenance_requests</text>
+<text data-column="maintenance_requests.id" x="974.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="249" x2="1368" y2="249" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.organization_id" x="974.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="289" x2="1368" y2="289" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.tenant_profile_id" x="974.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="1366.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="972" y1="329" x2="1368" y2="329" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.unit_assignment_id" x="974.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK unit_assignment_id</text>
+<text x="1366.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="360.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_assignments [org]</text>
+<line x1="972" y1="369" x2="1368" y2="369" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.assigned_membership_id" x="974.0" y="385.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK assigned_membership_id</text>
+<text x="1366.0" y="385.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="400.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="972" y1="409" x2="1368" y2="409" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.subject" x="974.0" y="425.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">subject</text>
+<text x="1366.0" y="425.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="434" x2="1368" y2="434" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.description" x="974.0" y="450.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">description</text>
+<text x="1366.0" y="450.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="459" x2="1368" y2="459" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.priority" x="974.0" y="475.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">priority</text>
+<text x="1366.0" y="475.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="484" x2="1368" y2="484" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.status" x="974.0" y="500.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="1366.0" y="500.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="509" x2="1368" y2="509" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.resolved_at" x="974.0" y="525.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">resolved_at</text>
+<text x="1366.0" y="525.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="534" x2="1368" y2="534" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.tenant_confirmed_at" x="974.0" y="550.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">tenant_confirmed_at</text>
+<text x="1366.0" y="550.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="559" x2="1368" y2="559" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.created_at" x="974.0" y="575.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="575.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="584" x2="1368" y2="584" stroke="#edf1ef"/>
+<text data-column="maintenance_requests.updated_at" x="974.0" y="600.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="600.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="609" x2="1368" y2="609" stroke="#edf1ef"/>
+</g>
+<g id="table-maintenance_updates"><title>Service history and evidence, never changes an agreed rent deadline implicitly.</title>
+<rect x="30" y="729" width="416" height="299" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 729 H438 Q446 729 446 737 V769 H30 V737 Q30 729 38 729" fill="#6d5c3e"/>
+<text x="42.0" y="754.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">maintenance_updates</text>
+<text data-column="maintenance_updates.id" x="42.0" y="794.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="794.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="803" x2="436" y2="803" stroke="#edf1ef"/>
+<text data-column="maintenance_updates.organization_id" x="42.0" y="819.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="819.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="834.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="843" x2="436" y2="843" stroke="#edf1ef"/>
+<text data-column="maintenance_updates.maintenance_request_id" x="42.0" y="859.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK maintenance_request_id</text>
+<text x="434.0" y="859.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="874.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ maintenance_requests [org]</text>
+<line x1="40" y1="883" x2="436" y2="883" stroke="#edf1ef"/>
+<text data-column="maintenance_updates.author_user_id" x="42.0" y="899.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK author_user_id</text>
+<text x="434.0" y="899.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="914.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="40" y1="923" x2="436" y2="923" stroke="#edf1ef"/>
+<text data-column="maintenance_updates.message" x="42.0" y="939.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">message</text>
+<text x="434.0" y="939.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="948" x2="436" y2="948" stroke="#edf1ef"/>
+<text data-column="maintenance_updates.document_id" x="42.0" y="964.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK document_id</text>
+<text x="434.0" y="964.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="979.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ documents</text>
+<line x1="40" y1="988" x2="436" y2="988" stroke="#edf1ef"/>
+<text data-column="maintenance_updates.created_at" x="42.0" y="1004.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="1004.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1013" x2="436" y2="1013" stroke="#edf1ef"/>
+</g>
+<g id="table-notification_templates"><title>Versioned channel/language content; no hardcoded Kenyan billing date.</title>
+<rect x="496" y="729" width="416" height="264" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 729 H904 Q912 729 912 737 V769 H496 V737 Q496 729 504 729" fill="#6d5c3e"/>
+<text x="508.0" y="754.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">notification_templates</text>
+<text data-column="notification_templates.id" x="508.0" y="794.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="794.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="803" x2="902" y2="803" stroke="#edf1ef"/>
+<text data-column="notification_templates.code" x="508.0" y="819.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">code</text>
+<text x="900.0" y="819.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="828" x2="902" y2="828" stroke="#edf1ef"/>
+<text data-column="notification_templates.version" x="508.0" y="844.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">version</text>
+<text x="900.0" y="844.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">integer !</text>
+<line x1="506" y1="853" x2="902" y2="853" stroke="#edf1ef"/>
+<text data-column="notification_templates.channel" x="508.0" y="869.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">channel</text>
+<text x="900.0" y="869.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="878" x2="902" y2="878" stroke="#edf1ef"/>
+<text data-column="notification_templates.locale" x="508.0" y="894.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">locale</text>
+<text x="900.0" y="894.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="903" x2="902" y2="903" stroke="#edf1ef"/>
+<text data-column="notification_templates.body_template" x="508.0" y="919.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">body_template</text>
+<text x="900.0" y="919.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="928" x2="902" y2="928" stroke="#edf1ef"/>
+<text data-column="notification_templates.created_at" x="508.0" y="944.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="944.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="953" x2="902" y2="953" stroke="#edf1ef"/>
+<text data-column="notification_templates.updated_at" x="508.0" y="969.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="969.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="978" x2="902" y2="978" stroke="#edf1ef"/>
+</g>
+<g id="table-notifications"><title>Reminders and receipts carry deduplication keys and point to source records.</title>
+<rect x="962" y="729" width="416" height="479" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 729 H1370 Q1378 729 1378 737 V769 H962 V737 Q962 729 970 729" fill="#6d5c3e"/>
+<text x="974.0" y="754.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">notifications</text>
+<text data-column="notifications.id" x="974.0" y="794.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="794.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="803" x2="1368" y2="803" stroke="#edf1ef"/>
+<text data-column="notifications.organization_id" x="974.0" y="819.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="819.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="834.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="843" x2="1368" y2="843" stroke="#edf1ef"/>
+<text data-column="notifications.tenant_profile_id" x="974.0" y="859.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="1366.0" y="859.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="874.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="972" y1="883" x2="1368" y2="883" stroke="#edf1ef"/>
+<text data-column="notifications.recipient_user_id" x="974.0" y="899.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK recipient_user_id</text>
+<text x="1366.0" y="899.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="914.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="972" y1="923" x2="1368" y2="923" stroke="#edf1ef"/>
+<text data-column="notifications.template_id" x="974.0" y="939.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK template_id</text>
+<text x="1366.0" y="939.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="954.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ notification_templates</text>
+<line x1="972" y1="963" x2="1368" y2="963" stroke="#edf1ef"/>
+<text data-column="notifications.payment_obligation_id" x="974.0" y="979.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_obligation_id</text>
+<text x="1366.0" y="979.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="994.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_obligations [org]</text>
+<line x1="972" y1="1003" x2="1368" y2="1003" stroke="#edf1ef"/>
+<text data-column="notifications.receipt_id" x="974.0" y="1019.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK receipt_id</text>
+<text x="1366.0" y="1019.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1034.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ receipts [org]</text>
+<line x1="972" y1="1043" x2="1368" y2="1043" stroke="#edf1ef"/>
+<text data-column="notifications.scheduled_at" x="974.0" y="1059.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">scheduled_at</text>
+<text x="1366.0" y="1059.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1068" x2="1368" y2="1068" stroke="#edf1ef"/>
+<text data-column="notifications.deduplication_key" x="974.0" y="1084.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">deduplication_key</text>
+<text x="1366.0" y="1084.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1093" x2="1368" y2="1093" stroke="#edf1ef"/>
+<text data-column="notifications.status" x="974.0" y="1109.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="1366.0" y="1109.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1118" x2="1368" y2="1118" stroke="#edf1ef"/>
+<text data-column="notifications.redacted_variables" x="974.0" y="1134.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">redacted_variables</text>
+<text x="1366.0" y="1134.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">jsonb !</text>
+<line x1="972" y1="1143" x2="1368" y2="1143" stroke="#edf1ef"/>
+<text data-column="notifications.created_at" x="974.0" y="1159.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="1159.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1168" x2="1368" y2="1168" stroke="#edf1ef"/>
+<text data-column="notifications.updated_at" x="974.0" y="1184.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="1184.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1193" x2="1368" y2="1193" stroke="#edf1ef"/>
+</g>
+<g id="table-notification_attempts"><title>Immutable delivery attempts/provider receipts; retries are observable.</title>
+<rect x="30" y="1268" width="416" height="319" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 1268 H438 Q446 1268 446 1276 V1308 H30 V1276 Q30 1268 38 1268" fill="#6d5c3e"/>
+<text x="42.0" y="1293.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">notification_attempts</text>
+<text data-column="notification_attempts.id" x="42.0" y="1333.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="1333.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="1342" x2="436" y2="1342" stroke="#edf1ef"/>
+<text data-column="notification_attempts.organization_id" x="42.0" y="1358.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="1358.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1373.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="1382" x2="436" y2="1382" stroke="#edf1ef"/>
+<text data-column="notification_attempts.notification_id" x="42.0" y="1398.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK notification_id</text>
+<text x="434.0" y="1398.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1413.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ notifications [org]</text>
+<line x1="40" y1="1422" x2="436" y2="1422" stroke="#edf1ef"/>
+<text data-column="notification_attempts.attempt" x="42.0" y="1438.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">attempt</text>
+<text x="434.0" y="1438.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">integer !</text>
+<line x1="40" y1="1447" x2="436" y2="1447" stroke="#edf1ef"/>
+<text data-column="notification_attempts.provider_reference" x="42.0" y="1463.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">provider_reference</text>
+<text x="434.0" y="1463.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text ?</text>
+<line x1="40" y1="1472" x2="436" y2="1472" stroke="#edf1ef"/>
+<text data-column="notification_attempts.status" x="42.0" y="1488.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="1488.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1497" x2="436" y2="1497" stroke="#edf1ef"/>
+<text data-column="notification_attempts.error_code" x="42.0" y="1513.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">error_code</text>
+<text x="434.0" y="1513.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text ?</text>
+<line x1="40" y1="1522" x2="436" y2="1522" stroke="#edf1ef"/>
+<text data-column="notification_attempts.attempted_at" x="42.0" y="1538.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">attempted_at</text>
+<text x="434.0" y="1538.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1547" x2="436" y2="1547" stroke="#edf1ef"/>
+<text data-column="notification_attempts.created_at" x="42.0" y="1563.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="1563.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1572" x2="436" y2="1572" stroke="#edf1ef"/>
+</g>
+<g id="table-organization_audit_logs"><title>Append-only redacted activity envelope; entity IDs may refer to archived subjects.</title>
+<rect x="496" y="1268" width="416" height="384" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 1268 H904 Q912 1268 912 1276 V1308 H496 V1276 Q496 1268 504 1268" fill="#6d5c3e"/>
+<text x="508.0" y="1293.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">organization_audit_logs</text>
+<text data-column="organization_audit_logs.id" x="508.0" y="1333.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="1333.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="1342" x2="902" y2="1342" stroke="#edf1ef"/>
+<text data-column="organization_audit_logs.organization_id" x="508.0" y="1358.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="1358.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1373.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="1382" x2="902" y2="1382" stroke="#edf1ef"/>
+<text data-column="organization_audit_logs.actor_user_id" x="508.0" y="1398.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK actor_user_id</text>
+<text x="900.0" y="1398.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="1413.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="506" y1="1422" x2="902" y2="1422" stroke="#edf1ef"/>
+<text data-column="organization_audit_logs.support_access_session_id" x="508.0" y="1438.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK support_access_session_id</text>
+<text x="900.0" y="1438.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="1453.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ support_access_sessions [org]</text>
+<line x1="506" y1="1462" x2="902" y2="1462" stroke="#edf1ef"/>
+<text data-column="organization_audit_logs.action" x="508.0" y="1478.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">action</text>
+<text x="900.0" y="1478.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1487" x2="902" y2="1487" stroke="#edf1ef"/>
+<text data-column="organization_audit_logs.subject_type" x="508.0" y="1503.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">subject_type</text>
+<text x="900.0" y="1503.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1512" x2="902" y2="1512" stroke="#edf1ef"/>
+<text data-column="organization_audit_logs.subject_id" x="508.0" y="1528.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">subject_id</text>
+<text x="900.0" y="1528.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<line x1="506" y1="1537" x2="902" y2="1537" stroke="#edf1ef"/>
+<text data-column="organization_audit_logs.request_id" x="508.0" y="1553.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">request_id</text>
+<text x="900.0" y="1553.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="1562" x2="902" y2="1562" stroke="#edf1ef"/>
+<text data-column="organization_audit_logs.redacted_context" x="508.0" y="1578.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">redacted_context</text>
+<text x="900.0" y="1578.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">jsonb !</text>
+<line x1="506" y1="1587" x2="902" y2="1587" stroke="#edf1ef"/>
+<text data-column="organization_audit_logs.occurred_at" x="508.0" y="1603.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">occurred_at</text>
+<text x="900.0" y="1603.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1612" x2="902" y2="1612" stroke="#edf1ef"/>
+<text data-column="organization_audit_logs.created_at" x="508.0" y="1628.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="1628.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1637" x2="902" y2="1637" stroke="#edf1ef"/>
+</g>
+<g id="table-outbox_events"><title>Transactional event envelope; business mutations commit with their downstream work.</title>
+<rect x="962" y="1268" width="416" height="404" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 1268 H1370 Q1378 1268 1378 1276 V1308 H962 V1276 Q962 1268 970 1268" fill="#6d5c3e"/>
+<text x="974.0" y="1293.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">outbox_events</text>
+<text data-column="outbox_events.id" x="974.0" y="1333.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="1333.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="1342" x2="1368" y2="1342" stroke="#edf1ef"/>
+<text data-column="outbox_events.organization_id" x="974.0" y="1358.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="1358.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1373.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="1382" x2="1368" y2="1382" stroke="#edf1ef"/>
+<text data-column="outbox_events.aggregate_type" x="974.0" y="1398.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">aggregate_type</text>
+<text x="1366.0" y="1398.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1407" x2="1368" y2="1407" stroke="#edf1ef"/>
+<text data-column="outbox_events.aggregate_id" x="974.0" y="1423.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">aggregate_id</text>
+<text x="1366.0" y="1423.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="1432" x2="1368" y2="1432" stroke="#edf1ef"/>
+<text data-column="outbox_events.event_type" x="974.0" y="1448.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">event_type</text>
+<text x="1366.0" y="1448.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1457" x2="1368" y2="1457" stroke="#edf1ef"/>
+<text data-column="outbox_events.event_key" x="974.0" y="1473.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">UQ event_key</text>
+<text x="1366.0" y="1473.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1482" x2="1368" y2="1482" stroke="#edf1ef"/>
+<text data-column="outbox_events.redacted_payload" x="974.0" y="1498.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">redacted_payload</text>
+<text x="1366.0" y="1498.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">jsonb !</text>
+<line x1="972" y1="1507" x2="1368" y2="1507" stroke="#edf1ef"/>
+<text data-column="outbox_events.available_at" x="974.0" y="1523.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">available_at</text>
+<text x="1366.0" y="1523.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1532" x2="1368" y2="1532" stroke="#edf1ef"/>
+<text data-column="outbox_events.published_at" x="974.0" y="1548.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">published_at</text>
+<text x="1366.0" y="1548.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="1557" x2="1368" y2="1557" stroke="#edf1ef"/>
+<text data-column="outbox_events.attempt_count" x="974.0" y="1573.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">attempt_count</text>
+<text x="1366.0" y="1573.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">integer !</text>
+<line x1="972" y1="1582" x2="1368" y2="1582" stroke="#edf1ef"/>
+<text data-column="outbox_events.last_error_code" x="974.0" y="1598.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">last_error_code</text>
+<text x="1366.0" y="1598.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text ?</text>
+<line x1="972" y1="1607" x2="1368" y2="1607" stroke="#edf1ef"/>
+<text data-column="outbox_events.created_at" x="974.0" y="1623.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="1623.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1632" x2="1368" y2="1632" stroke="#edf1ef"/>
+<text data-column="outbox_events.updated_at" x="974.0" y="1648.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="1648.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1657" x2="1368" y2="1657" stroke="#edf1ef"/>
+</g>
+<g id="table-idempotency_keys"><title>API duplicate guard is scoped by workspace, actor and endpoint.</title>
+<rect x="30" y="1732" width="416" height="384" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 1732 H438 Q446 1732 446 1740 V1772 H30 V1740 Q30 1732 38 1732" fill="#6d5c3e"/>
+<text x="42.0" y="1757.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">idempotency_keys</text>
+<text data-column="idempotency_keys.id" x="42.0" y="1797.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="1797.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="1806" x2="436" y2="1806" stroke="#edf1ef"/>
+<text data-column="idempotency_keys.organization_id" x="42.0" y="1822.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="1822.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1837.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="1846" x2="436" y2="1846" stroke="#edf1ef"/>
+<text data-column="idempotency_keys.actor_user_id" x="42.0" y="1862.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK actor_user_id</text>
+<text x="434.0" y="1862.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1877.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="40" y1="1886" x2="436" y2="1886" stroke="#edf1ef"/>
+<text data-column="idempotency_keys.operation" x="42.0" y="1902.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">operation</text>
+<text x="434.0" y="1902.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1911" x2="436" y2="1911" stroke="#edf1ef"/>
+<text data-column="idempotency_keys.idempotency_key" x="42.0" y="1927.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">idempotency_key</text>
+<text x="434.0" y="1927.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1936" x2="436" y2="1936" stroke="#edf1ef"/>
+<text data-column="idempotency_keys.request_sha256" x="42.0" y="1952.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">request_sha256</text>
+<text x="434.0" y="1952.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(64) !</text>
+<line x1="40" y1="1961" x2="436" y2="1961" stroke="#edf1ef"/>
+<text data-column="idempotency_keys.status" x="42.0" y="1977.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="1977.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1986" x2="436" y2="1986" stroke="#edf1ef"/>
+<text data-column="idempotency_keys.response_document_id" x="42.0" y="2002.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK response_document_id</text>
+<text x="434.0" y="2002.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="2017.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ documents</text>
+<line x1="40" y1="2026" x2="436" y2="2026" stroke="#edf1ef"/>
+<text data-column="idempotency_keys.expires_at" x="42.0" y="2042.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">expires_at</text>
+<text x="434.0" y="2042.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2051" x2="436" y2="2051" stroke="#edf1ef"/>
+<text data-column="idempotency_keys.created_at" x="42.0" y="2067.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="2067.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2076" x2="436" y2="2076" stroke="#edf1ef"/>
+<text data-column="idempotency_keys.updated_at" x="42.0" y="2092.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="2092.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="2101" x2="436" y2="2101" stroke="#edf1ef"/>
+</g>
+<g id="table-referrals"><title>Optional caretaker/block onboarding referrals; no automatic reward entitlement.</title>
+<rect x="496" y="1732" width="416" height="294" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 1732 H904 Q912 1732 912 1740 V1772 H496 V1740 Q496 1732 504 1732" fill="#6d5c3e"/>
+<text x="508.0" y="1757.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">referrals</text>
+<text data-column="referrals.id" x="508.0" y="1797.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="1797.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="1806" x2="902" y2="1806" stroke="#edf1ef"/>
+<text data-column="referrals.referrer_user_id" x="508.0" y="1822.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK referrer_user_id</text>
+<text x="900.0" y="1822.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1837.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ users</text>
+<line x1="506" y1="1846" x2="902" y2="1846" stroke="#edf1ef"/>
+<text data-column="referrals.referred_organization_id" x="508.0" y="1862.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK/UQ referred_organization_id</text>
+<text x="900.0" y="1862.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1877.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations</text>
+<line x1="506" y1="1886" x2="902" y2="1886" stroke="#edf1ef"/>
+<text data-column="referrals.campaign_code" x="508.0" y="1902.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">campaign_code</text>
+<text x="900.0" y="1902.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1911" x2="902" y2="1911" stroke="#edf1ef"/>
+<text data-column="referrals.status" x="508.0" y="1927.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="900.0" y="1927.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1936" x2="902" y2="1936" stroke="#edf1ef"/>
+<text data-column="referrals.qualified_at" x="508.0" y="1952.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">qualified_at</text>
+<text x="900.0" y="1952.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="1961" x2="902" y2="1961" stroke="#edf1ef"/>
+<text data-column="referrals.created_at" x="508.0" y="1977.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="1977.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1986" x2="902" y2="1986" stroke="#edf1ef"/>
+<text data-column="referrals.updated_at" x="508.0" y="2002.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="2002.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="2011" x2="902" y2="2011" stroke="#edf1ef"/>
+</g>
+<g id="table-referral_rewards"><title>Approved reward accounting separate from tenant money.</title>
+<rect x="962" y="1732" width="416" height="359" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 1732 H1370 Q1378 1732 1378 1740 V1772 H962 V1740 Q962 1732 970 1732" fill="#6d5c3e"/>
+<text x="974.0" y="1757.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">referral_rewards</text>
+<text data-column="referral_rewards.id" x="974.0" y="1797.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="1797.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="1806" x2="1368" y2="1806" stroke="#edf1ef"/>
+<text data-column="referral_rewards.currency_code" x="974.0" y="1822.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="1822.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="1837.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="1846" x2="1368" y2="1846" stroke="#edf1ef"/>
+<text data-column="referral_rewards.referral_id" x="974.0" y="1862.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK referral_id</text>
+<text x="1366.0" y="1862.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1877.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ referrals</text>
+<line x1="972" y1="1886" x2="1368" y2="1886" stroke="#edf1ef"/>
+<text data-column="referral_rewards.amount_minor" x="974.0" y="1902.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="1366.0" y="1902.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="1911" x2="1368" y2="1911" stroke="#edf1ef"/>
+<text data-column="referral_rewards.approved_by_admin_id" x="974.0" y="1927.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK approved_by_admin_id</text>
+<text x="1366.0" y="1927.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1942.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ platform_admins</text>
+<line x1="972" y1="1951" x2="1368" y2="1951" stroke="#edf1ef"/>
+<text data-column="referral_rewards.status" x="974.0" y="1967.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="1366.0" y="1967.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1976" x2="1368" y2="1976" stroke="#edf1ef"/>
+<text data-column="referral_rewards.payment_reference" x="974.0" y="1992.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">payment_reference</text>
+<text x="1366.0" y="1992.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text ?</text>
+<line x1="972" y1="2001" x2="1368" y2="2001" stroke="#edf1ef"/>
+<text data-column="referral_rewards.paid_at" x="974.0" y="2017.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">paid_at</text>
+<text x="1366.0" y="2017.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="972" y1="2026" x2="1368" y2="2026" stroke="#edf1ef"/>
+<text data-column="referral_rewards.created_at" x="974.0" y="2042.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="2042.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="2051" x2="1368" y2="2051" stroke="#edf1ef"/>
+<text data-column="referral_rewards.updated_at" x="974.0" y="2067.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="2067.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="2076" x2="1368" y2="2076" stroke="#edf1ef"/>
+</g>
+</g></svg>

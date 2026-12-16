@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="1308" viewBox="0 0 1408 1308" role="img"><title>Invoices, rent obligations and corrections</title>
+<defs><marker id="ref-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L7 4 L1 7" fill="none" stroke="#54738c"/></marker></defs>
+<rect width="1408" height="1308" fill="#f4f7f6"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="38.0" y="58.0" font-size="32" fill="#183c32" font-weight="700" text-anchor="start">Invoices, rent obligations and corrections</text>
+<text x="38.0" y="92.0" font-size="16" fill="#546d65" font-weight="400" text-anchor="start">Every column shown. References outside this module remain named on FK rows.</text>
+<text x="38.0" y="123.0" font-size="14" fill="#546d65" font-weight="400" text-anchor="start">PK primary key  ·  FK foreign key → referenced table  ·  UQ unique  ·  ! required  ·  ? nullable  ·  [org+currency] = composite boundary</text>
+
+
+
+
+
+
+
+<path data-fk="invoices.billing_run_id" d="M496 505 H471.0 V240 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="invoice_lines.invoice_id" d="M962 345 H937.0 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+<path data-fk="payment_obligations.invoice_line_id" d="M446 974 H704.0 V240 H962" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+
+<path data-fk="credit_notes.invoice_id" d="M912 974 H926 V240 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+
+
+<path data-fk="obligation_adjustments.payment_obligation_id" d="M962 974 H704.0 V869 H446" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+<path data-fk="obligation_adjustments.credit_note_id" d="M962 1014 H937.0 V869 H912" fill="none" stroke="#647f9c" stroke-width="0.8" opacity="0.48" marker-end="url(#ref-arrow)"/>
+
+<g id="table-billing_runs"><title>Idempotent periodic billing execution; retries never create duplicate rent.</title>
+<rect x="30" y="175" width="416" height="329" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 175 H438 Q446 175 446 183 V215 H30 V183 Q30 175 38 175" fill="#4a537c"/>
+<text x="42.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">billing_runs</text>
+<text data-column="billing_runs.id" x="42.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="249" x2="436" y2="249" stroke="#edf1ef"/>
+<text data-column="billing_runs.organization_id" x="42.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="289" x2="436" y2="289" stroke="#edf1ef"/>
+<text data-column="billing_runs.period_start" x="42.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">period_start</text>
+<text x="434.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="40" y1="314" x2="436" y2="314" stroke="#edf1ef"/>
+<text data-column="billing_runs.period_end" x="42.0" y="330.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">period_end</text>
+<text x="434.0" y="330.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="40" y1="339" x2="436" y2="339" stroke="#edf1ef"/>
+<text data-column="billing_runs.run_key" x="42.0" y="355.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">run_key</text>
+<text x="434.0" y="355.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="364" x2="436" y2="364" stroke="#edf1ef"/>
+<text data-column="billing_runs.status" x="42.0" y="380.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="380.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="389" x2="436" y2="389" stroke="#edf1ef"/>
+<text data-column="billing_runs.started_at" x="42.0" y="405.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">started_at</text>
+<text x="434.0" y="405.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="414" x2="436" y2="414" stroke="#edf1ef"/>
+<text data-column="billing_runs.completed_at" x="42.0" y="430.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">completed_at</text>
+<text x="434.0" y="430.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="40" y1="439" x2="436" y2="439" stroke="#edf1ef"/>
+<text data-column="billing_runs.created_at" x="42.0" y="455.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="455.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="464" x2="436" y2="464" stroke="#edf1ef"/>
+<text data-column="billing_runs.updated_at" x="42.0" y="480.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="480.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="489" x2="436" y2="489" stroke="#edf1ef"/>
+</g>
+<g id="table-invoices"><title>Tenant share invoice; balances are derived from charges, corrections and verified allocations.</title>
+<rect x="496" y="175" width="416" height="569" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 175 H904 Q912 175 912 183 V215 H496 V183 Q496 175 504 175" fill="#4a537c"/>
+<text x="508.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">invoices</text>
+<text data-column="invoices.id" x="508.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="249" x2="902" y2="249" stroke="#edf1ef"/>
+<text data-column="invoices.organization_id" x="508.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="289" x2="902" y2="289" stroke="#edf1ef"/>
+<text data-column="invoices.currency_code" x="508.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="329" x2="902" y2="329" stroke="#edf1ef"/>
+<text data-column="invoices.tenant_profile_id" x="508.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="900.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="360.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="506" y1="369" x2="902" y2="369" stroke="#edf1ef"/>
+<text data-column="invoices.lease_id" x="508.0" y="385.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK lease_id</text>
+<text x="900.0" y="385.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="400.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ leases [org+currency]</text>
+<line x1="506" y1="409" x2="902" y2="409" stroke="#edf1ef"/>
+<text data-column="invoices.unit_assignment_id" x="508.0" y="425.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK unit_assignment_id</text>
+<text x="900.0" y="425.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="440.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ unit_assignments [org+currency]</text>
+<line x1="506" y1="449" x2="902" y2="449" stroke="#edf1ef"/>
+<text data-column="invoices.lease_term_id" x="508.0" y="465.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK lease_term_id</text>
+<text x="900.0" y="465.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="480.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ lease_terms [org+currency]</text>
+<line x1="506" y1="489" x2="902" y2="489" stroke="#edf1ef"/>
+<text data-column="invoices.billing_run_id" x="508.0" y="505.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK billing_run_id</text>
+<text x="900.0" y="505.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="526.0" y="520.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ billing_runs [org]</text>
+<line x1="506" y1="529" x2="902" y2="529" stroke="#edf1ef"/>
+<text data-column="invoices.invoice_number" x="508.0" y="545.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">invoice_number</text>
+<text x="900.0" y="545.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="554" x2="902" y2="554" stroke="#edf1ef"/>
+<text data-column="invoices.period_start" x="508.0" y="570.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">period_start</text>
+<text x="900.0" y="570.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="506" y1="579" x2="902" y2="579" stroke="#edf1ef"/>
+<text data-column="invoices.period_end" x="508.0" y="595.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">period_end</text>
+<text x="900.0" y="595.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date !</text>
+<line x1="506" y1="604" x2="902" y2="604" stroke="#edf1ef"/>
+<text data-column="invoices.status" x="508.0" y="620.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="900.0" y="620.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="629" x2="902" y2="629" stroke="#edf1ef"/>
+<text data-column="invoices.issued_at" x="508.0" y="645.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">issued_at</text>
+<text x="900.0" y="645.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz ?</text>
+<line x1="506" y1="654" x2="902" y2="654" stroke="#edf1ef"/>
+<text data-column="invoices.billing_key" x="508.0" y="670.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">billing_key</text>
+<text x="900.0" y="670.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="679" x2="902" y2="679" stroke="#edf1ef"/>
+<text data-column="invoices.created_at" x="508.0" y="695.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="695.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="704" x2="902" y2="704" stroke="#edf1ef"/>
+<text data-column="invoices.updated_at" x="508.0" y="720.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="900.0" y="720.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="729" x2="902" y2="729" stroke="#edf1ef"/>
+</g>
+<g id="table-invoice_lines"><title>Rent, utility, deposit and fees stay distinct; only eligible rent enters the score.</title>
+<rect x="962" y="175" width="416" height="434" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 175 H1370 Q1378 175 1378 183 V215 H962 V183 Q962 175 970 175" fill="#4a537c"/>
+<text x="974.0" y="200.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">invoice_lines</text>
+<text data-column="invoice_lines.id" x="974.0" y="240.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="240.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="249" x2="1368" y2="249" stroke="#edf1ef"/>
+<text data-column="invoice_lines.organization_id" x="974.0" y="265.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="265.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="280.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="289" x2="1368" y2="289" stroke="#edf1ef"/>
+<text data-column="invoice_lines.currency_code" x="974.0" y="305.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="305.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="320.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="329" x2="1368" y2="329" stroke="#edf1ef"/>
+<text data-column="invoice_lines.invoice_id" x="974.0" y="345.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK invoice_id</text>
+<text x="1366.0" y="345.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="360.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ invoices [org+currency]</text>
+<line x1="972" y1="369" x2="1368" y2="369" stroke="#edf1ef"/>
+<text data-column="invoice_lines.line_number" x="974.0" y="385.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">line_number</text>
+<text x="1366.0" y="385.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">smallint !</text>
+<line x1="972" y1="394" x2="1368" y2="394" stroke="#edf1ef"/>
+<text data-column="invoice_lines.charge_kind" x="974.0" y="410.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">charge_kind</text>
+<text x="1366.0" y="410.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="419" x2="1368" y2="419" stroke="#edf1ef"/>
+<text data-column="invoice_lines.description" x="974.0" y="435.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">description</text>
+<text x="1366.0" y="435.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="444" x2="1368" y2="444" stroke="#edf1ef"/>
+<text data-column="invoice_lines.subtotal_minor" x="974.0" y="460.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">subtotal_minor</text>
+<text x="1366.0" y="460.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="469" x2="1368" y2="469" stroke="#edf1ef"/>
+<text data-column="invoice_lines.tax_minor" x="974.0" y="485.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">tax_minor</text>
+<text x="1366.0" y="485.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="494" x2="1368" y2="494" stroke="#edf1ef"/>
+<text data-column="invoice_lines.period_start" x="974.0" y="510.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">period_start</text>
+<text x="1366.0" y="510.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date ?</text>
+<line x1="972" y1="519" x2="1368" y2="519" stroke="#edf1ef"/>
+<text data-column="invoice_lines.period_end" x="974.0" y="535.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">period_end</text>
+<text x="1366.0" y="535.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">date ?</text>
+<line x1="972" y1="544" x2="1368" y2="544" stroke="#edf1ef"/>
+<text data-column="invoice_lines.created_at" x="974.0" y="560.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="560.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="569" x2="1368" y2="569" stroke="#edf1ef"/>
+<text data-column="invoice_lines.updated_at" x="974.0" y="585.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="1366.0" y="585.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="594" x2="1368" y2="594" stroke="#edf1ef"/>
+</g>
+<g id="table-payment_obligations"><title>Scorable amount due per milestone and debtor; unpaid portions age even with no payment.</title>
+<rect x="30" y="804" width="416" height="464" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M38 804 H438 Q446 804 446 812 V844 H30 V812 Q30 804 38 804" fill="#4a537c"/>
+<text x="42.0" y="829.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">payment_obligations</text>
+<text data-column="payment_obligations.id" x="42.0" y="869.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="434.0" y="869.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="40" y1="878" x2="436" y2="878" stroke="#edf1ef"/>
+<text data-column="payment_obligations.organization_id" x="42.0" y="894.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="434.0" y="894.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="909.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="40" y1="918" x2="436" y2="918" stroke="#edf1ef"/>
+<text data-column="payment_obligations.currency_code" x="42.0" y="934.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="434.0" y="934.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="60.0" y="949.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="40" y1="958" x2="436" y2="958" stroke="#edf1ef"/>
+<text data-column="payment_obligations.invoice_line_id" x="42.0" y="974.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK invoice_line_id</text>
+<text x="434.0" y="974.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="989.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ invoice_lines [org+currency]</text>
+<line x1="40" y1="998" x2="436" y2="998" stroke="#edf1ef"/>
+<text data-column="payment_obligations.tenant_profile_id" x="42.0" y="1014.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK tenant_profile_id</text>
+<text x="434.0" y="1014.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="60.0" y="1029.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ tenant_profiles [org]</text>
+<line x1="40" y1="1038" x2="436" y2="1038" stroke="#edf1ef"/>
+<text data-column="payment_obligations.installment_milestone_id" x="42.0" y="1054.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK installment_milestone_id</text>
+<text x="434.0" y="1054.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="60.0" y="1069.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ installment_milestones [org+currency]</text>
+<line x1="40" y1="1078" x2="436" y2="1078" stroke="#edf1ef"/>
+<text data-column="payment_obligations.due_at" x="42.0" y="1094.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">due_at</text>
+<text x="434.0" y="1094.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1103" x2="436" y2="1103" stroke="#edf1ef"/>
+<text data-column="payment_obligations.grace_ends_at" x="42.0" y="1119.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">grace_ends_at</text>
+<text x="434.0" y="1119.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1128" x2="436" y2="1128" stroke="#edf1ef"/>
+<text data-column="payment_obligations.amount_minor" x="42.0" y="1144.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">amount_minor</text>
+<text x="434.0" y="1144.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="40" y1="1153" x2="436" y2="1153" stroke="#edf1ef"/>
+<text data-column="payment_obligations.credit_eligible" x="42.0" y="1169.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">credit_eligible</text>
+<text x="434.0" y="1169.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">boolean !</text>
+<line x1="40" y1="1178" x2="436" y2="1178" stroke="#edf1ef"/>
+<text data-column="payment_obligations.status" x="42.0" y="1194.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">status</text>
+<text x="434.0" y="1194.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="40" y1="1203" x2="436" y2="1203" stroke="#edf1ef"/>
+<text data-column="payment_obligations.created_at" x="42.0" y="1219.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="434.0" y="1219.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1228" x2="436" y2="1228" stroke="#edf1ef"/>
+<text data-column="payment_obligations.updated_at" x="42.0" y="1244.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">updated_at</text>
+<text x="434.0" y="1244.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="40" y1="1253" x2="436" y2="1253" stroke="#edf1ef"/>
+</g>
+<g id="table-credit_notes"><title>Approved credit corrections; never edit issued original charge/payment history.</title>
+<rect x="496" y="804" width="416" height="349" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M504 804 H904 Q912 804 912 812 V844 H496 V812 Q496 804 504 804" fill="#4a537c"/>
+<text x="508.0" y="829.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">credit_notes</text>
+<text data-column="credit_notes.id" x="508.0" y="869.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="900.0" y="869.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="506" y1="878" x2="902" y2="878" stroke="#edf1ef"/>
+<text data-column="credit_notes.organization_id" x="508.0" y="894.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="900.0" y="894.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="909.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="506" y1="918" x2="902" y2="918" stroke="#edf1ef"/>
+<text data-column="credit_notes.currency_code" x="508.0" y="934.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="900.0" y="934.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="526.0" y="949.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="506" y1="958" x2="902" y2="958" stroke="#edf1ef"/>
+<text data-column="credit_notes.invoice_id" x="508.0" y="974.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK invoice_id</text>
+<text x="900.0" y="974.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="989.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ invoices [org+currency]</text>
+<line x1="506" y1="998" x2="902" y2="998" stroke="#edf1ef"/>
+<text data-column="credit_notes.note_number" x="508.0" y="1014.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">note_number</text>
+<text x="900.0" y="1014.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1023" x2="902" y2="1023" stroke="#edf1ef"/>
+<text data-column="credit_notes.reason" x="508.0" y="1039.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason</text>
+<text x="900.0" y="1039.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="506" y1="1048" x2="902" y2="1048" stroke="#edf1ef"/>
+<text data-column="credit_notes.approved_by_membership_id" x="508.0" y="1064.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK approved_by_membership_id</text>
+<text x="900.0" y="1064.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="526.0" y="1079.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="506" y1="1088" x2="902" y2="1088" stroke="#edf1ef"/>
+<text data-column="credit_notes.issued_at" x="508.0" y="1104.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">issued_at</text>
+<text x="900.0" y="1104.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1113" x2="902" y2="1113" stroke="#edf1ef"/>
+<text data-column="credit_notes.created_at" x="508.0" y="1129.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="900.0" y="1129.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="506" y1="1138" x2="902" y2="1138" stroke="#edf1ef"/>
+</g>
+<g id="table-obligation_adjustments"><title>Signed append-only correction, with valid and recorded dates for reproducible scoring.</title>
+<rect x="962" y="804" width="416" height="389" rx="8" fill="#fff" stroke="#b9cfc5"/>
+<path d="M970 804 H1370 Q1378 804 1378 812 V844 H962 V812 Q962 804 970 804" fill="#4a537c"/>
+<text x="974.0" y="829.0" font-size="15" fill="#fff" font-weight="700" text-anchor="start">obligation_adjustments</text>
+<text data-column="obligation_adjustments.id" x="974.0" y="869.0" font-size="12" fill="#183c32" font-weight="700" text-anchor="start">PK id</text>
+<text x="1366.0" y="869.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<line x1="972" y1="878" x2="1368" y2="878" stroke="#edf1ef"/>
+<text data-column="obligation_adjustments.organization_id" x="974.0" y="894.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK organization_id</text>
+<text x="1366.0" y="894.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="909.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organizations [org]</text>
+<line x1="972" y1="918" x2="1368" y2="918" stroke="#edf1ef"/>
+<text data-column="obligation_adjustments.currency_code" x="974.0" y="934.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK currency_code</text>
+<text x="1366.0" y="934.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">char(3) !</text>
+<text x="992.0" y="949.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ currencies</text>
+<line x1="972" y1="958" x2="1368" y2="958" stroke="#edf1ef"/>
+<text data-column="obligation_adjustments.payment_obligation_id" x="974.0" y="974.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK payment_obligation_id</text>
+<text x="1366.0" y="974.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="989.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ payment_obligations [org+currency]</text>
+<line x1="972" y1="998" x2="1368" y2="998" stroke="#edf1ef"/>
+<text data-column="obligation_adjustments.credit_note_id" x="974.0" y="1014.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK credit_note_id</text>
+<text x="1366.0" y="1014.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid ?</text>
+<text x="992.0" y="1029.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ credit_notes [org+currency]</text>
+<line x1="972" y1="1038" x2="1368" y2="1038" stroke="#edf1ef"/>
+<text data-column="obligation_adjustments.signed_amount_minor" x="974.0" y="1054.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">signed_amount_minor</text>
+<text x="1366.0" y="1054.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">bigint !</text>
+<line x1="972" y1="1063" x2="1368" y2="1063" stroke="#edf1ef"/>
+<text data-column="obligation_adjustments.reason" x="974.0" y="1079.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">reason</text>
+<text x="1366.0" y="1079.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">text !</text>
+<line x1="972" y1="1088" x2="1368" y2="1088" stroke="#edf1ef"/>
+<text data-column="obligation_adjustments.effective_at" x="974.0" y="1104.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">effective_at</text>
+<text x="1366.0" y="1104.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1113" x2="1368" y2="1113" stroke="#edf1ef"/>
+<text data-column="obligation_adjustments.approved_by_membership_id" x="974.0" y="1129.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">FK approved_by_membership_id</text>
+<text x="1366.0" y="1129.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">uuid !</text>
+<text x="992.0" y="1144.0" font-size="10" fill="#225f87" font-weight="400" text-anchor="start">→ organization_memberships [org]</text>
+<line x1="972" y1="1153" x2="1368" y2="1153" stroke="#edf1ef"/>
+<text data-column="obligation_adjustments.created_at" x="974.0" y="1169.0" font-size="12" fill="#183c32" font-weight="400" text-anchor="start">created_at</text>
+<text x="1366.0" y="1169.0" font-size="10" fill="#546d65" font-weight="400" text-anchor="end">timestamptz !</text>
+<line x1="972" y1="1178" x2="1368" y2="1178" stroke="#edf1ef"/>
+</g>
+</g></svg>

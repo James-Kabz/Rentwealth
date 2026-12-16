@@ -1,0 +1,22 @@
+[
+  "affordability_assessments",
+  "bureau_enrollments",
+  "bureau_partners",
+  "bureau_response_events",
+  "bureau_submissions",
+  "credit_product_versions",
+  "credit_products",
+  "eligibility_checks",
+  "eligibility_evaluations",
+  "lender_api_clients",
+  "lender_memberships",
+  "lending_partners",
+  "loan_applications",
+  "loan_decisions",
+  "loan_disbursements",
+  "loan_servicing_events",
+  "organization_verifications",
+  "partner_fee_events",
+  "partner_loans",
+  "property_verifications"
+]
